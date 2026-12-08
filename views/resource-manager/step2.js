@@ -63,7 +63,7 @@ export async function Step2(props) {
   // I vocabolari di categoria e tipologia arrivano dalle listbox_options delle
   // colonne, non da una copia qui: vedi views/shared/vocabularies.js. Il
   // modulo tiene la cache e, se l'endpoint non risponde, il fallback.
-  const { loadCatalog, loadColumns } = await import(`../shared/vocabularies.js?v=${VERSION}`);
+  const { loadCatalog, loadColumns, parseCsvOptions } = await import(`../shared/vocabularies.js?v=${VERSION}`);
 
   // db-mezzi e db-materiali, le tabelle che questa SPA scrive (vedi RM_CONFIG
   // piu' sotto), non le tabelle di evento: colonne diverse, vocabolari che
@@ -119,6 +119,10 @@ export async function Step2(props) {
         "tipologia",
         "marca",
         "modello",
+        "modello-aci",
+        "alimentazione",
+        "anno-immatricolazione",
+        "telaio",
         "note",
         "provincia",
         "codice-inventario",
@@ -195,6 +199,10 @@ export async function Step2(props) {
     proprietario: "Proprietario",
     "codice-inventario-regionale": "Cod. inv. reg.",
     "codice-inventario-provinciale": "Cod. inv. prov.",
+    alimentazione: "Alimentazione",
+    "anno-immatricolazione": "Anno immatricolazione",
+    telaio: "Telaio",
+    "modello-aci": "Modello ACI",
     provenienza: "Provenienza",
     note: "Note",
     "note-ulteriori": "Note ulteriori",
@@ -238,6 +246,11 @@ export async function Step2(props) {
     "db-materiali": (await loadColumns(client, "db-materiali")).columns,
   };
 
+  // Columns added to db-mezzi after the form was written: an installation whose table does not have them
+  // must not show (and send) them. Only the extended describe can tell: without it they are shown.
+  const ADDED_COLUMNS = new Set(["modello-aci", "alimentazione", "anno-immatricolazione", "telaio"]);
+  const mezziExtended = (await loadColumns(client, "db-mezzi")).extended;
+
   // A field is editable only if the table allows writing AND the column is not
   // declared read only on the worktable. The two are different things: the
   // first is about who you are, the second about what the field is.
@@ -279,7 +292,8 @@ export async function Step2(props) {
     const t = RM_CONFIG[tab]?.table;
     const cols = colMeta[t] || {};
     return Object.keys(cols).filter(
-      (k) => cols[k]?.required === true && safeStr((draft || {})[k]).trim() === ""
+      // a hidden column can't be filled in, so it can't block the save
+      (k) => !HIDDEN_COLS.has(k) && cols[k]?.required === true && safeStr((draft || {})[k]).trim() === ""
     );
   }
 
@@ -315,6 +329,11 @@ export async function Step2(props) {
     return safeStr(base["codice-organizzazione"]).trim().toLowerCase() !== mine;
   }
 
+  // Technical columns the operator never sees (same list in step1.js). The form does not show them and
+  // doSave() does not send them back: what an external check wrote meanwhile must not be overwritten
+  // with the copy read when the form was opened.
+  const HIDDEN_COLS = new Set(["xml-reg-check", "json-verifica-targa"]);
+
   function getFields(tab, base, draft) {
     const cfg = RM_CONFIG[tab] || {};
     const explicit = cfg.fields || [];
@@ -334,7 +353,10 @@ export async function Step2(props) {
       a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
     );
 
-    return [...explicit, ...extra].filter((k) => k !== "id" && k !== "uuid");
+    const known = colMeta[cfg.table] || {};
+    const missing = (k) => tab === "mezzi" && mezziExtended && ADDED_COLUMNS.has(k) && !(k in known) && !(k in src);
+
+    return [...explicit, ...extra].filter((k) => k !== "id" && k !== "uuid" && !HIDDEN_COLS.has(k) && !missing(k));
   }
 
   function setDraftField(k, v) {
@@ -723,6 +745,7 @@ export async function Step2(props) {
       delete payload.id;
       delete payload.uuid;
       delete payload.id2;
+      for (const k of HIDDEN_COLS) delete payload[k];
 
       // Columns the worktable declares read only are dropped from the payload:
       // the form could not change them anyway, and sending a value the backend
@@ -1076,6 +1099,39 @@ export async function Step2(props) {
                         `;
                       }
 
+                      // MEZZI: alimentazione, the list of values the column declares. Without it (no
+                      // extended describe) the field stays a text input, like any other.
+                      const fuels = tab === "mezzi" && k === "alimentazione" ? parseCsvOptions(metaK?.options || "") : [];
+                      if (fuels.length) {
+                        const cur = safeStr(val).trim();
+                        const fuoriElenco = cur && !fuels.includes(cur);
+                        return html`
+                          <div style="flex: 1 1 18rem; min-width: 0;">
+                            <label class="label is-small">
+                              ${label}
+                              ${metaK?.required
+                                ? html`<span class="has-text-danger" title="Obbligatorio">*</span>`
+                                : null}
+                            </label>
+                            <div class="control">
+                              <div class="select is-small is-fullwidth">
+                                <select
+                                  data-key="alimentazione"
+                                  @change=${(e) => setDraftFieldUI(k, e.target.value)}
+                                  ?disabled=${state.step2.saving || roK}
+                                >
+                                  <option value="" ?selected=${!cur}>— seleziona —</option>
+                                  ${fuoriElenco
+                                    ? html`<option value=${cur} ?selected=${true}>${cur} (fuori elenco)</option>`
+                                    : null}
+                                  ${fuels.map((f) => html`<option value=${f} ?selected=${f === cur}>${f}</option>`)}
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        `;
+                      }
+
                       // MEZZI: categoria select
                       if (tab === "mezzi" && k === "categoria") {
                         const cur = safeStr(val).trim() || "Non assegnata";
@@ -1269,7 +1325,12 @@ export async function Step2(props) {
                       // MEZZI: marca (select + altro)
                       if (tab === "mezzi" && k === "marca") {
                         const current = safeStr(state.step2.draftRow?.marca || "").trim();
-                        const isKnown = current && MEZZI_MARCHE.includes(current);
+                        // The records often differ from the list only in the capitals ("FIAT" / "Fiat"):
+                        // that is the same brand, so its entry is shown as chosen. The stored value is left
+                        // as it is - only picking from the menu rewrites it. An exact entry wins.
+                        const known = !current ? "" : MEZZI_MARCHE.includes(current) ? current
+                          : MEZZI_MARCHE.find((m) => m.toLowerCase() === current.toLowerCase()) || "";
+                        const isKnown = !!known;
 
                         if (current && !isKnown && state.step2.ui.mezziMarcaMode !== "other") {
                           state.step2.ui.mezziMarcaMode = "other";
@@ -1278,7 +1339,7 @@ export async function Step2(props) {
 
                         const modeMarca = state.step2.ui.mezziMarcaMode || "select";
                         const selectValue =
-                          modeMarca === "other" ? "__other__" : isKnown ? current : "";
+                          modeMarca === "other" ? "__other__" : isKnown ? known : "";
 
                         return html`
                           <div style="flex: 1 1 18rem; min-width: 0;">
@@ -1286,8 +1347,10 @@ export async function Step2(props) {
 
                             <div class="control">
                               <div class="select is-small is-fullwidth">
+                                <!-- ?selected on each option, not .value on the select: lit sets .value
+                                     before the brands exist, and the record's brand was not shown -->
                                 <select
-                                  .value=${selectValue}
+                                  data-key="marca"
                                   @change=${async (e) => {
                                     const v = safeStr(e.target.value);
                                     if (v === "__other__") {
@@ -1306,9 +1369,9 @@ export async function Step2(props) {
                                   }}
                                   ?disabled=${state.step2.saving || roK}
                                 >
-                                  <option value="">— seleziona —</option>
-                                  ${MEZZI_MARCHE.map((m) => html`<option value=${m}>${m}</option>`)}
-                                  <option value="__other__">Altra…</option>
+                                  <option value="" ?selected=${!selectValue}>— seleziona —</option>
+                                  ${MEZZI_MARCHE.map((m) => html`<option value=${m} ?selected=${m === selectValue}>${m}</option>`)}
+                                  <option value="__other__" ?selected=${selectValue === "__other__"}>Altra…</option>
                                 </select>
                               </div>
                             </div>

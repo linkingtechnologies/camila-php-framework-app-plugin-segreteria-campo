@@ -108,7 +108,8 @@ Operatore di segreteria campo
 
 1. Flusso analogo allo Step 3 ma per la tabella `mezzi`.
 2. Campi aggiuntivi per mezzo: servizio, km inizio missione, km all'arrivo, km alla partenza, nome referente, telefono referente, provenienza, turno.
-3. L'operatore avanza allo Step 6 quando tutti i mezzi sono inseriti o già presenti.
+3. Il record inserito in `mezzi` riporta anche `alimentazione`, `telaio`, `anno-immatricolazione` e `modello-aci`, copiati da `mezzi-preaccreditati` o, dove li' mancano, da `db-mezzi`; un dato vuoto in entrambe non viene scritto. L'operatore non li vede ne' li modifica nel check-in.
+4. L'operatore avanza allo Step 6 quando tutti i mezzi sono inseriti o già presenti.
 
 ### Step 6 — Selezione materiali
 

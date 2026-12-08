@@ -68,6 +68,10 @@ Le colonne extra (presenti nei record ma non nell'elenco preferito) vengono acco
 che prima escludeva solo `id` e `uuid` e mostrava quindi `id2`, un contatore
 interno. Vengono tolte anche dal payload del salvataggio.
 
+**`HIDDEN_COLS` — `xml-reg-check`, `json-verifica-targa`** (esiti grezzi di verifiche esterne). La stessa lista, in `step1.js` e in `step2.js`:
+- *step 1*: tolte da `colsPresenti`, quindi da tabella, pannello **Colonne**, filtro per colonna ed esportazione (anche se una preferenza salvata le nominava). La ricerca rapida non le cerca. Le righe continuano ad arrivare dall'API con quei valori: e' una scelta di visualizzazione, **non** una protezione del dato.
+- *step 2*: tolte dai campi del form; `doSave()` le **cancella dal payload**, perche' la bozza viene dal `read()` e rimanderebbe la copia vecchia sopra un esito scritto nel frattempo; `missingRequired()` le ignora, altrimenti un `required` sulla scheda bloccherebbe il salvataggio su un campo invisibile.
+
 ### Colonne in sola lettura inline
 
 `provincia`, `codice-organizzazione` — derivate automaticamente dalla selezione `organizzazione`; non modificabili con doppio click.
@@ -270,7 +274,7 @@ ricerca e i risultati sono ancora lì.
 ```js
 SEARCH_FIELDS = {
   volontari: ["cognome", "nome", "codice-fiscale", "organizzazione"],
-  mezzi:     ["targa", "codice-inventario", "marca", "modello", "organizzazione",
+  mezzi:     ["targa", "telaio", "codice-inventario", "marca", "modello", "organizzazione",
               "categoria", "tipologia", "note"],
   materiali: ["id-materiale", "codice-inventario", "targa", "marca", "modello",
               "organizzazione", "categoria", "tipologia", "note"],
@@ -599,9 +603,10 @@ del plugin, che le azzera tutte). Finche' non c'e', il trasferimento e' disattiv
 |---|---|
 | `categoria` + `tipologia` (mezzi e materiali) | Overlay fisso con due tendine dipendenti (vedi §9). |
 | `data-di-nascita` | `<input type="date">`. |
+| `alimentazione` (mezzi) | `<select data-inline-fuel>` con le `options` della colonna; il `change` salva. Senza opzioni resta un testo. |
 | `provincia`, `organizzazione`, `codice-organizzazione` | Sola lettura (nessun editing inline). |
 | `id-materiale` | Sola lettura: lo assegna la `sequence()` alla creazione. |
-| tutti gli altri | `<input type="text">`. Enter = salva · Escape = annulla · blur = salva. |
+| tutti gli altri | `<input type="text">`, con il `maxlength` della colonna se la scheda lo dichiara (es. `telaio`, 20). Enter = salva · Escape = annulla · blur = salva. |
 
 ### Commit
 
@@ -1199,6 +1204,33 @@ amministratori compresi. Il controllo per gruppo in Camila sta a livello di
 worktable del progetto e' scritto `? true : true`, cioe' disinnescato. Togliere
 un singolo campo ai non amministratori non e' esprimibile: la grana minima e'
 l'update dell'intero record.
+
+### Colonne aggiunte a `db-mezzi`: `modello-aci`, `alimentazione`, `anno-immatricolazione`, `telaio`
+
+Nomi pubblici dell'API. Sono in `RM_CONFIG.mezzi.fields` (dopo `modello`: senza, un mezzo **nuovo** non le avrebbe, perche' il form
+mostra i campi espliciti piu' le chiavi del record) e in `PREFERRED_COLS.mezzi`; le etichette sono in `COL_LABELS` di step 1 (abbreviate) e step 2
+(per esteso). L'ordine nella lista e' il `sequence` della scheda (§7c).
+
+- **Tabella senza le colonne**: `ADDED_COLUMNS` in step 2 le toglie dal form se il describe e' **esteso** e non le elenca (e il record non le ha). Con un describe non esteso
+  non si puo' sapere e si mostrano. In lettura non serve nulla: l'API ignora in `include` una colonna che non esiste.
+- **`alimentazione`** e' `string-listofvalues`: la tendina legge le `options` della colonna dal describe (`parseCsvOptions`), non un elenco copiato nel JS e senza riserva in
+  `vocabularies.js`: senza opzioni il campo resta un testo. Un valore fuori elenco si conserva e si segna. Vuoto = «— seleziona —».
+- **`anno-immatricolazione`** e' una colonna `string`: testo libero, **nessuna validazione**. **`telaio`** non e' normalizzato (nessun maiuscolo forzato, a differenza di `targa`).
+- **Registro dei trasferimenti** (§7f): le quattro colonne **non** sono copiate in `trasferimenti-risorse`, che non le ha.
+- I file `tables/xls/it/75_Database mezzi.xlsx` (definizione iniziale) non le contengono: una nuova installazione non le avrebbe.
+
+**Test.** Harness Node con client finto (form in modifica e in creazione, payload, fuori elenco, tabella senza colonne, describe non esteso, intestazioni, correzione sul posto, ricerca
+per telaio). **Non** provato contro il server vero.
+
+### La tendina Marca usa `?selected`
+
+La tendina **Marca** dei mezzi legava `.value` al `<select>`: lit applica quella proprieta' **prima** di creare le opzioni, quindi all'apertura in modifica restava su «— seleziona —» (o, per una marca
+fuori elenco, non mostrava «Altra…») anche se il record aveva la marca. Il dato non si perdeva (la bozza non cambia senza un `change`), ma sembrava vuoto. Ora ogni opzione ha `?selected` (AGENTS.md,
+§lit-html). Riprodotto e verificato in un browser con lit-html vero e client finto.
+
+La marca del record si cerca nell'elenco **senza distinguere le maiuscole** (prima la voce identica, poi `toLowerCase()`; accenti e spazi interni contano): `selectValue` e' la voce dell'elenco
+(`known`), ma la bozza **non** si tocca, quindi aprire e salvare non riscrive «FIAT» in «Fiat» e non rende la scheda modificata. La modalita' «Altra…» gia' attiva vince: scrivere a mano una marca
+in elenco non fa saltare la tendina.
 
 ### Le altre proprietà della colonna
 

@@ -40,7 +40,9 @@ Le anagrafiche sono i dati che esistono prima dell'evento e restano dopo: organi
 volontari, mezzi, materiali. Si consultano e si correggono dal [Database
 risorse](guide:resource-manager). Se sono già disponibili in un file Excel, un amministratore le
 carica in blocco ([Amministrazione](guide:manuale/B-amministrazione#importare)): organizzazione per
-organizzazione sarà poi più rapido registrare gli arrivi.
+organizzazione sarà poi più rapido registrare gli arrivi. Il percorso inverso, dal programma a Excel,
+è **Esporta in Excel** (o **Esporta in ODS**, per LibreOffice) nel Database risorse ([Esportare in
+Excel o in ODS](guide:resource-manager#esporta)): un file per scheda, con i filtri e le colonne che vedi.
 
 ## 3.4 I preaccreditamenti {#preaccreditamenti}
 

@@ -208,11 +208,15 @@ export async function Step1(props) {
   // it turns out to be wanted.
   const SEARCH_FIELDS = {
     volontari: ["cognome", "nome", "codice-fiscale", "organizzazione"],
-    mezzi: ["targa", "codice-inventario", "marca", "modello", "organizzazione",
+    mezzi: ["targa", "telaio", "codice-inventario", "marca", "modello", "organizzazione",
             "categoria", "tipologia", "note"],
     materiali: ["id-materiale", "codice-inventario", "targa", "marca", "modello",
                 "organizzazione", "categoria", "tipologia", "note"],
   };
+
+  // Technical columns of the worktable that the operator never sees (raw results of external checks).
+  // Left out of the table, so of "Colonne", the column filter and the export too. Same list in step2.js.
+  const HIDDEN_COLS = ["xml-reg-check", "json-verifica-targa"];
 
   const SEARCH_MIN = 2;      // below this the result list would be the whole table
   const SEARCH_SHOWN = 12;   // rows rendered; the rest is reported as a count
@@ -284,6 +288,10 @@ export async function Step1(props) {
       "note",
       "marca",
       "modello",
+      "modello-aci",
+      "alimentazione",
+      "anno-immatricolazione",
+      "telaio",
       "note-ulteriori",
       "organizzazione",
       "codice-organizzazione",
@@ -331,6 +339,10 @@ export async function Step1(props) {
     proprietario: "Proprietario",
     "codice-inventario-regionale": "Cod. inv. reg.",
     "codice-inventario-provinciale": "Cod. inv. prov.",
+    alimentazione: "Alimentazione",
+    "anno-immatricolazione": "Anno immatr.",
+    telaio: "Telaio",
+    "modello-aci": "Modello ACI",
     provenienza: "Provenienza",
     note: "Note",
     "note-ulteriori": "Note ulteriori",
@@ -1914,6 +1926,7 @@ export async function Step1(props) {
       set.delete("id");
       set.delete("uuid");
       set.delete("id2");
+      HIDDEN_COLS.forEach((k) => set.delete(k));
       return set;
     })();
 
@@ -1976,6 +1989,32 @@ export async function Step1(props) {
         `;
       }
 
+      // alimentazione → the column's list of values (db-mezzi), as in the form
+      const fuels = tab === "mezzi" && col === "alimentazione"
+        ? [state.step1.colMetaByTab[tab]?.columns?.alimentazione?.options || []].flatMap((o) =>
+            (Array.isArray(o) ? o : String(o).split(",")).map((x) => String(x).trim()).filter(Boolean))
+        : [];
+      if (fuels.length) {
+        return html`
+          <span>
+            <div class="select is-small">
+              <select
+                data-inline-focus
+                data-inline-fuel
+                @keydown=${onSelectKeydown}
+                @change=${(e) => commitInlineEdit(r, col, e.target.value)}
+              >
+                <option value="" ?selected=${!ie.val}>—</option>
+                ${ie.val && !fuels.includes(ie.val)
+                  ? html`<option value=${ie.val} selected>${ie.val} (fuori elenco)</option>` : ""}
+                ${fuels.map((f) => html`<option value=${f} ?selected=${f === ie.val}>${f}</option>`)}
+              </select>
+            </div>
+            ${ie.error ? html`<p class="help is-danger">${ie.error}</p>` : null}
+          </span>
+        `;
+      }
+
       // data-di-nascita → date input
       if (col === "data-di-nascita") {
         return html`
@@ -1998,6 +2037,7 @@ export async function Step1(props) {
             class="input is-small"
             type="text"
             data-inline-focus
+            maxlength=${Number(state.step1.colMetaByTab[tab]?.columns?.[col]?.maxlength) || ""}
             .value=${ie.val}
             @input=${(e) => { ie.val = e.target.value; }}
             @keydown=${onKeydown}

@@ -35,6 +35,9 @@ function normUpper(v) {
 
 const DEFAULT_SERVIZIO = "IN ATTESA DI SERVIZIO";
 
+// Copied from step 4 as they are (same list there): only when not empty, like the other optional fields.
+const VEHICLE_EXTRA = ["alimentazione", "telaio", "anno-immatricolazione", "modello-aci"];
+
 function buildMezziInsertRow(selectionOrg, m) {
   const now = new Date();
 
@@ -66,6 +69,10 @@ function buildMezziInsertRow(selectionOrg, m) {
   if (marca) row.marca = marca;
   if (modello) row.modello = modello;
   if (note) row.note = note;
+  for (const k of VEHICLE_EXTRA) {
+    const v = safe(m[k]);
+    if (v) row[k] = v;
+  }
 
   const servizio = safe(m.servizio) || DEFAULT_SERVIZIO;
   const kmInizio = safe(m.kmInizioMissione);
@@ -143,6 +150,7 @@ export async function Step5({ state, client, goTo, html, render, root }) {
       marca: safe(m.marca),
       modello: safe(m.modello),
       note: safe(m.note),
+      ...Object.fromEntries(VEHICLE_EXTRA.map(k => [k, safe(m[k])])),
 
       // TURNI per riga (passati da Step4)
       turniOptions: opts,

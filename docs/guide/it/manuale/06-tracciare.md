@@ -5,8 +5,6 @@ danni, radio consegnate. Sono procedure che si fanno nelle schede dati del progr
 il suo modello di stampa. Per l'uso generale delle schede vedi [Le schede
 dati](guide:manuale/A-schede-dati).
 
-I nomi delle schede riportati qui sono quelli del vecchio manuale.
-
 ## 6.1 Brogliaccio {#brogliaccio}
 
 Una sorta di diario delle attività quotidiane: registra in ordine cronologico appunti, segnalazioni
@@ -59,5 +57,5 @@ di numeri e grafici.
 ## 6.8 Dove si trovano {#dove}
 
 Le schede di questo capitolo non hanno una pagina propria nella pagina iniziale: si aprono dal menu
-del programma (barra in alto), per area. *Se un nome del vecchio manuale non corrisponde più a una voce
-del menu, vale la voce che vedi.* [DA VERIFICARE]
+del programma (barra in alto), per area. *Se un nome di scheda citato qui non corrisponde a una voce del menu, vale la voce che vedi.*
+[DA VERIFICARE]

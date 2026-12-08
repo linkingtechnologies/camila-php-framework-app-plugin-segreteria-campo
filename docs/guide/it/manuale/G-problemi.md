@@ -11,6 +11,11 @@ e accedi di nuovo. Attenzione: rientrando con lo stesso utente metti fuori l'alt
 rientrerà a sua volta e ti metterà fuori. Per non rimbalzare usa *un utente per postazione*
 ([Accedere](guide:manuale/02-primi-passi#accesso)).
 
+Lo stesso succede passando da una pagina all'altra: invece del riquadro giallo compare la schermata di
+accesso, con il messaggio *La sessione è stata chiusa*. Oltre che per un accesso da un'altra
+postazione, la sessione si chiude anche quando un amministratore reimposta la tua password o la tua
+verifica in due passaggi. Basta accedere di nuovo.
+
 *Permessi insufficienti per questa operazione* è invece un'altra cosa: l'utente non ha il permesso
 per quell'azione.
 

@@ -65,7 +65,8 @@ state = {
   // step 5 — passaggio a step 5
   mezziSelection: {
     org: { name, code, province },
-    mezzi: [{ targa, categoria, tipologia, marca, modello, note, turniOptions, turni, ... }]
+    mezzi: [{ targa, categoria, tipologia, marca, modello, note, alimentazione, telaio,
+              "anno-immatricolazione", "modello-aci", turniOptions, turni, ... }]
   },
 
   // step 6 — materiali
@@ -123,6 +124,15 @@ Ogni selezione coinvolge due tabelle (preaccreditati + database).
 **Priorità sezione:** chi appare nei preaccreditati → sezione "Preaccreditati". Chi appare solo nel database → sezione "Database". Campi mancanti completati dall'altro lato con `mergeField` (non sovrascrive se già valorizzato).
 
 **Turni:** aggregati con `Set` su tutti i record della stessa chiave.
+
+**Dati del veicolo (`VEHICLE_EXTRA`)** — `alimentazione`, `telaio`, `anno-immatricolazione`, `modello-aci`: letti da
+`mezzi-preaccreditati` e `db-mezzi` (in `include`; una tabella che non ha le colonne le omette, l'API ignora i nomi sconosciuti),
+fusi con la stessa regola (`mergeField`: vince il preaccreditato, il database riempie i vuoti), passati allo step 5 e scritti in
+`mezzi` **solo se valorizzati**. Non sono mostrati ne' modificabili nel check-in: si copiano come sono. La lista e' cablata
+identica in `step4.js` e `step5.js`. La modale «Aggiungi mezzo preaccreditato» non li chiede.
+
+Da sapere: nella configurazione attuale `mezzi.telaio` ha `maxlength` 10 e le altre due tabelle 20. L'API non applica il
+`maxlength`, quindi un telaio piu' lungo di 10 caratteri viene copiato intero; e' il form Camila di `mezzi` a segnalarlo poi.
 
 ---
 

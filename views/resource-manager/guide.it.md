@@ -129,7 +129,7 @@ schede insieme, senza dover scegliere prima quella giusta. Servono almeno due
 caratteri (*Almeno 2 caratteri.*). La ricerca non distingue maiuscole e accenti:
 «rossi» trova «ROSSI», «Nicolò» trova «NICOLO».
 
-Cerca nei nomi, nei codici (codice fiscale, targa, codice inventario, id materiale),
+Cerca nei nomi, nei codici (codice fiscale, targa, telaio, codice inventario, id materiale),
 nelle marche e nei modelli, nella categoria e nell'organizzazione. Ogni risultato
 indica a quale scheda appartiene; un clic apre la scheda della risorsa (passo 2).
 Si vedono i primi dodici risultati, poi **e altri N risultati — restringi la
@@ -272,7 +272,9 @@ Con un *doppio clic* su una cella la modifichi sul posto:
 - per la data di nascita compare il selettore di data;
 - per la **categoria** e la **tipologia** di un mezzo o di un materiale si apre una
   finestra con le due tendine collegate (**Categoria**, **Tipologia**), con
-  **Salva** e **Annulla**.
+  **Salva** e **Annulla**;
+- per l'**Alimentazione** di un mezzo compare l'elenco dei valori previsti: sceglierne uno salva
+  subito.
 
 Non si correggono sul posto le colonne *Provincia*, *Organizzazione*, *Cod. Org.* e
 *Id mat.*. La provincia segue l'organizzazione, che si
@@ -324,7 +326,7 @@ verificati su questa scheda: le azioni sono nascoste.**) con **Riprova**.
 
 ## Passo 2 — La scheda {#passo-2}
 
-La scheda mostra tutti i campi della risorsa. In alto, **Nuovo** o **Modifica** con il
+La scheda mostra i campi della risorsa (non quelli tecnici, come gli esiti delle verifiche sulla targa, che non compaiono nemmeno nell'elenco e nell'esportazione). In alto, **Nuovo** o **Modifica** con il
 tipo di risorsa (volontario, mezzo, materiale) e, per una risorsa esistente, il suo
 ID. **Indietro** torna all'elenco.
 
@@ -337,7 +339,12 @@ Gli altri campi dipendono dalla scheda:
 
 - **Volontari**: dati anagrafici e di contatto.
 - **Mezzi**: targa, codici inventario, **Categoria**, **Tipologia**, **Marca** (da
-  elenco, oppure **Altra…** per scriverne una nuova), modello e note.
+  elenco, oppure **Altra…** per scriverne una nuova), modello, **Modello ACI**,
+  **Alimentazione** (da elenco), **Anno immatricolazione**, **Telaio** (al massimo i caratteri
+  previsti dalla scheda) e note. Un'alimentazione già registrata che non è nell'elenco resta, segnata
+  *(fuori elenco)*. La marca si riconosce nell'elenco anche se cambiano solo le maiuscole
+  (*FIAT* mostra *Fiat*): quella registrata non viene riscritta, a meno che tu non ne scelga una
+  dalla tendina. Una marca che non è nell'elenco si apre come **Altra…**, con il testo già scritto.
 - **Materiali**: l'**ID** è proposto in automatico (se non è disponibile vedi un
   avviso e puoi scriverlo a mano), **Categoria**, **Tipologia**, marca, modello e
   note.

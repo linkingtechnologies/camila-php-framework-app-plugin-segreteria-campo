@@ -4,7 +4,7 @@ Questo capitolo serve *solo quando si ospitano civili*: persone che non sono vol
 protezione civile e vengono accolte nel campo. Se il campo ospita soltanto volontari, si può saltare.
 
 Le procedure si fanno nelle schede dati dell'area *Campo* (vedi [Le schede
-dati](guide:manuale/A-schede-dati)); i nomi sono quelli del vecchio manuale.
+dati](guide:manuale/A-schede-dati)).
 
 ## 7.1 Strutture e tende {#strutture}
 

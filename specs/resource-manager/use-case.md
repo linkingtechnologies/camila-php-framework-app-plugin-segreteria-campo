@@ -100,7 +100,7 @@ Operatore di segreteria (per la sola consultazione, anche senza permesso di scri
 
 ### Passo 2 — La scheda
 
-1. Il sistema mostra tutti i campi della risorsa; organizzazione e provincia sono in sola lettura.
+1. Il sistema mostra tutti i campi della risorsa; organizzazione e provincia sono in sola lettura. Per un mezzo ci sono anche **Modello ACI** (`modello-aci`), **Alimentazione** (`alimentazione`, scelta dall'elenco di valori della colonna; un valore registrato che non e' nell'elenco resta, segnato «(fuori elenco)»), **Anno immatricolazione** (`anno-immatricolazione`, testo libero) e **Telaio** (`telaio`, entro il massimo della colonna). Le stesse quattro colonne compaiono nell'elenco, nel filtro per colonna e nell'esportazione; il telaio e' anche cercato dalla ricerca rapida; sul posto, l'alimentazione si sceglie dall'elenco. Se la tabella `db-mezzi` non ha queste colonne il modulo non le mostra. La **Marca** di un mezzo e' mostrata scelta nell'elenco anche se differisce solo per le maiuscole; il valore registrato non cambia finche' l'operatore non ne sceglie un altro.
 2. L'operatore compila i campi (quelli obbligatori vanno riempiti) e preme **Salva**, attivo solo se c'e' una modifica.
 3. Il sistema scrive il record, torna all'elenco e mostra sopra la ricerca la conferma, per esempio «Materiale salvato: M101 (Alfa Volontari).» (volontario: cognome e nome; mezzo: targa; materiale: id materiale). La conferma resta finche' l'operatore non la chiude o non avvia un'altra operazione (nuova risorsa, modifica, cambio scheda).
 
@@ -184,7 +184,7 @@ Operatore di segreteria (per la sola consultazione, anche senza permesso di scri
 - Entrambi i pulsanti, **Esporta in Excel** ed **Esporta in ODS**, sono disattivati.
 
 ### 6b. Colonne nascoste
-- Le colonne che l'operatore ha nascosto con **Colonne** non sono nel file; quelle tecniche (`id`, `uuid`, `id2`) non ci sono mai.
+- Le colonne che l'operatore ha nascosto con **Colonne** non sono nel file; quelle tecniche (`id`, `uuid`, `id2`, `xml-reg-check`, `json-verifica-targa`) non ci sono mai, ne' nel file, ne' nell'elenco, ne' in **Colonne**, nel filtro per colonna o nella scheda; il salvataggio della scheda non le riscrive.
 
 ### 6c. La lista supera una pagina
 - L'esportazione non e' limitata alla pagina a schermo: legge la lista a blocchi e la salva intera.

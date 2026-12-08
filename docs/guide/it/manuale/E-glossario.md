@@ -23,6 +23,10 @@ essere assegnate. Deve esistere sempre.
 *Intervento* — la scheda di una segnalazione sul territorio ([Gestione
 interventi](guide:intervention-manager)). Il suo nome diventa un servizio.
 
+*Kanban* — una lavagna a colonne: ogni colonna è un gruppo (un servizio, lo stato di una richiesta) e
+ogni scheda si sposta da una colonna all'altra trascinandola. Lo usano la
+[Movimentazione risorse](guide:resource-board) e le [Richieste](guide:requests-board).
+
 *Modello* — file che trasforma i dati di una scheda in un PDF (badge, attestato, modulo)
 ([Le schede dati](guide:manuale/A-schede-dati#modelli)).
 

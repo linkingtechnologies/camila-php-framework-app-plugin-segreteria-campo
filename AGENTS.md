@@ -1260,6 +1260,13 @@ Ne discende la cosa da dire all'operatore: **ricaricare non basta**, perche' il
 reload non riscrive `session_id`. Serve rifare l'accesso (`cf_logout.php`), e
 questo mette fuori l'altra postazione — e' un ping-pong, non una convivenza.
 
+**Dal 2026-12-08 vale anche per le pagine PHP**: `header.php` accetta l'utente
+della sessione PHP solo finche' `users.session_id` coincide, altrimenti svuota la
+sessione e mostra il form di accesso con *La sessione è stata chiusa…*. Quindi
+la pagina che ospita una SPA, al cambio di pagina, finisce sul login invece che
+sul box giallo. Chiudono la sessione anche il reset della password e quello
+della MFA fatti da un amministratore (`camila/specs/auth/mfa/design.md` §7).
+
 **Si riconosce dal codice API, non dallo status**: 1011 (*Authentication
 required*) e 1012 (*Authentication failed*). Lo status non basta, perche' 403 e'
 anche 1014 *Operation forbidden*, che e' un rifiuto di permessi e non una

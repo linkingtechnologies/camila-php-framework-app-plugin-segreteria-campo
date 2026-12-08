@@ -54,8 +54,12 @@ function parseTurniValue(v) {
     .filter(Boolean);
 }
 
+// Vehicle data that the check-in copies as it is, from mezzi-preaccreditati / db-mezzi into mezzi (API names).
+const VEHICLE_EXTRA = ["alimentazione", "telaio", "anno-immatricolazione", "modello-aci"];
+
 function pickFields(r) {
   return {
+    ...Object.fromEntries(VEHICLE_EXTRA.map(k => [k, norm(r[k])])),
     inventario: norm(r["codice-inventario"]),
     categoria: norm(r["categoria"]),
     tipologia: norm(r["tipologia"]),
@@ -114,6 +118,7 @@ function mergeByTarga(preRecords, attRecords) {
     mergeField(cur, extra, "servizio");
 	mergeField(cur, extra, "organizzazione");
 	mergeField(cur, extra, "codiceOrganizzazione");
+    VEHICLE_EXTRA.forEach(k => mergeField(cur, extra, k));
     mergeTurni(cur, extra);
   }
 
@@ -135,7 +140,9 @@ function mergeByTarga(preRecords, attRecords) {
       mergeField(row, att, "note");
       mergeField(row, att, "servizio");
 	  mergeField(row, att, "organizzazione");
-	  mergeField(row, att, "codicOorganizzazione");
+	  mergeField(row, att, "codiceOrganizzazione");
+      // what the pre-accreditation does not say, the permanent registry may
+      VEHICLE_EXTRA.forEach(k => mergeField(row, att, k));
       mergeTurni(row, att);
     }
     preRows.push(row);
@@ -350,7 +357,9 @@ let form = {
         "turno",
         "servizio",
 		"organizzazione",
-		"codice-organizzazione"
+		"codice-organizzazione",
+        // a table without these columns just leaves them out: the API ignores unknown names in include
+        ...VEHICLE_EXTRA
       ];
 
       const preReq = Pre.list({
@@ -480,6 +489,7 @@ let form = {
           modello: r.modello || "",
           note: r.note || "",
           servizio: r.servizio || "",
+          ...Object.fromEntries(VEHICLE_EXTRA.map(k => [k, r[k] || ""])),
           turniOptions: opts,
           turni: preset
         };

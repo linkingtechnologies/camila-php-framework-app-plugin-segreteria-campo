@@ -45,6 +45,11 @@ Regole d'uso:
 
 ## 2.3 La pagina iniziale {#home}
 
+*Il punto di partenza è questa pagina, non i menu della barra in alto* (*Rubrica*, *Richieste*,
+*Risorse*…): quelli aprono le schede dati che stanno sotto il modello dei dati, e il loro uso è
+un'operazione avanzata ([Le schede dati](guide:manuale/A-schede-dati)). Non farti spaventare:
+le procedure di ogni giorno sono qui.
+
 Dopo l'accesso si arriva alla pagina iniziale, nel tab **GESTIONE EVENTO**. È divisa in quattro
 riquadri, *ordinati per frequenza d'uso*: in evento si sta quasi sempre nell'operatività,
 mentre arrivi e partenze vengono a ondate.

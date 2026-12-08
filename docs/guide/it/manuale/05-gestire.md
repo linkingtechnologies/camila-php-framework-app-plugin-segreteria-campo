@@ -7,7 +7,8 @@ in evento, e infatti stanno nei primi riquadri della pagina iniziale.
 ## 5.1 Assegnare e spostare le risorse {#risorse}
 
 La [Movimentazione risorse](guide:resource-board) è il quadro d'insieme di tutte le risorse presenti
-(volontari, mezzi, materiali): una tavola a colonne, una per servizio. Per assegnare o spostare si
+(volontari, mezzi, materiali): un *kanban*, cioè una lavagna a colonne, una per servizio, con
+le schede che si spostano da una colonna all'altra ([Glossario](guide:manuale/E-glossario)). Per assegnare o spostare si
 trascina una scheda (un'organizzazione o una squadra) da una colonna all'altra, oppure si usano i
 comandi **Cambia servizio** e **Cambia squadra** per operare su più risorse insieme.
 
@@ -22,7 +23,7 @@ Cose da sapere:
   ([Servizi](guide:service-manager));
 - se un servizio ha le coordinate GPS, compare sulle [mappe](guide:manuale/05-gestire#mappe).
 
-Le squadre dichiarate hanno una loro lavagna nella stessa pagina, perché si assegnano agli stessi
+Le squadre dichiarate hanno un loro kanban nella stessa pagina, perché si assegnano agli stessi
 servizi ([Squadre dichiarate](guide:team-manager)).
 
 ## 5.2 Gli interventi {#interventi}
@@ -36,7 +37,7 @@ brogliaccio, una richiesta o una squadra dichiarata, che poi si gestiscono nelle
 ## 5.3 Le richieste {#richieste}
 
 Le [Richieste](guide:requests-board) raccolgono qualsiasi richiesta di risorse, di materiali o di
-documenti, interna o esterna. Stanno su una lavagna a colonne, una per stato: una richiesta cambia
+documenti, interna o esterna. Stanno su un *kanban*, cioè una lavagna a colonne, una per stato: una richiesta cambia
 stato quando la si sposta da una colonna all'altra. Le valuta il responsabile dell'evento.
 
 ## 5.4 Consumabili e magazzini {#consumabili}
