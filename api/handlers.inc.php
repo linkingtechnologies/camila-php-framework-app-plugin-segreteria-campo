@@ -90,6 +90,16 @@ return [
         'handler' => function(array $params, ?array $body, array $path): array {
             global $_CAMILA;
 
+            // The secret set with setWebhook, which Telegram sends back in this
+            // header (specs/api/comms-ingest). It was documented but never
+            // checked: anyone could post fake messages and make the bot write to
+            // any chat. A wrong header gets the neutral answer and records nothing.
+            $secret = (string) (sc_telegram_config()['webhook_secret'] ?? '');
+            if ($secret !== ''
+                && !hash_equals($secret, (string) ($_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] ?? ''))) {
+                return ['ok' => true];
+            }
+
             if (empty($body)) {
                 return ['ok' => true];
             }

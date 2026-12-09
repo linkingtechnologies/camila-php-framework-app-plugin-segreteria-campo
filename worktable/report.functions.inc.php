@@ -10,7 +10,7 @@ switch ($wt_short_title) {
 					$parsed_url = parse_url($url);
 					parse_str($parsed_url['query'], $params);
 					$camila_update = urldecode($params['camila_update']);
-					$data = unserialize($camila_update);
+					$data = unserialize($camila_update, ['allowed_classes' => false]);
 					$camilakey_id = $data['camilakey_id'] ?? null;
 					
 					$service = $row->column[($row->number_of_columns)-1]->text;
@@ -36,7 +36,7 @@ switch ($wt_short_title) {
 					$parsed_url = parse_url($url);
 					parse_str($parsed_url['query'], $params);
 					$camila_update = urldecode($params['camila_update']);
-					$data = unserialize($camila_update);
+					$data = unserialize($camila_update, ['allowed_classes' => false]);
 					$camilakey_id = $data['camilakey_id'] ?? null;
 					
 					$service = $row->column[($row->number_of_columns)-1]->text;
@@ -62,7 +62,7 @@ switch ($wt_short_title) {
 					$parsed_url = parse_url($url);
 					parse_str($parsed_url['query'], $params);
 					$camila_update = urldecode($params['camila_update']);
-					$data = unserialize($camila_update);
+					$data = unserialize($camila_update, ['allowed_classes' => false]);
 					$camilakey_id = $data['camilakey_id'] ?? null;
 					
 					$service = $row->column[($row->number_of_columns)-1]->text;

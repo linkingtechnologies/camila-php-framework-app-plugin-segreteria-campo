@@ -290,9 +290,12 @@ export async function PreAccreditationsSummary({ client, html, render, root }) {
   }
 
   function stampaUrl(turno) {
-    const f1 = encodeURIComponent(` AND \${VOLONTARI PREACCREDITATI.TURNO} = '${turno}'`);
-    const f2 = encodeURIComponent(` AND \${MEZZI PREACCREDITATI.TURNO} = '${turno}'`);
-    const f3 = encodeURIComponent(` AND \${MATERIALI PREACCREDITATI.TURNO} = '${turno}'`);
+    // The framework accepts only " AND ${SHEET.COLUMN} = 'value'" with a quote
+    // inside the value doubled (CamilaWorkTable::requestFilters()).
+    const t = String(turno).replaceAll("'", "''");
+    const f1 = encodeURIComponent(` AND \${VOLONTARI PREACCREDITATI.TURNO} = '${t}'`);
+    const f2 = encodeURIComponent(` AND \${MEZZI PREACCREDITATI.TURNO} = '${t}'`);
+    const f3 = encodeURIComponent(` AND \${MATERIALI PREACCREDITATI.TURNO} = '${t}'`);
     return `?camila_worktable_add_child_filter_1=${f1}&camila_worktable_add_child_filter_2=${f2}&camila_worktable_add_child_filter_3=${f3}&camila_xml2pdf`;
   }
 

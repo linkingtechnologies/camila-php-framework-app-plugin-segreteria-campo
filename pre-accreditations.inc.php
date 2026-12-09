@@ -112,10 +112,13 @@ if (!isset($_REQUEST['camila_xml2pdf'])) {
 					$camilaUI->insertTitle('Modulistica', 'article');
 					$camilaUI->insertButton('?camila_xml2pdf', 'Elenco complessivo', 'moon');
 					foreach($r as $k => $v) {					
+						// The framework accepts only " AND ${SHEET.COLUMN} = 'value'", with a quote
+						// inside the value doubled (see CamilaWorkTable::requestFilters()).
+						$kq = str_replace("'", "''", (string) $k);
 						$u = '?';
-						$u.= 'camila_worktable_add_child_filter_1=' . urlencode(' AND ${VOLONTARI PREACCREDITATI.TURNO} = \''.$k.'\'');
-						$u.= '&camila_worktable_add_child_filter_2=' . urlencode(' AND ${MEZZI PREACCREDITATI.TURNO} = \''.$k.'\'');
-						$u.= '&camila_worktable_add_child_filter_3=' . urlencode(' AND ${MATERIALI PREACCREDITATI.TURNO} = \''.$k.'\'');
+						$u.= 'camila_worktable_add_child_filter_1=' . urlencode(' AND ${VOLONTARI PREACCREDITATI.TURNO} = \''.$kq.'\'');
+						$u.= '&camila_worktable_add_child_filter_2=' . urlencode(' AND ${MEZZI PREACCREDITATI.TURNO} = \''.$kq.'\'');
+						$u.= '&camila_worktable_add_child_filter_3=' . urlencode(' AND ${MATERIALI PREACCREDITATI.TURNO} = \''.$kq.'\'');
 						$u.= '&camila_xml2pdf';
 						$camilaUI->insertButton($u, 'Turno ' . $k, 'article');
 					}

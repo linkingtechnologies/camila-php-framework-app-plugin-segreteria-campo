@@ -77,7 +77,7 @@ Risposta:
 ```
 - Scansiona `CAMILA_APP_PATH/plugins/segreteria-campo/examples/it/`
 - Filtra `.xls`/`.xlsx`; chiave = parte del nome prima del primo `_`
-- Il `filepath` è relativo a `CAMILA_APP_PATH` (usato direttamente in `POST .../import`)
+- Il `filepath` è relativo a `CAMILA_APP_PATH` (usato direttamente in `POST .../import`). Il server lo accetta solo se cade dentro `CAMILA_APP_PATH/plugins/`, altrimenti risponde 404: gli esempi del plugin ci stanno, un percorso con `../` no
 
 ### POST /tables/{name}/import
 Body JSON: `{ "filepath": "/plugins/segreteria-campo/examples/it/file.xlsx" }`

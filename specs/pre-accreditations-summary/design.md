@@ -208,6 +208,19 @@ function stampaUrl(turno) {
 
 Il parametro `camila_xml2pdf` senza valore attiva la generazione PDF in Camila. Il chip **Tutti** rimane chip standard senza icona stampante.
 
+**Il filtro ha una forma obbligata.** Il framework non incolla piu' il parametro
+nella query: accetta solo esattamente ` AND ${FOGLIO.COLONNA} = 'valore'`, con
+una colonna che esiste, e ricostruisce lui l'SQL dal nome fisico della colonna e
+dal valore tra apici (`CamilaWorkTable::requestFilters()`, vedere
+`camila/specs/framework/worktable-query-filters.md`). Qualsiasi altra forma
+porta alla pagina *Accesso alla pagina non consentito*. Stessa forma per i
+pulsanti *Turno X* di `pre-accreditations.inc.php`.
+
+Un apostrofo nel nome del turno (`Turno dell'alba`) va raddoppiato nel valore:
+lo fanno `stampaUrl()` (`replaceAll("'", "''")`) e il PHP (`str_replace("'", "''", $k)`),
+e il framework lo rimette singolo prima di quotarlo. Un chiamante nuovo deve fare
+lo stesso, altrimenti il filtro e' rifiutato.
+
 ### 5.4 KPI bar
 
 Quattro blocchi con `title is-5` + `help`:
