@@ -578,8 +578,9 @@ tramite API, dall'utente della sessione.
    perche' (`transferTitle()`): «Non hai il permesso di scrivere nel registro dei trasferimenti.», oppure
    «Il registro dei trasferimenti (…) non è disponibile su questa installazione.» se la tabella non c'e'.
    `openTransfer()` ripete la stessa verifica, e `confirmTransfer()` ancora, come ultima difesa.
-   Limite noto: come per ogni permesso della SPA e' una guardia d'interfaccia; l'API non applica i flag
-   della scheda (vedi AGENTS.md §Permissions). Un errore di rete transitorio nella verifica vale come
+   La guardia dell'interfaccia non e' la sola: l'API rifiuta con 403 le scritture che la scheda non consente
+   ([permessi](https://github.com/linkingtechnologies/camila-php-framework/blob/master/camila/specs/api/schema/design.md#get-permissionstable)).
+   Un errore di rete transitorio nella verifica vale come
    «non disponibile» fino al ricaricamento della pagina.
 2. **L'ordine** in `confirmTransfer()`: prima l'`update` della risorsa, poi la riga di registro.
 3. **Se la riga di registro non si scrive**, l'`update` viene **annullato** (si rimettono i tre valori di
@@ -952,8 +953,9 @@ matita, cestino e Trasferisci sono `disabled` con `FOREIGN_TITLE`; il doppio cli
 `isReadOnly()` di step 2 ritorna vero per una scheda in modifica il cui `baseRow` e' di un'altra organizzazione, quindi il form si apre in sola
 lettura, **Salva** resta disattivato e `doSave()` esce (`readOnly`). Il `baseRow` c'e' solo a scheda caricata: finche' non c'e' non e' «altrui».
 
-**E' solo l'interfaccia.** L'API non applica nulla di tutto questo, come per gli altri permessi della SPA (AGENTS.md §Security): chi chiama
-l'API puo' modificare tutto. Il blocco vero sta nel framework e non e' configurato: `authorization.recordHandler` in `cf_api_controller.inc.php` (condizione
+**La restrizione sull'organizzazione e' solo nell'interfaccia.** L'API applica i permessi della scheda (chi non puo'
+modificarla riceve 403), ma non questa: chi ha il permesso di modifica sulla scheda, chiamando l'API, puo' modificare
+anche le risorse di un'altra organizzazione. Il blocco vero sta nel framework e non e' configurato: `authorization.recordHandler` in `cf_api_controller.inc.php` (condizione
 `codice-organizzazione = <gruppo>` su update/delete/increment, applicata da `updateSingle`, `deleteSingle` e `incrementSingle` in `api.include.php`)
 e `multiTenancy.handler` per forzare l'organizzazione alla creazione. Tenerne conto se si passa dalla guardia al controllo:
 `multiTenancy` toglie la colonna dai dati di un `update`, il che spezzerebbe un trasferimento (cambierebbe `organizzazione` e non il codice), e una regola
