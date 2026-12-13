@@ -1,0 +1,188 @@
+# Builds on Linux the two packages that the scripts of
+# https://github.com/linkingtechnologies/peichp build in WSL:
+#   local   build-win-segreteria-campo.sh       Windows package with PHP and nginx
+#   remote  build-remote-segreteria-campo.sh    files to copy on a PHP 8.3 server
+# The scripts are used as they are: PHP, nginx and the parameters come from them. Like in
+# WSL, a package takes the latest main of the framework, of peichp and of the plugins
+# (this one included), whatever branch the workflow is run from.
+# The remote script holds a placeholder for the MySQL string: never put a real one in it,
+# the packages are public.
+name: build packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Attach the packages to a GitHub release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: local
+            script: build-win-segreteria-campo.sh
+            package: segreteriacampo-win-local-nginx
+            html: nginx/html/
+          - target: remote
+            script: build-remote-segreteria-campo.sh
+            package: segreteriacampo-remote
+            html: ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # the build scripts; they download this plugin themselves
+      - uses: actions/checkout@v7
+        with:
+          repository: linkingtechnologies/peichp
+
+      - name: Read the PHP series from the build script
+        id: versions
+        run: |
+          series=$(sed -nE 's/^PHP_VERSION="([0-9]+\.[0-9]+).*/\1/p' build-worktable-app.sh)
+          test -n "$series" || { echo "PHP_VERSION not found"; exit 1; }
+          echo "php=$series" >> "$GITHUB_OUTPUT"
+
+      # only used to initialize the database: the package ships the Windows PHP
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ steps.versions.outputs.php }}
+          extensions: curl, exif, fileinfo, gd, mbstring, mysqli, openssl, pdo_mysql, pdo_sqlite, sqlite3, xsl, zip
+          ini-values: date.timezone=Europe/London
+          coverage: none
+
+      # In WSL (/proc/version says "microsoft") the init scripts run php.exe; elsewhere
+      # they look for php/bin/php inside the build. Put one there without editing any
+      # script: wrap the script that creates the build folder.
+      - name: Let the scripts use the Linux PHP
+        run: |
+          if grep -qi microsoft /proc/version; then echo "unexpected WSL kernel"; exit 1; fi
+          mv build-win-local-php-server.sh build-win-local-php-server.upstream.sh
+          cat > build-win-local-php-server.sh <<'EOF'
+          #!/bin/bash
+          set -e
+          "$(dirname "$0")/build-win-local-php-server.upstream.sh" "$@"
+          # with nginx (third argument) the PHP folder is inside it
+          if [ -n "$3" ]; then php_dir=build/nginx/php; else php_dir=build/php; fi
+          mkdir -p "$php_dir/bin"
+          printf '#!/bin/sh\nexec php "$@"\n' > "$php_dir/bin/php"
+          chmod +x "$php_dir/bin/php"
+          EOF
+          chmod +x ./*.sh
+
+      - name: Build
+        run: ./${{ matrix.script }}
+
+      - name: Remove the Linux PHP from the package
+        if: matrix.target == 'local'
+        run: zip -q -d ${{ matrix.package }}-*.zip 'nginx/php/bin/*'
+
+      # outside WSL the script packs the remote build as tar.gz: make it the zip WSL gives
+      - name: Turn the archive into a zip
+        if: matrix.target == 'remote'
+        run: |
+          archive=$(ls ${{ matrix.package }}-*.tar.gz)
+          mkdir "$RUNNER_TEMP/remote"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/remote"
+          (cd "$RUNNER_TEMP/remote" && zip -rq "$GITHUB_WORKSPACE/${archive%.tar.gz}.zip" ./)
+
+      # the scripts can go on after a failed step: look at what came out
+      - name: Unpack the package
+        run: unzip -q ${{ matrix.package }}-*.zip -d "$RUNNER_TEMP/check"
+
+      - name: Check the Windows package
+        if: matrix.target == 'local'
+        run: |
+          cd "$RUNNER_TEMP/check"
+          for f in avvia_server.bat ferma_server.bat nginx/nginx.exe nginx/php/php.exe; do
+            test -e "$f" || { echo "missing: $f"; exit 1; }
+          done
+          test ! -e nginx/php/bin || { echo "the Linux PHP is still in the package"; exit 1; }
+
+      - name: Check the server package
+        if: matrix.target == 'remote'
+        run: |
+          cd "$RUNNER_TEMP/check"
+          app=app/segreteriacampo
+          for f in cli.php index.php camila lib vendor $app/install.php $app/var/1270014001.inc.php \
+                   $app/plugins/segreteria-campo/tables; do
+            test -e "$f" || { echo "missing: $f"; exit 1; }
+          done
+          test ! -e nginx && test ! -e php || { echo "Windows programs in the server package"; exit 1; }
+          ! grep -q "%%" $app/install.php || { echo "install.php was not filled in"; exit 1; }
+          grep -q "mysql://" $app/var/database-config.inc.php || { echo "no MySQL string to edit"; exit 1; }
+
+      - name: Check the database
+        run: |
+          cd "$RUNNER_TEMP/check"
+          python3 - <<'EOF'
+          import glob, sqlite3
+          app = '${{ matrix.html }}app/segreteriacampo'
+          expected = len(glob.glob(app + '/plugins/segreteria-campo/tables/xls/it/*.xlsx'))
+          db = sqlite3.connect(app + '/var/db/camila.db')
+          sheets = db.execute('select count(*) from segreteriacampo_camila_worktables').fetchone()[0]
+          users = db.execute('select count(*) from segreteriacampo_camila_users').fetchone()[0]
+          print('worktables:', sheets, 'of', expected, '- users:', users)
+          assert expected > 0 and sheets >= expected, 'the segreteria-campo sheets were not created'
+          assert users >= 2, 'the initial accounts were not created'
+          EOF
+
+      # Served from the unpacked copy, so the package is not altered. Not for the server
+      # package: it points to the MySQL database of the server.
+      - name: Open the login page
+        if: matrix.target == 'local'
+        run: |
+          php -S 127.0.0.1:8000 -t "$RUNNER_TEMP/check/nginx/html" > "$RUNNER_TEMP/server.log" 2>&1 &
+          sleep 3
+          page=$(curl -sfL http://127.0.0.1:8000/app/segreteriacampo/) || { cat "$RUNNER_TEMP/server.log"; exit 1; }
+          grep -q "Nome utente" <<< "$page" || { echo "no login page"; cat "$RUNNER_TEMP/server.log"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: segreteriacampo-${{ matrix.target }}
+          path: ${{ matrix.package }}-*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: build
+    if: inputs.release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: segreteriacampo-*
+          merge-multiple: true
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'EOF'
+          ### Windows, in locale (`win-local-nginx`)
+
+          Estrarre lo ZIP e avviare `avvia_server.bat`.
+
+          ### Server con PHP 8.3 e MySQL (`remote`)
+
+          1. Copiare il contenuto dello ZIP nella cartella web del server.
+          2. Scrivere i dati di MySQL in `app/segreteriacampo/var/database-config.inc.php`, nella riga `$dsn`.
+          3. Aprire una sola volta `app/segreteriacampo/install.php` (crea le tabelle; rieseguirlo azzera i dati), poi cancellarlo.
+
+          **Cambiare le password iniziali prima di dare accesso.**
+          EOF
+
+          gh release create "segreteriacampo-$(date +%Y-%m-%d)-$GITHUB_RUN_NUMBER" \
+            segreteriacampo-*.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "ProtezioNET - Segreteria Campo $(date +%Y-%m-%d)" \
+            --notes-file notes.md
