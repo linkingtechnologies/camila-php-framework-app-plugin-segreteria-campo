@@ -16,9 +16,6 @@
 // views/shared. Entry points must therefore do:
 //
 //   import(`./app-boot.js?v=${VERSION}`).then(({ mountSpa }) => mountSpa({...}))
-//
-// Not converted: app-import-wizard.js, which renders inline and has no view
-// module to load.
 import { html, render } from "../../../../camila/js/lit-html/lit-html.js";
 import "./no-pull-refresh.js";
 

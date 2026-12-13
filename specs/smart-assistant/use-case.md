@@ -51,7 +51,7 @@ Promise.all([
 3. **Caso B — Servizi assenti:** il sistema mostra una card con:
    - Titolo: "Nessun servizio trovato"
    - Descrizione: suggerimento di importare i servizi di esempio
-   - CTA primaria → `?dashboard=iw` (Importa servizi di esempio)
+   - CTA primaria → `?dashboard=worktable--import-wizard` (Importa servizi di esempio)
    - CTA secondaria → `?dashboard=service-manager` (Gestione servizi, icona `ri-pushpin-line`)
 
 #### Controllo 2 — Attività brogliaccio

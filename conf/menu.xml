@@ -32,7 +32,7 @@
   <title>CONFIGURAZIONE</title>
   <lic_title>menu.segreteria-campo.m2</lic_title>
   <url>?dashboard=m2</url>
-  <pages>00,05,06,30,31,iw</pages>
+  <pages>00,05,06,30,31</pages>
  </tab>
  <tab>
   <id>m4</id>

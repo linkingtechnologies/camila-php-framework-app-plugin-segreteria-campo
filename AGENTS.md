@@ -73,7 +73,6 @@ Each SPA has a dedicated specification directory under `specs/`. Read the releva
 | SPA | Entry point | Views | Spec |
 |---|---|---|---|
 | Comunicazioni live | `app-comms-feed.js` | `views/comms-feed/` | [`specs/comms-feed/`](specs/comms-feed/) |
-| Import Wizard | `app-import-wizard.js` | — (inline) | [`specs/import-wizard/`](specs/import-wizard/) |
 | Mappe | `app-map-center.js` | `views/map-center/` | [`specs/map-center/`](specs/map-center/) |
 | Massive Check-in | `app-massive-check-in.js` | `views/massive-check-in/` (7 step) | [`specs/massive-check-in/`](specs/massive-check-in/) |
 | Massive Check-out | `app-massive-check-out.js` | `views/massive-check-out/` (4 step) | [`specs/massive-check-out/`](specs/massive-check-out/) |
@@ -175,10 +174,9 @@ SPA, ma ogni SPA ha un capitolo sotto *Gestione evento*:
 | Database risorse | *Database risorse* |
 | Smart Assistant | *L'assistente intelligente* |
 | modalita' totem | *Modalita' totem* |
-| Import Wizard | una frase in *Dati di esempio* |
+| Importa dati esempio (pagina `import-wizard` del plugin `worktable`) | una frase in *Dati di esempio* |
 
-**Hanno gia' la guida Markdown** (§Guide per pagina): tutte le SPA con una vista
-tranne Import Wizard, che renderizza inline e non ha una cartella sotto `views/`.
+**Hanno gia' la guida Markdown** (§Guide per pagina): tutte le SPA con una vista.
 Per queste e' la guida `views/<spa>/guide.it.md` ad aggiornarsi per prima; il capitolo
 dell'`.odt` resta finche' il manuale non viene ritirato. Le **dashboard PHP senza SPA**
 hanno la guida in `views/dashboards/<id>/`: Report (`m1`) e Riepilogo ospiti (`01`),
@@ -186,8 +184,8 @@ Attestati (`27`, `28`), le quattro pagine dei preaccreditamenti, Controllo dati 
 le mappe dei servizi (`12`, `12l`, e la pagina `m7` che le raccoglie) e le pagine di
 configurazione e server (`05`, `06`, `00`, `30`, `31`).
 `php docs/check-guides.php` elenca in fondo le altre dashboard raggiungibili che ne sono
-prive: oggi `22`-`26` (pianificazione, il cui tab e' commentato in `menu.xml`), `iw`
-(Import Wizard) e `gmap`/`omap` (GeoTracker, altra applicazione).
+prive: oggi `22`-`26` (pianificazione, il cui tab e' commentato in `menu.xml`)
+e `gmap`/`omap` (GeoTracker, altra applicazione).
 
 I capitoli del manuale in Markdown sono stati scritti dal vecchio manuale, dalle specifiche e dalle
 guide delle pagine, **non verificati contro l'interfaccia in uso**: dove non c'e' certezza il testo
@@ -299,7 +297,7 @@ Una spec directory contiene:
 
 **La copertura non è ancora completa.** Allo stato attuale:
 
-- senza `use-case.md`: `import-wizard`, `map-center`, `requests-board`
+- senza `use-case.md`: `map-center`, `requests-board`
 - senza `design.md`: nessuna
 
 Quando si modifica una SPA la cui spec manca, scrivere il file mancante seguendo la struttura in §Specification Style prima o insieme alla modifica.
@@ -806,9 +804,10 @@ forte, ma un TLA non supportato e' un errore di *parsing* che lascia la pagina
 bianca senza passare dal guard-rail `<script nomodule>`, e i totem non sono
 tutti uguali.
 
-**Non convertito**: `app-import-wizard.js`, che renderizza inline e non ha una
-view da caricare. E' l'unico entry point che tiene ancora il proprio
-`showError`.
+**L'importazione dei file di esempio** non e' piu' di questo plugin: la pagina sta nel plugin
+`worktable` (`?dashboard=worktable--import-wizard`, riservata agli amministratori), che cerca i
+file in `examples/<lingua>/` di ogni plugin installato. Qui restano solo i file, chiamati
+`NOME SCHEDA_descrizione.xlsx`.
 
 Una SPA non è raggiungibile finché non viene registrata lato PHP: vedere §SPA Registration (wiring PHP).
 
@@ -1007,7 +1006,6 @@ Queste non sono estensioni da introdurre: fanno già parte della superficie eser
 |---|---|
 | `sequence()` | `views/massive-check-in/step6.js`, `views/resource-manager/step2.js` — prefill di id progressivi |
 | `call()` | lookup codice totem in check-in / check-out / org-status; `views/smart-assistant/home.js` |
-| `importTable*`, `tables()` | `app-import-wizard.js` |
 | `permissions()` | `views/resource-manager/step1.js` (unica SPA con read-only fallback) |
 
 ---

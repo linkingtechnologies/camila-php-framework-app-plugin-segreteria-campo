@@ -232,7 +232,7 @@ export async function Home({ client, html, render, root }) {
                     </p>
                   </div>
                   <div class="media-right" style="display:flex;gap:.5rem">
-                    <a href="./index.php?dashboard=iw" class="button is-primary is-small">
+                    <a href="./index.php?dashboard=worktable--import-wizard" class="button is-primary is-small">
                       <span class="icon"><i class="ri-upload-2-line"></i></span>
                       <span>Importa servizi di esempio</span>
                     </a>
