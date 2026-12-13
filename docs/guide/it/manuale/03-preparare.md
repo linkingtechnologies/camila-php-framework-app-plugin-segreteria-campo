@@ -78,7 +78,7 @@ che *non ci sia nessun ridimensionamento della pagina*.
 
 ## 3.7 Dati di esempio e prove {#esempio}
 
-Per provare il programma o fare formazione c'è **Importa dati esempio** nel tab **AIUTO**: carica
+Per provare il programma o fare formazione c'è **Importa dati esempio** nel tab **CONFIGURAZIONE**: carica
 servizi e dati d'esempio. Apre la pagina *Importa esempi* degli strumenti WorkTable, riservata agli
 amministratori. Non usarlo su un'installazione già in uso. Conviene fare una prova
 completa (un'organizzazione fittizia che arriva, si sposta e parte) prima dell'evento.

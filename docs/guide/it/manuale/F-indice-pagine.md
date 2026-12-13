@@ -39,7 +39,7 @@ della pagina iniziale.
 | | Worktable Explorer | nel plugin *Worktable* |
 | | Info Server | [Info Server](guide:manuale/02-primi-passi#rete) |
 | | Backup | [Backup](guide:manuale/08-chiudere#backup) |
-| **AIUTO** | Manuale, Importa dati esempio | questa guida |
+| **AIUTO** | Manuale | questa guida |
 
 ## F.3 Pagine raggiungibili da altre pagine {#altre}
 

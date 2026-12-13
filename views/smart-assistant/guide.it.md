@@ -17,8 +17,8 @@ Controlla tre cose, ogni volta che apri la pagina.
 **Nessun servizio trovato**: l'elenco dei servizi è vuoto, e senza servizi non si
 possono assegnare le risorse. Hai due strade:
 
-- **Importa servizi di esempio** carica un elenco di servizi di esempio per
-  cominciare più in fretta;
+- **Importa servizi di esempio** (solo per l'amministratore) carica un elenco di
+  servizi di esempio per cominciare più in fretta;
 - **Gestione servizi** apre la pagina dove i servizi si creano a mano (vedi
   [Servizi](guide:service-manager)).
 
@@ -26,8 +26,8 @@ possono assegnare le risorse. Hai due strade:
 
 **Evento non configurato.** compare finché il nome del comune ha ancora il valore
 predefinito («Ornate»): l'evento va configurato prima di usare le altre
-funzioni. **Configura evento** porta direttamente alla pagina *Informazioni
-intervento*.
+funzioni. All'amministratore il pulsante **Configura evento** apre la pagina
+*Informazioni intervento*; gli altri utenti devono chiedere a un amministratore.
 
 ## Brogliaccio fermo {#brogliaccio}
 

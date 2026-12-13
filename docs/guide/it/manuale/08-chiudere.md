@@ -50,7 +50,7 @@ stampare gli attestati e prima di chiudere l'evento, e ogni tanto durante.
 
 ## 8.6 Backup {#backup}
 
-Si fa *almeno una volta al giorno*, e a ogni cambio turno. In *Configurazione*:
+Si fa *almeno una volta al giorno*, e a ogni cambio turno. Lo fa l'amministratore, in *Configurazione*:
 
 Si fa da *Configurazione → Backup*, che apre la pagina **Backup** degli strumenti *WorkTable*:
 

@@ -30,6 +30,7 @@ export async function Home({ client, html, render, root }) {
   let brogliaccioLastTs = null;   // timestamp ultimo record (Date) o null se tabella vuota
   let comuneUnconfigured = false; // true se template comune ha ancora il valore default
   let error = null;
+  let isAdmin = false;            // unknown = false: the CONFIGURAZIONE links stay hidden
   let collapsed = localStorage.getItem(LS_KEY) === "1";
 
   // popup brogliaccio
@@ -45,10 +46,11 @@ export async function Home({ client, html, render, root }) {
     rerender();
 
     try {
-      const [resServizi, resBrogliaccio, resComune] = await Promise.all([
+      const [resServizi, resBrogliaccio, resComune, resMe] = await Promise.all([
         client.table("servizi").list({ size: 1 }),
         client.table("brogliaccio").list({ include: ["data/ora"], size: 1, order: [["data/ora", "desc"]] }),
         client.call("GET", "/templates/comune").catch(() => null),
+        client.call("GET", "/whoami").catch(() => null),
       ]);
 
       hasServizi = getRecords(resServizi).length > 0;
@@ -65,6 +67,7 @@ export async function Home({ client, html, render, root }) {
       }
 
       comuneUnconfigured = resComune?.value === COMUNE_DEFAULT_VALUE;
+      isAdmin = resMe?.isAdmin === true;
     } catch (e) {
       error = e;
     } finally {
@@ -200,15 +203,17 @@ export async function Home({ client, html, render, root }) {
                       <strong>Evento non configurato.</strong>
                     </p>
                     <p class="is-size-7 has-text-grey">
-                      Il nome del comune è ancora impostato al valore predefinito ("${COMUNE_DEFAULT_VALUE}"). Configura l'evento prima di utilizzare le altre funzioni.
+                      Il nome del comune è ancora impostato al valore predefinito ("${COMUNE_DEFAULT_VALUE}"). ${isAdmin ? "Configura l'evento prima di utilizzare le altre funzioni." : "Chiedi a un amministratore di configurare l'evento."}
                     </p>
                   </div>
-                  <div class="media-right">
-                    <a href="./index.php?dashboard=05" class="button is-primary is-light is-small">
-                      <span class="icon"><i class="ri-calendar-line"></i></span>
-                      <span>Configura evento</span>
-                    </a>
-                  </div>
+                  ${isAdmin ? html`
+                    <div class="media-right">
+                      <a href="./index.php?dashboard=05" class="button is-primary is-light is-small">
+                        <span class="icon"><i class="ri-calendar-line"></i></span>
+                        <span>Configura evento</span>
+                      </a>
+                    </div>
+                  ` : ""}
                 </div>
               </div>
             </div>
@@ -228,14 +233,16 @@ export async function Home({ client, html, render, root }) {
                       <strong>Nessun servizio trovato</strong>
                     </p>
                     <p class="is-size-7 has-text-grey">
-                      Importa un file con i servizi di esempio per iniziare più velocemente
+                      ${isAdmin ? "Importa un file con i servizi di esempio per iniziare più velocemente" : "Inseriscili da Gestione servizi"}
                     </p>
                   </div>
                   <div class="media-right" style="display:flex;gap:.5rem">
-                    <a href="./index.php?dashboard=worktable--import-wizard" class="button is-primary is-small">
-                      <span class="icon"><i class="ri-upload-2-line"></i></span>
-                      <span>Importa servizi di esempio</span>
-                    </a>
+                    ${isAdmin ? html`
+                      <a href="./index.php?dashboard=worktable--import-wizard" class="button is-primary is-small">
+                        <span class="icon"><i class="ri-upload-2-line"></i></span>
+                        <span>Importa servizi di esempio</span>
+                      </a>
+                    ` : ""}
                     <a href="./index.php?dashboard=service-manager" class="button is-primary is-light is-small">
                       <span class="icon"><i class="ri-pushpin-line"></i></span>
                       <span>Gestione servizi</span>

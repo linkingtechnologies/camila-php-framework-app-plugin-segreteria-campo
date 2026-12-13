@@ -154,7 +154,7 @@ Exceptions:
   because it lives on the home page. Its view module is `home.js` (`mountSpa` option `module`).
 * **Worktable Explorer** has its button in `dashboard_m2.inc.php` and points to
   `?dashboard=worktable--worktable-explorer`: this plugin has no explorer of its own. Backup, server info
-  (same tab) and **Importa dati esempio** (tab AIUTO) are pages of the `worktable` plugin too. Example files
+  and **Importa dati esempio** (same tab, `<admin>` in `conf/menu.xml`) are pages of the `worktable` plugin too. Example files
   stay here, in `examples/<lang>/`, named `SHEET NAME_description.xlsx`.
 
 **Totem mode.** `dashboard_m0.inc.php` recognizes a totem user

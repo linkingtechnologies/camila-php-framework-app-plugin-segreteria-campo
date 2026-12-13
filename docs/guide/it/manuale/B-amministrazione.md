@@ -28,7 +28,7 @@ file ottenuto e reimportarlo. Si usa per:
 - il *database delle risorse*: Organizzazioni, Volontari, Mezzi, Materiali, anche non
   preaccreditati ([Le anagrafiche](guide:manuale/03-preparare#anagrafiche)).
 
-I dati e i servizi di esempio si caricano con **Importa dati esempio** nel tab **AIUTO**.
+I dati e i servizi di esempio si caricano con **Importa dati esempio** nel tab **CONFIGURAZIONE**.
 
 ## B.3 Cambiare la struttura delle schede {#struttura}
 

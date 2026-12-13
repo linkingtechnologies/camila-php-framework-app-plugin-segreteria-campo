@@ -33,6 +33,7 @@
   <lic_title>menu.segreteria-campo.m2</lic_title>
   <url>?dashboard=m2</url>
   <pages>05,06</pages>
+  <admin>true</admin>
  </tab>
  <tab>
   <id>m4</id>
