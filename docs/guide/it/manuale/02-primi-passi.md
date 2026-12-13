@@ -74,8 +74,7 @@ Sotto il nome dell'applicazione ci sono i tab:
 - **VERIFICA DATI**: il [Controllo dati](guide:dashboards/ic1);
 - **CONFIGURAZIONE**: [Informazioni intervento](guide:dashboards/05), [Carica
   loghi](guide:dashboards/06), il **Worktable Explorer** (uno strumento tecnico, che sta nel plugin
-  *Worktable*), [Info Server](guide:dashboards/00) e i due backup ([schede](guide:dashboards/30),
-  [applicazione](guide:dashboards/31));
+  *Worktable*), [Info Server](guide:dashboards/00) e il [Backup](guide:manuale/08-chiudere#backup);
 - **AIUTO**: il pulsante **Manuale**, **Importa dati esempio** e la versione del programma.
 
 ### La modalità totem {#totem}

@@ -36,4 +36,4 @@ Sono numeri istantanei: la pagina non si aggiorna da sola, ricaricala per vederl
 
 Prima di aprire il campo, un'occhiata allo spazio libero sul disco; durante l'evento,
 se il programma rallenta, RAM e CPU dicono se il server è sotto sforzo. Per salvare
-i dati usa invece i [backup](guide:dashboards/31).
+i dati usa invece i [backup](guide:manuale/08-chiudere#backup).

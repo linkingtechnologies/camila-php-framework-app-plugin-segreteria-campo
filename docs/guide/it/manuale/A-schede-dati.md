@@ -3,7 +3,7 @@
 *Argomento avanzato.* Sono le voci della barra in alto (*Rubrica*, *Richieste*, *Risorse*,
 *Servizi*, e per l'amministratore *Amministrazione*…): non è da lì che si comincia, ma dalla pagina iniziale
 ([La pagina iniziale](guide:manuale/02-primi-passi#home)). Le pagine del programma (check-in, movimentazione, mappe…) sono pensate per
-lavorare senza toccare i dati direttamente. Sotto, però, tutto è memorizzato in **schede dati**, e
+lavorare senza toccare i dati direttamente. Sotto, però, tutto è memorizzato in *schede dati*, e
 conoscerle serve per le procedure senza una pagina dedicata ([Tracciare e
 comunicare](guide:manuale/06-tracciare), [Campo di accoglienza](guide:manuale/07-accoglienza)), per le
 correzioni e per l'amministrazione.

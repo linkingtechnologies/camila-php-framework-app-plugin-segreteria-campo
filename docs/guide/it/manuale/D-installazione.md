@@ -35,7 +35,7 @@ Si scompatta l'archivio (circa 140 MB), si avvia `avvia_server.bat` e si ferma c
 
 I dati dell'evento si salvano con i [backup](guide:manuale/08-chiudere#backup). Per aggiornare il
 programma si scarica l'ultima versione e si ripete l'installazione: prima di farlo, fai un
-[Backup applicazione](guide:dashboards/31). *La procedura di aggiornamento senza perdere i dati non è
+[backup](guide:manuale/08-chiudere#backup) di dati e configurazioni. *La procedura di aggiornamento senza perdere i dati non è
 descritta qui.* [DA VERIFICARE]
 
 ## D.5 Risorse utili {#risorse}

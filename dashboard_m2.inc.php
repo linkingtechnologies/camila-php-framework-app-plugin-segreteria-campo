@@ -28,10 +28,7 @@ $_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '<div class="col-xs-12 col-md-4 
 $camilaUI->insertButton('?dashboard=00', 'Info Server','globe');
 $_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '</div>'));
 $_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '<div class="col-xs-12 col-md-4 column is-12-mobile is-4-desktop">'));
-$camilaUI->insertButton('?dashboard=30', 'Backup schede dati','download');
-$_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '</div>'));
-$_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '<div class="col-xs-12 col-md-4 column is-12-mobile is-4-desktop">'));
-$camilaUI->insertButton('?dashboard=31', 'Backup applicazione','download');
+$camilaUI->insertButton('?dashboard=worktable--backup', 'Backup','download');
 $_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '</div>'));
 $_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '</div>'));
 $camilaUI->closeBox();

@@ -60,7 +60,7 @@ Sono configurazioni, non programmi: chi li modifica deve conoscere la struttura 
 ## B.6 Strumenti di servizio {#strumenti}
 
 - [Info Server](guide:dashboards/00): indirizzi e stato del computer che ospita il programma;
-- [Backup schede dati](guide:dashboards/30) e [Backup applicazione](guide:dashboards/31);
+- [Backup](guide:manuale/08-chiudere#backup) delle schede dati e dell'applicazione;
 - [Controllo dati](guide:dashboards/ic1).
 
 ## B.7 Azzerare i dati a fine evento {#azzerare}

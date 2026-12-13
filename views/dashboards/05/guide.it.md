@@ -38,6 +38,6 @@ servizi.
 ## Prima di toccare qualcosa {#cautela}
 
 - Salva in un punto sicuro i valori attuali (una schermata basta) o fai prima un
-  [backup dell'applicazione](guide:dashboards/31): le configurazioni sono incluse.
+  [backup dell'applicazione](guide:manuale/08-chiudere#backup): le configurazioni sono incluse.
 - Non cambiare i modelli a evento in corso se non serve: i documenti già stampati e
   quelli nuovi avrebbero un aspetto diverso.

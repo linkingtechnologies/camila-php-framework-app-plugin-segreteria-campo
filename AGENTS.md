@@ -182,7 +182,7 @@ dell'`.odt` resta finche' il manuale non viene ritirato. Le **dashboard PHP senz
 hanno la guida in `views/dashboards/<id>/`: Report (`m1`) e Riepilogo ospiti (`01`),
 Attestati (`27`, `28`), le quattro pagine dei preaccreditamenti, Controllo dati (`ic1`)
 le mappe dei servizi (`12`, `12l`, e la pagina `m7` che le raccoglie) e le pagine di
-configurazione e server (`05`, `06`, `00`, `30`, `31`).
+configurazione e server (`05`, `06`, `00`).
 `php docs/check-guides.php` elenca in fondo le altre dashboard raggiungibili che ne sono
 prive: oggi `22`-`26` (pianificazione, il cui tab e' commentato in `menu.xml`)
 e `gmap`/`omap` (GeoTracker, altra applicazione).

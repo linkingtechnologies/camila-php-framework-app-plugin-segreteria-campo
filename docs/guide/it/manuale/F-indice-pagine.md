@@ -38,8 +38,7 @@ della pagina iniziale.
 | | Carica loghi | [Carica loghi](guide:dashboards/06) |
 | | Worktable Explorer | nel plugin *Worktable* |
 | | Info Server | [Info Server](guide:dashboards/00) |
-| | Backup schede dati | [Backup schede dati](guide:dashboards/30) |
-| | Backup applicazione | [Backup applicazione](guide:dashboards/31) |
+| | Backup | [Backup](guide:manuale/08-chiudere#backup) |
 | **AIUTO** | Manuale, Importa dati esempio | questa guida |
 
 ## F.3 Pagine raggiungibili da altre pagine {#altre}

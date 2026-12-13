@@ -52,8 +52,16 @@ stampare gli attestati e prima di chiudere l'evento, e ogni tanto durante.
 
 Si fa *almeno una volta al giorno*, e a ogni cambio turno. In *Configurazione*:
 
-- [Backup schede dati](guide:dashboards/30): un file per scheda;
-- [Backup applicazione](guide:dashboards/31): un archivio unico con i dati e le configurazioni.
+Si fa da *Configurazione → Backup*, che apre la pagina **Backup** degli strumenti *WorkTable*:
+
+- le *schede dati*: spunta quelle che vuoi e premi *Scarica selezionate*. Con una scheda
+  scarichi il suo file Excel, con più schede un solo archivio `.zip` che le contiene;
+- *Dati e configurazioni (.zip)*: un archivio con un file `.csv` per ogni tabella, utenti
+  compresi, e la cartella `templates` con i parametri dell'evento;
+- *File del database SQLite*: la copia dell'intero database, se l'applicazione usa SQLite.
+
+Le ultime due voci le vede solo un amministratore. Gli allegati non sono inclusi. I file
+contengono dati personali: conservali dove possono leggerli solo le persone autorizzate.
 
 I file contengono dati personali: conservali dove possono vederli solo le persone autorizzate.
 
