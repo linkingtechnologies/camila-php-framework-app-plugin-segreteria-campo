@@ -125,7 +125,8 @@ the SPA answers "how many do I expect and how many arrived".
 
 Operations already in use (not extensions to introduce): `sequence()` in `massive-check-in/step6.js` and
 `resource-manager/step2.js`; `call()` for the totem codes in check-in, check-out, org-status and in
-`smart-assistant`; `permissions()` in `resource-manager/step1.js`, the only page with a read-only fallback.
+`smart-assistant`, and for `/whoami` in `resource-manager/step1.js`; `permissions()` in
+`intervention-manager`, `team-manager`, `stock-manager` and `resource-manager` (`step1.js`, `orgs.js`).
 Existing pages use almost only the `eq` operator: check any other against these tables before relying on it.
 
 ---
@@ -263,8 +264,7 @@ with a local `isSessionError()` (`err.payload.code`), the sentence `SESSIONE_NON
 
 * the five copies of `userFriendlyErrorText` choose in the `auth` branch between the session sentence and
   *Permessi insufficienti per questa operazione.*;
-* `map-center`, `resource-board`, `stock-manager`, `service-manager`, `warehouse-manager`,
-  `resource-manager/step2` and `smart-assistant` have a local `errorText()` doing the same, with the button
+* the other views have a local `errorText()`, or the same branch inline (`smart-assistant`), with the button
   before *Riprova*;
 * **per-row writes** (`massive-check-in` steps 3, 5, 7): each row says *Sessione non piu' valida*
   (`SESSIONE_BREVE`), the full sentence and button appear once;
