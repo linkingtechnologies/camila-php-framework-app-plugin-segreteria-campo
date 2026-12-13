@@ -1258,6 +1258,10 @@ Ne discende la cosa da dire all'operatore: **ricaricare non basta**, perche' il
 reload non riscrive `session_id`. Serve rifare l'accesso (`cf_logout.php`), e
 questo mette fuori l'altra postazione — e' un ping-pong, non una convivenza.
 
+**La sessione ha anche una scadenza**, dal 2026-12-13: 24 ore dal login (`users.session_end`) e 12 ore
+senza richieste (`CAMILA_SESSION_MAX`, `CAMILA_SESSION_IDLE`; `camila/specs/auth/session.md` nel
+framework). Una pagina che interroga il server da sola (es. comunicazioni live) conta come attivita'.
+
 **Dal 2026-12-08 vale anche per le pagine PHP**: `header.php` accetta l'utente
 della sessione PHP solo finche' `users.session_id` coincide, altrimenti svuota la
 sessione e mostra il form di accesso con *La sessione è stata chiusa…*. Quindi

@@ -16,6 +16,10 @@ accesso, con il messaggio *La sessione è stata chiusa*. Oltre che per un access
 postazione, la sessione si chiude anche quando un amministratore reimposta la tua password o la tua
 verifica in due passaggi. Basta accedere di nuovo.
 
+La sessione finisce anche per scadenza: 24 ore dopo l'accesso, o dopo 12 ore senza attività. La
+schermata di accesso dice che è scaduta. Anche qui basta accedere di nuovo. Chi apre il campo al
+mattino conviene che esca e rientri, così la scadenza non arriva a metà giornata.
+
 *Permessi insufficienti per questa operazione* è invece un'altra cosa: l'utente non ha il permesso
 per quell'azione.
 

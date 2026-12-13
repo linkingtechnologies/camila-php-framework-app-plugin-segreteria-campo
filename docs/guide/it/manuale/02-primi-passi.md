@@ -45,6 +45,8 @@ Regole d'uso:
 - ogni utente, al primo accesso, cambia la propria password da *Preferenze* (in alto a destra) e
   poi *CAMBIA PASSWORD DI ACCESSO*;
 - a fine sessione si esce con *Esci*, sempre in alto a destra;
+- l'accesso vale al massimo 24 ore, e si chiude prima dopo 12 ore senza attività o chiudendo il
+  browser: poi si accede di nuovo;
 - *un utente alla volta per postazione.* Se lo stesso utente entra da un altro browser o
   dispositivo, l'ultimo accesso toglie il posto agli altri, che vedranno il messaggio di sessione
   non valida ([Problemi frequenti](guide:manuale/G-problemi#sessione)). Meglio un utente per
