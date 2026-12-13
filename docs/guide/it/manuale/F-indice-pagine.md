@@ -37,7 +37,7 @@ della pagina iniziale.
 | **CONFIGURAZIONE** | Informazioni intervento | [Informazioni intervento](guide:dashboards/05) |
 | | Carica loghi | [Carica loghi](guide:dashboards/06) |
 | | Worktable Explorer | nel plugin *Worktable* |
-| | Info Server | [Info Server](guide:dashboards/00) |
+| | Info Server | [Info Server](guide:manuale/02-primi-passi#rete) |
 | | Backup | [Backup](guide:manuale/08-chiudere#backup) |
 | **AIUTO** | Manuale, Importa dati esempio | questa guida |
 

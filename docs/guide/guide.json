@@ -75,7 +75,6 @@
       "source": ["dashboard_m2.inc.php"] },
     { "view": "dashboards/06", "title": "Carica loghi", "group": "Funzionalità · Configurazione",
       "source": ["dashboard_05.inc.php"] },
-    { "view": "dashboards/00", "title": "Info Server", "group": "Funzionalità · Configurazione" },
     { "view": "smart-assistant", "title": "L'assistente intelligente", "group": "Funzionalità · Pagina iniziale", "floating": false, "page": "m0" }
   ]
 }

@@ -29,7 +29,7 @@ attraverso un'interfaccia di programma (API). Non serve Internet per l'uso in re
 
 Si scompatta l'archivio (circa 140 MB), si avvia `avvia_server.bat` e si ferma con
 `ferma_server.bat`. Gli indirizzi per collegare altre postazioni sono in
-[Info Server](guide:dashboards/00).
+[Info Server](guide:manuale/02-primi-passi#rete).
 
 ## D.4 Backup e aggiornamento {#backup}
 

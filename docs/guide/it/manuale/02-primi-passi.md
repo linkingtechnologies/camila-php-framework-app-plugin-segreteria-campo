@@ -18,8 +18,15 @@ ferma. Per riaprire il programma scrivi di nuovo l'indirizzo nel browser (rilanc
 ### Collegare altre postazioni {#rete}
 
 Altri computer, tablet o telefoni sulla stessa rete aprono lo stesso indirizzo nel loro browser. La
-pagina [Info Server](guide:dashboards/00) (*Configurazione*) mostra gli indirizzi con cui il
-computer si raggiunge dalla rete.
+pagina **Info Server** (*Configurazione*), che apre quella degli strumenti *WorkTable*, elenca gli
+indirizzi con cui il computer si raggiunge dalla rete, ognuno con un pulsante *Copia*. Se sono più
+di uno, prova prima quelli che cominciano con `192.168.`: altri possono appartenere a schede di
+rete virtuali.
+
+Un amministratore vi trova anche lo stato del computer: versione di PHP, spazio libero sul disco,
+memoria, carico del processore e dimensione del database. Prima di aprire il campo conviene
+guardare lo spazio libero; se il programma rallenta, memoria e carico dicono se il computer è sotto
+sforzo.
 
 ## 2.2 Accedere {#accesso}
 
@@ -74,7 +81,7 @@ Sotto il nome dell'applicazione ci sono i tab:
 - **VERIFICA DATI**: il [Controllo dati](guide:dashboards/ic1);
 - **CONFIGURAZIONE**: [Informazioni intervento](guide:dashboards/05), [Carica
   loghi](guide:dashboards/06), il **Worktable Explorer** (uno strumento tecnico, che sta nel plugin
-  *Worktable*), [Info Server](guide:dashboards/00) e il [Backup](guide:manuale/08-chiudere#backup);
+  *Worktable*), [Info Server](guide:manuale/02-primi-passi#rete) e il [Backup](guide:manuale/08-chiudere#backup);
 - **AIUTO**: il pulsante **Manuale**, **Importa dati esempio** e la versione del programma.
 
 ### La modalità totem {#totem}

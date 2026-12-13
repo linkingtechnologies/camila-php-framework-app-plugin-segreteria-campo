@@ -59,7 +59,7 @@ Sono configurazioni, non programmi: chi li modifica deve conoscere la struttura 
 
 ## B.6 Strumenti di servizio {#strumenti}
 
-- [Info Server](guide:dashboards/00): indirizzi e stato del computer che ospita il programma;
+- [Info Server](guide:manuale/02-primi-passi#rete): indirizzi e stato del computer che ospita il programma;
 - [Backup](guide:manuale/08-chiudere#backup) delle schede dati e dell'applicazione;
 - [Controllo dati](guide:dashboards/ic1).
 
