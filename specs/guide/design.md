@@ -199,7 +199,7 @@ API restituita: `open()`, `close()`, `sync()`, `destroy()`. `sync()` la chiama
 * Percorsi da `import.meta.url` (`views/shared/guide.js`): `../<view>/guide.<lingua>.md`, `../../docs/guide/guide.json`; per una voce con `file` (i capitoli) il percorso del campo, dalla radice del plugin, con `{lang}` sostituito. `guide-version.inc.php` guarda anche `views/dashboards/*/` e `docs/guide/*/manuale/`.
 * Versione in coda (`?v=VERSION`), come ogni import del plugin. In `guide.php` la versione e' l'mtime piu' recente tra i file delle guide.
 * Lingua: `window.APP_CONFIG.lang`, poi `<html lang>`, poi `default`; se non e' in `languages`, `default`. Se manca la guida in quella lingua si prova `default`.
-* **La lingua non arriva ancora alle SPA**: `APP_CONFIG` contiene solo `baseUrl` e i parametri dell'API. Per valorizzarlo serve una riga in `mountMiniApp` (`camila/ui.class.inc.php`, framework). Fino ad allora vale `<html lang>`.
+* La lingua arriva alle SPA in `APP_CONFIG.lang`, messa da `mountMiniApp()` (framework, dal 2026-12-13); con un framework precedente vale `<html lang>`.
 
 ## 6. Identificativi
 
@@ -247,5 +247,5 @@ dal PHP: nessuna modifica al framework e nessun elenco di pulsanti da tenere.
 
 * **Divergenza dal modello "guida nel box di testata"**: il pulsante sta in `app-boot.js` e non in ciascuna testata, perche' ogni passo dei wizard disegna la propria; cosi' non si tocca nessuna vista e il passo corrente lo conosce gia' il boot.
 * Il pulsante e' `position:fixed`, `z-index:900`; il pannello `z-index:9500`. Le finestre e gli overlay delle viste usano 1000 (richieste, consumabili), 1200 (scanner QR) e 9000 (selettore di posizione su mappa, `views/shared/map-picker.js`): il pulsante sta sotto di loro, il pannello sopra, cosi' una finestra aperta mentre la guida e' visibile non la copre.
-* `VERSION` in `app-boot.js` e' `window.APP_CONFIG?.version || Date.now()` e `APP_CONFIG` non ha `version`: oggi vale sempre `Date.now()`, quindi la cache del browser non aiuta. E' un comportamento preesistente.
+* `VERSION` in `app-boot.js` e' `window.APP_CONFIG?.version || Date.now()`. `mountMiniApp()` (framework, dal 2026-12-13) mette in `APP_CONFIG` una versione che cambia quando cambiano i file del plugin, guide comprese: finche' restano uguali lavora la cache del browser. Con un framework precedente vale `Date.now()`.
 * **Distribuzione**: `install-camila-app-plugin.sh` clona il repository GitHub del plugin e copia tutto (`cp -r repo/*`), quindi guide, `guide.php` e `docs/` arrivano nel pacchetto senza altri passaggi. Ne segue che il lavoro va portato nel repository del plugin (non nella copia installata) prima di una versione, e che `docs/it/manual.odt` viaggia solo se e' stato committato.

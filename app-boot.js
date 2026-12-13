@@ -7,10 +7,10 @@
 //
 // WHY THIS FILE IS IMPORTED DYNAMICALLY, AND WITH A VERSION
 //
-// mountMiniApp() emits `<script type="module" src="./plugins/<p>/app-<id>.js">`
-// with no query string, so the browser caches the entry point indefinitely.
-// That is why entry points are thin shells and all the real code sits behind
-// versioned `import(...?v=VERSION)` calls. A static `import "./app-boot.js"`
+// mountMiniApp() versions the URL of the entry point only. A static import
+// inside it carries no query string, so the browser may keep the imported file
+// for good. That is why entry points are thin shells and all the real code sits
+// behind versioned `import(...?v=VERSION)` calls. A static `import "./app-boot.js"`
 // from an entry point would inherit that same cacheless URL and freeze this
 // file in the browser too - the exact trap AGENTS.md describes for
 // views/shared. Entry points must therefore do:

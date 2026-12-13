@@ -252,10 +252,10 @@ corsivo.
 **Lingue.** `guide.<lingua>.md`, con ripiego sulla lingua predefinita
 dell'indice. La guida italiana e' la fonte: le traduzioni si controllano sugli
 identificativi, non sulle etichette, perche' l'interfaccia e' tutta in italiano.
-La lingua della pagina non arriva ancora alle SPA (`APP_CONFIG` ha solo
-`baseUrl` e i parametri dell'API): `guide.js` legge `APP_CONFIG.lang`, poi
-`<html lang>`. Per valorizzare `APP_CONFIG.lang` serve una riga in
-`mountMiniApp` (`camila/ui.class.inc.php`, framework).
+La lingua della pagina arriva alle SPA in `APP_CONFIG.lang`, messa da
+`mountMiniApp()` (framework, dal 2026-12-13): `guide.js` legge quella, poi
+`<html lang>`, e ripiega sulla lingua predefinita se non e' fra quelle
+dell'indice.
 
 ### Regola di allineamento
 
@@ -792,12 +792,12 @@ cambio pagina, cambio scheda): quelli restano a carico della vista. Il `resource
 
 ### Perche' l'import di `app-boot.js` e' dinamico
 
-`mountMiniApp()` emette `<script type="module" src="./plugins/<p>/app-<id>.js">`
-**senza query string**: l'entry point e' l'unico file del plugin che il browser
-cachea a tempo indeterminato. E' la ragione per cui questi file sono gusci e
-tutto il resto passa da `import(...?v=VERSION)`. Un `import "./app-boot.js"`
-statico erediterebbe quell'URL senza versione e congelerebbe anche il boot — la
-stessa trappola descritta in §Moduli condivisi, qui con un piano in piu'.
+`mountMiniApp()` emette `<script type="module" src="./plugins/<p>/app-<id>.js?v=<versione>">`.
+La versione cambia quando cambiano i file del plugin, ma **non si propaga** agli
+import statici: un `import "./app-boot.js"` chiederebbe un URL senza versione,
+che il browser puo' tenere in cache a oltranza — la stessa trappola descritta in
+§Moduli condivisi, qui con un piano in piu'. E' la ragione per cui questi file
+sono gusci e tutto il resto passa da `import(...?v=VERSION)`.
 
 Un `.then()` invece del `top-level await`: non c'e' un motivo di compatibilita'
 forte, ma un TLA non supportato e' un errore di *parsing* che lascia la pagina

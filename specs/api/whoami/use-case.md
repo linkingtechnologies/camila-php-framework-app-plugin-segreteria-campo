@@ -8,7 +8,7 @@ UC-WHO — Conoscere l'utente Camila che sta usando la SPA, e il suo gruppo
 
 ## Contesto di sistema
 
-Le SPA ricevono dalla pagina solo l'indirizzo dell'API (`APP_CONFIG`) e la REST API non espone la tabella degli utenti di Camila. Senza questo endpoint il browser non ha modo di sapere a quale gruppo appartiene chi lavora. Il gruppo (`users.grp`) e' il dato con cui Camila governa visibilita' e valori predefiniti; qui serve per usarlo come predefinito dei filtri e degli inserimenti quando coincide con il codice di un'organizzazione.
+Dalla pagina le SPA non ricevono il gruppo (`APP_CONFIG` ha l'indirizzo dell'API, la lingua e la versione) e la REST API non espone la tabella degli utenti di Camila. Senza questo endpoint il browser non ha modo di sapere a quale gruppo appartiene chi lavora. Il gruppo (`users.grp`) e' il dato con cui Camila governa visibilita' e valori predefiniti; qui serve per usarlo come predefinito dei filtri e degli inserimenti quando coincide con il codice di un'organizzazione.
 
 ---
 
