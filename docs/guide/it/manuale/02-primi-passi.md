@@ -81,10 +81,10 @@ Sotto il nome dell'applicazione ci sono i tab:
 - **PREACCREDITAMENTI**: l'[ingresso](guide:dashboards/pre-accreditations) con il riepilogo e le
   tabelle per turno;
 - **VERIFICA DATI**: il [Controllo dati](guide:dashboards/ic1);
-- **CONFIGURAZIONE** (solo per l'amministratore): [Informazioni intervento](guide:dashboards/05), [Carica
-  loghi](guide:dashboards/06), il **Worktable Explorer** (uno strumento tecnico, che sta nel plugin
-  *Worktable*), [Info Server](guide:manuale/02-primi-passi#rete), il [Backup](guide:manuale/08-chiudere#backup) e
-  **Importa dati esempio**;
+- **CONFIGURAZIONE** (solo per l'amministratore), in tre sezioni: *Evento*, con [Informazioni
+  intervento](guide:dashboards/05) e [Carica loghi](guide:dashboards/06); *Database*, con il **Worktable
+  Explorer** (uno strumento tecnico, che sta nel plugin *Worktable*) e **Importa dati esempio**; *Server*, con
+  [Info Server](guide:manuale/02-primi-passi#rete) e il [Backup](guide:manuale/08-chiudere#backup);
 - **AIUTO**: il pulsante **Manuale** e la versione del programma.
 
 ### La modalità totem {#totem}
