@@ -2,6 +2,8 @@
 # https://github.com/linkingtechnologies/peichp build in WSL:
 #   local   build-win-segreteria-campo.sh       Windows package with PHP and nginx
 #   remote  build-remote-segreteria-campo.sh    files to copy on a PHP 8.3 server
+# and an experimental one, never attached to a release (synthetic data only):
+#   local-grugletdb  build-win-segreteria-campo-grugletdb.sh  Windows package on GrugletDB
 # The scripts are used as they are: PHP, nginx and the parameters come from them. Like in
 # WSL, a package takes the latest main of the framework, of peichp and of the plugins
 # (this one included), whatever branch the workflow is run from.
@@ -23,6 +25,8 @@ permissions:
 jobs:
   build:
     name: ${{ matrix.target }}
+    # the experimental package must not hold back the release of the others
+    continue-on-error: ${{ matrix.target == 'local-grugletdb' }}
     strategy:
       fail-fast: false
       matrix:
@@ -35,6 +39,10 @@ jobs:
             script: build-remote-segreteria-campo.sh
             package: segreteriacampo-remote
             html: ''
+          - target: local-grugletdb
+            script: build-win-segreteria-campo-grugletdb.sh
+            package: segreteriacampo-win-local-nginx-grugletdb
+            html: nginx/html/
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -81,7 +89,7 @@ jobs:
         run: ./${{ matrix.script }}
 
       - name: Remove the Linux PHP from the package
-        if: matrix.target == 'local'
+        if: matrix.target != 'remote'
         run: zip -q -d ${{ matrix.package }}-*.zip 'nginx/php/bin/*'
 
       # outside WSL the script packs the remote build as tar.gz: make it the zip WSL gives
@@ -98,7 +106,7 @@ jobs:
         run: unzip -q ${{ matrix.package }}-*.zip -d "$RUNNER_TEMP/check"
 
       - name: Check the Windows package
-        if: matrix.target == 'local'
+        if: matrix.target != 'remote'
         run: |
           cd "$RUNNER_TEMP/check"
           for f in avvia_server.bat ferma_server.bat nginx/nginx.exe nginx/php/php.exe; do
@@ -120,6 +128,7 @@ jobs:
           grep -q "mysql://" $app/var/database-config.inc.php || { echo "no MySQL string to edit"; exit 1; }
 
       - name: Check the database
+        if: matrix.target != 'local-grugletdb'
         run: |
           cd "$RUNNER_TEMP/check"
           python3 - <<'EOF'
@@ -134,10 +143,28 @@ jobs:
           assert users >= 2, 'the initial accounts were not created'
           EOF
 
+      - name: Check the GrugletDB database
+        if: matrix.target == 'local-grugletdb'
+        run: |
+          cd "$RUNNER_TEMP/check/${{ matrix.html }}"
+          php <<'EOF'
+          <?php
+          require 'vendor/adodb/adodb-php/adodb.inc.php';
+          require 'vendor/linkingtechnologies/grugletdb/drivers/adodb/register.php';
+          $app = 'app/segreteriacampo';
+          $expected = count(glob("$app/plugins/segreteria-campo/tables/xls/it/*.xlsx"));
+          $db = ADONewConnection('grugletdb');
+          if (!is_dir("$app/var/db/grugletdb") || !$db->Connect(realpath("$app/var/db/grugletdb"))) exit("no GrugletDB database\n");
+          $sheets = (int) $db->GetOne('SELECT COUNT(*) FROM segreteriacampo_camila_worktables');
+          $users = (int) $db->GetOne('SELECT COUNT(*) FROM segreteriacampo_camila_users');
+          echo "worktables: $sheets of $expected - users: $users\n";
+          if ($expected === 0 || $sheets < $expected || $users < 2) exit(1);
+          EOF
+
       # Served from the unpacked copy, so the package is not altered. Not for the server
       # package: it points to the MySQL database of the server.
       - name: Open the login page
-        if: matrix.target == 'local'
+        if: matrix.target != 'remote'
         run: |
           php -S 127.0.0.1:8000 -t "$RUNNER_TEMP/check/nginx/html" > "$RUNNER_TEMP/server.log" 2>&1 &
           sleep 3
@@ -146,7 +173,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: segreteriacampo-${{ matrix.target }}
+          # outside the pattern that the release job downloads
+          name: ${{ matrix.target == 'local-grugletdb' && 'experimental-grugletdb' || format('segreteriacampo-{0}', matrix.target) }}
           path: ${{ matrix.package }}-*.zip
           if-no-files-found: error
           compression-level: 0
