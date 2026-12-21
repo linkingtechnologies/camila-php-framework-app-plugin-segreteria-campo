@@ -44,7 +44,7 @@ jobs:
             package: segreteriacampo-win-local-nginx-grugletdb
             html: nginx/html/
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: ${{ matrix.target == 'local-grugletdb' && 60 || 30 }}
     steps:
       # the build scripts; they download this plugin themselves
       - uses: actions/checkout@v7
