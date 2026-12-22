@@ -4,7 +4,11 @@
 $_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '<div class="box spa-title-box">'));
 $camilaUI->insertTitle(CAMILA_APPLICATION_NAME, 'question-sign');
 
-$camilaUI->insertText('Versione del ' . date('d-m-Y', strtotime(CamilaPlugins::getRepositoryInformation(basename(dirname(__FILE__)))['pushed_at'])));
+// date of the last push, unknown if GitHub did not answer at installation time
+$repository = CamilaPlugins::getRepositoryInformation(basename(dirname(__FILE__)));
+if (!empty($repository['pushed_at'])) {
+	$camilaUI->insertText('Versione del ' . date('d-m-Y', strtotime($repository['pushed_at'])));
+}
 
 $camilaUI->insertLineBreak();
 $camilaUI->insertLineBreak();

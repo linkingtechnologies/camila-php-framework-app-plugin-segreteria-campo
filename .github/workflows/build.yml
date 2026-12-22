@@ -86,6 +86,10 @@ jobs:
           chmod +x ./*.sh
 
       - name: Build
+        # the framework asks GitHub about each plugin: without a token the runner's address,
+        # shared with other users, can be over the limit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: ./${{ matrix.script }}
 
       - name: Remove the Linux PHP from the package
