@@ -32,7 +32,7 @@ cd ../peichp
 
 ## Docker
 
-A release also publishes the image of the Linux package (SQLite, x86-64):
+A release also publishes the image of the Linux package (x86-64), on SQLite:
 
 ```
 docker run -p 8080:8080 -v segreteriacampo-dati:/opt/app/nginx/html/app/segreteriacampo/var ghcr.io/linkingtechnologies/segreteriacampo:latest
@@ -40,6 +40,13 @@ docker run -p 8080:8080 -v segreteriacampo-dati:/opt/app/nginx/html/app/segreter
 
 Open `http://localhost:8080/app/segreteriacampo/` and **change the initial passwords at once**. Data and
 configuration stay in the volume when the image is updated.
+
+The tag `grugletdb` is the experimental image on GrugletDB (alpha): **synthetic data only**. Use a volume of its
+own, never the one of the SQLite image:
+
+```
+docker run -p 8080:8080 -v segreteriacampo-grugletdb-dati:/opt/app/nginx/html/app/segreteriacampo/var ghcr.io/linkingtechnologies/segreteriacampo:grugletdb
+```
 
 ## Documentation
 

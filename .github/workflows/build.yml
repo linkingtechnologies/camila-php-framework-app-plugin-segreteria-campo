@@ -339,7 +339,22 @@ jobs:
 
   # built from the tested Linux package; pushed only with the release option
   image:
+    name: image (${{ matrix.db }})
     needs: [linux, linux-test]
+    continue-on-error: ${{ matrix.db == 'grugletdb' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - db: sqlite
+            package: segreteriacampo-linux-local-nginx
+            # moving tag, and prefix of the dated one
+            tag: latest
+            prefix: ''
+          - db: grugletdb
+            package: segreteriacampo-linux-local-nginx-grugletdb
+            tag: grugletdb
+            prefix: grugletdb-
     if: ${{ !cancelled() && needs.linux-test.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -356,13 +371,20 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: linux-package-sqlite
+          name: linux-package-${{ matrix.db }}
+
+      # present when a GrugletDB package failed one of its tests
+      - uses: actions/download-artifact@v8
+        if: matrix.db == 'grugletdb'
+        with:
+          pattern: grugletdb-failed-*
+          merge-multiple: true
 
       - name: Build the image
         run: |
           mkdir "$RUNNER_TEMP/context"
-          tar -xzf segreteriacampo-linux-local-nginx-*.tar.gz -C "$RUNNER_TEMP/context"
-          docker build -t "$IMAGE:latest" --build-arg APP_ID=segreteriacampo \
+          tar -xzf ${{ matrix.package }}-2*.tar.gz -C "$RUNNER_TEMP/context"
+          docker build -t "$IMAGE:${{ matrix.tag }}" --build-arg APP_ID=segreteriacampo \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             -f templates/docker/Dockerfile "$RUNNER_TEMP/context"
@@ -370,7 +392,7 @@ jobs:
       - name: Start the image and open the login page
         run: |
           docker run -d --name app -p 8080:8080 \
-            -v data:/opt/app/nginx/html/app/segreteriacampo/var "$IMAGE:latest"
+            -v data:/opt/app/nginx/html/app/segreteriacampo/var "$IMAGE:${{ matrix.tag }}"
           trap 'docker logs app' EXIT
           url=http://127.0.0.1:8080/app/segreteriacampo
           page=$(curl -sSfL --retry 10 --retry-delay 2 --retry-all-errors "$url/")
@@ -379,15 +401,24 @@ jobs:
           test "$code" = 403 || { echo "var/ is not protected: $code"; exit 1; }
 
       - name: Publish the image
-        if: inputs.release
+        id: publish
+        if: inputs.release && hashFiles('grugletdb-failed.txt') == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          tag="$IMAGE:$(date +%Y-%m-%d)-$GITHUB_RUN_NUMBER"
-          docker tag "$IMAGE:latest" "$tag"
+          tag="$IMAGE:${{ matrix.prefix }}$(date +%Y-%m-%d)-$GITHUB_RUN_NUMBER"
+          docker tag "$IMAGE:${{ matrix.tag }}" "$tag"
           docker push "$tag"
-          docker push "$IMAGE:latest"
+          docker push "$IMAGE:${{ matrix.tag }}"
+          echo "${{ matrix.tag }}" > grugletdb-image.txt
+
+      # the job result does not say whether the experimental image was published
+      - uses: actions/upload-artifact@v7
+        if: matrix.db == 'grugletdb' && steps.publish.outcome == 'success'
+        with:
+          name: grugletdb-image
+          path: grugletdb-image.txt
 
   release:
     needs: [build, linux-test, image]
@@ -411,6 +442,11 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           pattern: grugletdb-failed-*
+          merge-multiple: true
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: grugletdb-image*
           merge-multiple: true
 
       - name: Leave out a GrugletDB package that did not pass its tests
@@ -472,6 +508,12 @@ jobs:
             printf '\n### Docker\n\n```\n'
             printf 'docker run -p 8080:8080 -v segreteriacampo-dati:/opt/app/nginx/html/app/segreteriacampo/var %s:latest\n' "$IMAGE"
             printf '```\n\nAprire `http://localhost:8080/app/segreteriacampo/`. I dati restano nel volume `segreteriacampo-dati`. **Cambiare subito le password iniziali.**\n'
+          } >> notes.md
+          fi
+          if [ -e grugletdb-image.txt ]; then
+          {
+            printf '\nImmagine sperimentale con GrugletDB (alpha), **solo per fare prove con dati inventati**:\n\n```\n'
+            printf 'docker run -p 8080:8080 -v segreteriacampo-grugletdb-dati:/opt/app/nginx/html/app/segreteriacampo/var %s:grugletdb\n```\n' "$IMAGE"
           } >> notes.md
           fi
           shopt -s nullglob
