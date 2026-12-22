@@ -118,6 +118,3 @@ packages. For a Docker image made from your Linux package, see the first lines o
 * Developers: [AGENTS.md](AGENTS.md) and `specs/` (in Italian).
 * Rules common to all plugins:
   [plugin SPA guidelines](https://github.com/linkingtechnologies/camila-php-framework/blob/master/camila/specs/framework/plugin-spa-guidelines.md).
-
-The [preaccreditamenti plugin](https://github.com/linkingtechnologies/camila-php-framework-app-plugin-preaccreditamenti)
-shares some of this code: see its AGENTS.md.
