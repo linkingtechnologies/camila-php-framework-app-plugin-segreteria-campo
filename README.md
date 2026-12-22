@@ -30,6 +30,17 @@ cd ../peichp
 ./build-app.sh ../camila-php-framework-app-plugin-segreteria-campo/.peichp/app.env win-local-nginx
 ```
 
+## Docker
+
+A release also publishes the image of the Linux package (SQLite, x86-64):
+
+```
+docker run -p 8080:8080 -v segreteriacampo-dati:/opt/app/nginx/html/app/segreteriacampo/var ghcr.io/linkingtechnologies/segreteriacampo:latest
+```
+
+Open `http://localhost:8080/app/segreteriacampo/` and **change the initial passwords at once**. Data and
+configuration stay in the volume when the image is updated.
+
 ## Documentation
 
 * Operators: the **Manuale** button of the AIUTO tab (`docs/`, `views/*/guide.it.md`).
