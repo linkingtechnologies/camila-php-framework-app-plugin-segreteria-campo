@@ -344,6 +344,8 @@ jobs:
     continue-on-error: ${{ matrix.db == 'grugletdb' }}
     strategy:
       fail-fast: false
+      # the two images share layers: pushed together to ghcr.io they can fail
+      max-parallel: 1
       matrix:
         include:
           - db: sqlite
@@ -409,8 +411,17 @@ jobs:
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           tag="$IMAGE:${{ matrix.prefix }}$(date +%Y-%m-%d)-$GITHUB_RUN_NUMBER"
           docker tag "$IMAGE:${{ matrix.tag }}" "$tag"
-          docker push "$tag"
-          docker push "$IMAGE:${{ matrix.tag }}"
+          # ghcr.io sometimes rejects a push ("unknown blob") that works when repeated
+          push() {
+            for attempt in 1 2 3; do
+              docker push "$1" && return 0
+              echo "push failed (attempt $attempt of 3)"
+              sleep 20
+            done
+            return 1
+          }
+          push "$tag"
+          push "$IMAGE:${{ matrix.tag }}"
           echo "${{ matrix.tag }}" > grugletdb-image.txt
 
       # the job result does not say whether the experimental image was published
