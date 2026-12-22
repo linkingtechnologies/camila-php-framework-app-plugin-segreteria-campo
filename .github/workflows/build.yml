@@ -1,7 +1,9 @@
-# Builds on Linux the two packages that the scripts of
-# https://github.com/linkingtechnologies/peichp build in WSL:
+# Builds on Linux the packages of the scripts of
+# https://github.com/linkingtechnologies/peichp. Two are those built in WSL:
 #   local   build-win-segreteria-campo.sh       Windows package with PHP and nginx
 #   remote  build-remote-segreteria-campo.sh    files to copy on a PHP 8.3 server
+# one runs on Linux, compiled and tested in separate jobs:
+#   linux   build-linux-segreteria-campo.sh     Linux package with PHP and nginx
 # and an experimental one (synthetic data only), attached to the release when it builds:
 #   local-grugletdb  build-win-segreteria-campo-grugletdb.sh  Windows package on GrugletDB
 # The scripts are used as they are: PHP, nginx and the parameters come from them. Like in
@@ -182,9 +184,102 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+  linux:
+    runs-on: ubuntu-24.04
+    # the oldest supported system: the package needs a glibc at least this recent
+    container: debian:12
+    timeout-minutes: 60
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      # the build scripts install the compilers and libraries themselves
+      - name: Install the tools used by the build scripts
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates wget unzip jq git zip python3
+
+      - uses: actions/checkout@v7
+        with:
+          repository: linkingtechnologies/peichp
+
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          chmod +x ./*.sh
+          ./build-linux-segreteria-campo.sh
+
+      # the scripts can go on after a failed step: look at what came out
+      - name: Check the database
+        run: |
+          mkdir /tmp/check
+          tar -xzf segreteriacampo-linux-local-nginx-*.tar.gz -C /tmp/check
+          cd /tmp/check
+          python3 - <<'EOF'
+          import glob, sqlite3
+          app = 'nginx/html/app/segreteriacampo'
+          expected = len(glob.glob(app + '/plugins/segreteria-campo/tables/xls/it/*.xlsx'))
+          db = sqlite3.connect(app + '/var/db/camila.db')
+          sheets = db.execute('select count(*) from segreteriacampo_camila_worktables').fetchone()[0]
+          users = db.execute('select count(*) from segreteriacampo_camila_users').fetchone()[0]
+          print('worktables:', sheets, 'of', expected, '- users:', users)
+          assert expected > 0 and sheets >= expected, 'the segreteria-campo sheets were not created'
+          assert users >= 2, 'the initial accounts were not created'
+          EOF
+
+      # the name must not match the pattern of the release download: not tested yet
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-package
+          path: segreteriacampo-linux-local-nginx-*.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+  linux-test:
+    name: linux-test (${{ matrix.image }})
+    needs: linux
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['debian:12', 'debian:13', 'ubuntu:24.04']
+    # a clean system, without compilers or development packages
+    container: ${{ matrix.image }}
+    timeout-minutes: 15
+    steps:
+      - name: Install the test tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends curl procps
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux-package
+
+      # as on a real PC: a normal user, in a folder other than the build one
+      - name: Start the package and open the login page
+        run: |
+          useradd -m tester
+          mkdir /home/tester/app
+          tar -xzf segreteriacampo-linux-local-nginx-*.tar.gz -C /home/tester/app
+          chown -R tester: /home/tester/app
+          cat > /home/tester/test.sh <<'EOF'
+          set -eu
+          cd /home/tester/app
+          trap 'tail -n 50 nginx/logs/*.log; ./ferma_server.sh' EXIT
+          ./avvia_server_8080.sh
+          url=http://127.0.0.1:8080/app/segreteriacampo
+          page=$(curl -sSfL "$url/")
+          grep -q "Nome utente" <<< "$page" || { echo "no login page"; exit 1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$url/var/config.php")
+          test "$code" = 403 || { echo "var/ is not protected: $code"; exit 1; }
+          EOF
+          su tester -c 'bash /home/tester/test.sh'
+
   release:
-    needs: build
-    if: inputs.release
+    needs: [build, linux-test]
+    # Linux is new: a failure there does not hold back the release of the others
+    if: ${{ !cancelled() && inputs.release && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -193,6 +288,11 @@ jobs:
         with:
           pattern: segreteriacampo-*
           merge-multiple: true
+
+      - uses: actions/download-artifact@v8
+        if: needs.linux-test.result == 'success'
+        with:
+          name: linux-package
 
       - name: Publish
         env:
@@ -211,6 +311,23 @@ jobs:
 
           **Cambiare le password iniziali prima di dare accesso.**
           EOF
+          if ls segreteriacampo-linux-*.tar.gz >/dev/null 2>&1; then
+          cat >> notes.md <<'EOF'
+
+          ### Linux, in locale (`linux-local-nginx`)
+
+          Per PC x86-64 con Debian 12, Ubuntu 24.04 o successivi. Da terminale, come utente normale (senza `sudo`):
+
+          ```
+          mkdir segreteriacampo
+          tar -xzf segreteriacampo-linux-local-nginx-*.tar.gz -C segreteriacampo
+          cd segreteriacampo
+          ./avvia_server_8080.sh
+          ```
+
+          Aprire `http://localhost:8080/app/segreteriacampo/`. Per fermare: `./ferma_server.sh`.
+          EOF
+          fi
           if ls segreteriacampo-*-grugletdb-*.zip >/dev/null 2>&1; then
           cat >> notes.md <<'EOF'
 
@@ -220,8 +337,9 @@ jobs:
           EOF
           fi
 
+          shopt -s nullglob
           gh release create "segreteriacampo-$(date +%Y-%m-%d)-$GITHUB_RUN_NUMBER" \
-            segreteriacampo-*.zip \
+            segreteriacampo-*.zip segreteriacampo-*.tar.gz \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "ProtezioNET - Segreteria Campo $(date +%Y-%m-%d)" \
             --notes-file notes.md
