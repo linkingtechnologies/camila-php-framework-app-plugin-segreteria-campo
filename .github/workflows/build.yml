@@ -1,16 +1,16 @@
-# Builds on Linux the packages of the scripts of
-# https://github.com/linkingtechnologies/peichp. Two are those built in WSL:
-#   local   build-win-segreteria-campo.sh       Windows package with PHP and nginx
-#   remote  build-remote-segreteria-campo.sh    files to copy on a PHP 8.3 server
-# one runs on Linux, compiled and tested in separate jobs:
-#   linux   build-linux-segreteria-campo.sh     Linux package with PHP and nginx
-# and an experimental one (synthetic data only), attached to the release when it builds:
-#   local-grugletdb  build-win-segreteria-campo-grugletdb.sh  Windows package on GrugletDB
-# The scripts are used as they are: PHP, nginx and the parameters come from them. Like in
-# WSL, a package takes the latest main of the framework, of peichp and of the plugins
-# (this one included), whatever branch the workflow is run from.
-# The remote script holds a placeholder for the MySQL string: never put a real one in it,
-# the packages are public.
+# Builds the packages of this plugin with https://github.com/linkingtechnologies/peichp:
+# its build-app.sh reads the parameters from .peichp/app.env, and PHP and nginx versions
+# come from its build scripts.
+#   local   win-local-nginx    Windows package with PHP and nginx
+#   remote  remote             files to copy on a PHP 8.3 server
+#   linux   linux-local-nginx  Linux package, compiled and tested in separate jobs
+# and experimental ones on GrugletDB (synthetic data only), attached to the release when
+# they build: local-grugletdb and linux (grugletdb).
+# A package takes the latest main of the framework, of peichp and of the plugins (this one
+# included), whatever branch the workflow is run from; only the profile and this file come
+# from that branch.
+# The profile holds a placeholder for the MySQL string: never put a real one in it, the
+# packages are public.
 name: build packages
 
 on:
@@ -34,15 +34,16 @@ jobs:
       matrix:
         include:
           - target: local
-            script: build-win-segreteria-campo.sh
+            type: win-local-nginx
             package: segreteriacampo-win-local-nginx
             html: nginx/html/
           - target: remote
-            script: build-remote-segreteria-campo.sh
+            type: remote
             package: segreteriacampo-remote
             html: ''
           - target: local-grugletdb
-            script: build-win-segreteria-campo-grugletdb.sh
+            type: win-local-nginx
+            db_engine: grugletdb
             package: segreteriacampo-win-local-nginx-grugletdb
             html: nginx/html/
     runs-on: ubuntu-24.04
@@ -52,6 +53,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: linkingtechnologies/peichp
+
+      # what to build: the profile of this plugin, from the branch that runs the workflow
+      - uses: actions/checkout@v7
+        with:
+          path: plugin
+          sparse-checkout: .peichp
 
       - name: Read the PHP series from the build script
         id: versions
@@ -92,7 +99,8 @@ jobs:
         # shared with other users, can be over the limit
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: ./${{ matrix.script }}
+          DB_ENGINE: ${{ matrix.db_engine }}
+        run: ./build-app.sh plugin/.peichp/app.env ${{ matrix.type }}
 
       - name: Remove the Linux PHP from the package
         if: matrix.target != 'remote'
@@ -185,10 +193,20 @@ jobs:
           compression-level: 0
 
   linux:
+    name: linux (${{ matrix.db }})
+    continue-on-error: ${{ matrix.db == 'grugletdb' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - db: sqlite
+            package: segreteriacampo-linux-local-nginx
+          - db: grugletdb
+            package: segreteriacampo-linux-local-nginx-grugletdb
     runs-on: ubuntu-24.04
     # the oldest supported system: the package needs a glibc at least this recent
     container: debian:12
-    timeout-minutes: 60
+    timeout-minutes: ${{ matrix.db == 'grugletdb' && 90 || 60 }}
     env:
       DEBIAN_FRONTEND: noninteractive
     steps:
@@ -202,18 +220,29 @@ jobs:
         with:
           repository: linkingtechnologies/peichp
 
+      # what to build: the profile of this plugin, from the branch that runs the workflow
+      - uses: actions/checkout@v7
+        with:
+          path: plugin
+          sparse-checkout: .peichp
+
       - name: Build
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          DB_ENGINE: ${{ matrix.db == 'grugletdb' && 'grugletdb' || '' }}
         run: |
           chmod +x ./*.sh
-          ./build-linux-segreteria-campo.sh
+          ./build-app.sh plugin/.peichp/app.env linux-local-nginx
 
       # the scripts can go on after a failed step: look at what came out
-      - name: Check the database
+      - name: Unpack the package
         run: |
           mkdir /tmp/check
-          tar -xzf segreteriacampo-linux-local-nginx-*.tar.gz -C /tmp/check
+          tar -xzf ${{ matrix.package }}-2*.tar.gz -C /tmp/check
+
+      - name: Check the database
+        if: matrix.db == 'sqlite'
+        run: |
           cd /tmp/check
           python3 - <<'EOF'
           import glob, sqlite3
@@ -227,21 +256,41 @@ jobs:
           assert users >= 2, 'the initial accounts were not created'
           EOF
 
+      - name: Check the GrugletDB database
+        if: matrix.db == 'grugletdb'
+        run: |
+          cd /tmp/check/nginx/html
+          ../php/bin/php <<'EOF'
+          <?php
+          require 'vendor/adodb/adodb-php/adodb.inc.php';
+          require 'vendor/linkingtechnologies/grugletdb/drivers/adodb/register.php';
+          $app = 'app/segreteriacampo';
+          $expected = count(glob("$app/plugins/segreteria-campo/tables/xls/it/*.xlsx"));
+          $db = ADONewConnection('grugletdb');
+          if (!is_dir("$app/var/db/grugletdb") || !$db->Connect(realpath("$app/var/db/grugletdb"))) { echo "no GrugletDB database\n"; exit(1); }
+          $sheets = (int) $db->GetOne('SELECT COUNT(*) FROM segreteriacampo_camila_worktables');
+          $users = (int) $db->GetOne('SELECT COUNT(*) FROM segreteriacampo_camila_users');
+          echo "worktables: $sheets of $expected - users: $users\n";
+          if ($expected === 0 || $sheets < $expected || $users < 2) exit(1);
+          EOF
+
       # the name must not match the pattern of the release download: not tested yet
       - uses: actions/upload-artifact@v7
         with:
-          name: linux-package
-          path: segreteriacampo-linux-local-nginx-*.tar.gz
+          name: linux-package-${{ matrix.db }}
+          path: ${{ matrix.package }}-2*.tar.gz
           if-no-files-found: error
           compression-level: 0
 
   linux-test:
-    name: linux-test (${{ matrix.image }})
+    name: linux-test (${{ matrix.db }}, ${{ matrix.image }})
     needs: linux
+    continue-on-error: ${{ matrix.db == 'grugletdb' }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
+        db: [sqlite, grugletdb]
         image: ['debian:12', 'debian:13', 'ubuntu:24.04']
     # a clean system, without compilers or development packages
     container: ${{ matrix.image }}
@@ -254,7 +303,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: linux-package
+          name: linux-package-${{ matrix.db }}
 
       # as on a real PC: a normal user, in a folder other than the build one
       - name: Start the package and open the login page
@@ -276,6 +325,17 @@ jobs:
           EOF
           su tester -c 'bash /home/tester/test.sh'
 
+      # the job result stays "success" for the experimental package: tell the release
+      - name: Record a GrugletDB failure
+        if: failure() && matrix.db == 'grugletdb'
+        run: echo "${{ matrix.image }}" > grugletdb-failed.txt
+
+      - uses: actions/upload-artifact@v7
+        if: failure() && matrix.db == 'grugletdb'
+        with:
+          name: grugletdb-failed-${{ strategy.job-index }}
+          path: grugletdb-failed.txt
+
   release:
     needs: [build, linux-test]
     # Linux is new: a failure there does not hold back the release of the others
@@ -292,7 +352,16 @@ jobs:
       - uses: actions/download-artifact@v8
         if: needs.linux-test.result == 'success'
         with:
-          name: linux-package
+          pattern: linux-package-*
+          merge-multiple: true
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: grugletdb-failed-*
+          merge-multiple: true
+
+      - name: Leave out a GrugletDB package that did not pass its tests
+        run: if [ -e grugletdb-failed.txt ]; then rm -f segreteriacampo-linux-*-grugletdb-*.tar.gz; fi
 
       - name: Publish
         env:
@@ -326,6 +395,12 @@ jobs:
           ```
 
           Aprire `http://localhost:8080/app/segreteriacampo/`. Per fermare: `./ferma_server.sh`.
+          EOF
+          fi
+          if ls segreteriacampo-linux-*-grugletdb-*.tar.gz >/dev/null 2>&1; then
+          cat >> notes.md <<'EOF'
+
+          Il file Linux con `grugletdb` nel nome è sperimentale (GrugletDB, alpha): si usa allo stesso modo, **solo per fare prove, con dati inventati**.
           EOF
           fi
           if ls segreteriacampo-*-grugletdb-*.zip >/dev/null 2>&1; then
