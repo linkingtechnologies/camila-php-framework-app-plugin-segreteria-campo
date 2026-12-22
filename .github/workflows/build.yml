@@ -2,7 +2,7 @@
 # https://github.com/linkingtechnologies/peichp build in WSL:
 #   local   build-win-segreteria-campo.sh       Windows package with PHP and nginx
 #   remote  build-remote-segreteria-campo.sh    files to copy on a PHP 8.3 server
-# and an experimental one, never attached to a release (synthetic data only):
+# and an experimental one (synthetic data only), attached to the release when it builds:
 #   local-grugletdb  build-win-segreteria-campo-grugletdb.sh  Windows package on GrugletDB
 # The scripts are used as they are: PHP, nginx and the parameters come from them. Like in
 # WSL, a package takes the latest main of the framework, of peichp and of the plugins
@@ -173,8 +173,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          # outside the pattern that the release job downloads
-          name: ${{ matrix.target == 'local-grugletdb' && 'experimental-grugletdb' || format('segreteriacampo-{0}', matrix.target) }}
+          name: segreteriacampo-${{ matrix.target }}
           path: ${{ matrix.package }}-*.zip
           if-no-files-found: error
           compression-level: 0
@@ -208,6 +207,14 @@ jobs:
 
           **Cambiare le password iniziali prima di dare accesso.**
           EOF
+          if ls segreteriacampo-*-grugletdb-*.zip >/dev/null 2>&1; then
+          cat >> notes.md <<'EOF'
+
+          ### Sperimentale: Windows con GrugletDB (`win-local-nginx-grugletdb`)
+
+          Come il pacchetto Windows, ma con il database GrugletDB (alpha) al posto di SQLite. **Solo per fare prove, con dati inventati: non usarlo in emergenza.**
+          EOF
+          fi
 
           gh release create "segreteriacampo-$(date +%Y-%m-%d)-$GITHUB_RUN_NUMBER" \
             segreteriacampo-*.zip \
