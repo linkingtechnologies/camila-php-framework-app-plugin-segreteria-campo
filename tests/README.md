@@ -35,12 +35,14 @@ geocoding get an empty answer. The test application uses the Bulma interface, as
 | `cases/api.php` | the endpoints of `api/handlers.inc.php`; the report prints the same organization codes; who gets the list of codes and the report |
 | `cases/browser.php`, `browser/pages.js` | every single page application (each `app-*.js`) starts: it draws itself, with no script error, failed request or error message |
 | `cases/browser.php`, `browser/check-in-out.js`, `browser/check-out-resources.js` | volunteers are checked in with the totem code and then checked out: records and movements; a refused check-out does not stop the others and can be tried again; the same for the check-out of vehicles and materials |
+| `cases/browser.php`, `browser/full-cycle.js` | volunteers, vehicles and materials of one organization are checked in and out twice over: by an operator who picks it from the list, and by a totem account that starts from its home page and types the code |
 
 `cases/00_helpers.php` holds what they share. A fixed bug deserves a test that fails without the fix.
 
 ## Not covered
 
-What the applications do after they start, except the check-in and check-out of volunteers: vehicles
-and materials, organisation status, requests, interventions, teams, services, stock, warehouse,
-resource board, map, communications. Also the QR scan with a camera, the content of PDFs and printed
+What the applications do after they start, except massive check-in and check-out: organisation status,
+requests, interventions, teams, services, stock, warehouse, resource board, map, communications. In
+check-in, the resources that are not pre-accredited. In all of them, what a user who is not an
+administrator sees when they start. Also the QR scan with a camera, the content of PDFs and printed
 reports, Telegram and radio beyond the plugin's own endpoints, MySQL and GrugletDB.

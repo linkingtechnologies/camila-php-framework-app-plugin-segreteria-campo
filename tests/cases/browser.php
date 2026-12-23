@@ -118,3 +118,53 @@ test('browser: vehicles and materials are checked out', function (TestApp $app) 
     }
     same($count * 2, count($operator('GET', 'records/mov-risorse?size=5000')['records']), 'movements');
 });
+
+/* An organization with two pre-accredited volunteers, vehicles and materials enters the camp
+   and leaves it. */
+function sc_full_cycle(TestApp $app, string $user, bool $totem): void
+{
+    $api = function (string $method, string $path, $body = null) use ($app) {
+        $response = $app->visitor()->api($method, $path, $body, 'token-oper1');
+        same(200, $response->status, "$method $path: " . substr($response->body, 0, 200));
+        return $response->json();
+    };
+    $organization = 'Gruppo Prova';
+    $count = 2;
+    $common = array('organizzazione' => $organization, 'codice-organizzazione' => '001', 'provincia' => 'CR');
+    for ($i = 1; $i <= $count; $i++) {
+        $api('POST', 'records/volontari-preaccreditati',
+            $common + array('codice-fiscale' => "PRVPRV80A0{$i}H501X", 'cognome' => "Cognome$i", 'nome' => "Nome$i"));
+        $api('POST', 'records/mezzi-preaccreditati', $common + array('targa' => "TEST00$i", 'marca' => 'Marca'));
+        $api('POST', 'records/materiali-preaccreditati', $common + array('id-materiale' => "MAT00$i"));
+    }
+    $code = null;
+    foreach (sc_codes($app) as $row) {
+        if ($row['organizzazione'] === $organization) {
+            $code = $row['code'];
+        }
+    }
+    check($code !== null, 'no code for the organization');
+
+    $r = sc_browser($app, 'full-cycle.js', array('user' => $user, 'totem' => $totem, 'code' => $code,
+        'organization' => $organization, 'count' => $count));
+    same(array(), $r['problems'], 'errors in the browser');
+
+    foreach (array('volontari', 'mezzi', 'materiali') as $sheet) {
+        $records = $api('GET', "records/$sheet?size=5000")['records'];
+        same($count, count($records), "$sheet in the camp");
+        foreach ($records as $record) {
+            same('USCITA DEFINITIVA', $record['servizio'], "$sheet: service after the check-out");
+            check((string) $record['data-fine-attestato'] !== '', "$sheet: no end date");
+        }
+    }
+    same($count * 3 * 2, count($api('GET', 'records/mov-risorse?size=5000')['records']), 'movements');
+}
+
+test('browser: an operator checks an organization in and out', function (TestApp $app) {
+    sc_full_cycle($app, 'oper1', false);
+});
+
+test('browser: a totem account checks an organization in and out with its code', function (TestApp $app) {
+    sc_add_totem_account($app);
+    sc_full_cycle($app, 'totem1', true);
+});

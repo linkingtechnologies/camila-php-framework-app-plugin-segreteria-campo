@@ -4,7 +4,7 @@
 
 const { run } = require('./lib');
 
-run('oper1', async (page, input, problems) => {
+run('oper1', async (page, input, problems, settled) => {
   const button = (name) => page.getByRole('button', { name });
 
   // check-in, as on a totem: the code, the volunteers, the confirmation
@@ -15,7 +15,7 @@ run('oper1', async (page, input, problems) => {
   await button(/Check-in volontari selezionati/).click();
   await button(/Inserisci volontari \([1-9]\d*\)/).click();
   await page.getByText('Inseriti: ' + input.volunteers, { exact: true }).waitFor();
-  await page.waitForLoadState('networkidle');   // the movements are written after the volunteers
+  await settled();   // the movements are written after the volunteers
 
   // check-out, choosing the organisation from the list
   await page.goto(input.base + 'index.php?dashboard=massive-check-out');
@@ -38,14 +38,14 @@ run('oper1', async (page, input, problems) => {
   await button(/Check-out volontari selezionati \([1-9]\d*\)/).click();
   await page.getByText('Check-out completato: ' + (input.volunteers - 1) + ' volontari').waitFor();
   await page.getByText(/non riuscito per 1 .*refused by the test/s).waitFor();
-  await page.waitForLoadState('networkidle');
+  await settled();
   problems.splice(0, problems.length, ...before);   // the refusal above is expected
 
   await button('Check-out volontari selezionati (1)').click();
   await page.getByText('Check-out completato: 1 volontario aggiornato').waitFor();
   // the page lists them all as no longer in service
   await page.getByRole('heading', { name: new RegExp('non più in servizio\\s*' + input.volunteers + '$') }).waitFor();
-  await page.waitForLoadState('networkidle');
+  await settled();
 
   return { problems };
 });

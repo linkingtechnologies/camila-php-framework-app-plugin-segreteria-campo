@@ -156,14 +156,7 @@ test('api: a user who is not an administrator gets one code at a time', function
 
 // The report has every code and the volunteers' tax codes: a totem account must not get it.
 test('api: a totem account does not get the report by its address', function (TestApp $app) {
-    $users = $app->table('camila_users');
-    $columns = array_column($app->sql("PRAGMA table_info($users)"), 'name');
-    $copy = array_map(function ($column) {
-        $values = array('id' => '900', 'username' => "'totem1'", 'grp' => "'totem'", 'token' => "'token-totem1'");
-        return $values[$column] ?? $column;
-    }, $columns);
-    $app->sql("INSERT INTO $users (" . implode(',', $columns) . ') SELECT ' . implode(',', $copy)
-        . " FROM $users WHERE username='oper1'");
+    sc_add_totem_account($app);
     sc_load_volunteers($app);
 
     $address = 'index.php?' . http_build_query(array('camila_xml2pdf' => SC_REPORT . '.xml', 'filename' => 'elenco'));

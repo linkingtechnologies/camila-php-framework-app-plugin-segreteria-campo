@@ -34,6 +34,20 @@ async function run(user, script) {
     });
     page.on('dialog', (dialog) => dialog.accept());
 
+    // Waits for the requests still running. waitForLoadState('networkidle') only speaks of
+    // page loads, not of what a click started.
+    const running = new Set();
+    page.on('request', (request) => running.add(request));
+    page.on('requestfinished', (request) => running.delete(request));
+    page.on('requestfailed', (request) => running.delete(request));
+    const settled = async () => {
+      const end = Date.now() + 30000;
+      do {
+        if (Date.now() > end) throw new Error('requests still running after 30 seconds');
+        await page.waitForTimeout(250);
+      } while (running.size);
+    };
+
     await page.goto(input.base + 'index.php');
     await page.fill('input[name=username]', user);
     await page.fill('input[name=pwd]', input.password);
@@ -44,7 +58,7 @@ async function run(user, script) {
     await page.waitForLoadState('networkidle');
     problems.length = 0;
 
-    const result = await script(page, input, problems);
+    const result = await script(page, input, problems, settled);
     console.log('RESULT ' + JSON.stringify(result));
   } finally {
     await browser.close();
