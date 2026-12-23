@@ -82,7 +82,6 @@ Copy this repository into `app/<app>/plugins/segreteria-campo/`, then from `app/
 
 ```bash
 php cli.php init-plugin segreteria-campo it
-php cli.php generate-plugin-docs segreteria-campo it
 ```
 
 ## Building the packages

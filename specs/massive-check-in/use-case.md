@@ -42,6 +42,7 @@ Operatore di segreteria campo
 - I mezzi selezionati non ancora presenti oggi nella tabella `mezzi` sono stati inseriti con `data-inizio-attestato = oggi`.
 - I materiali selezionati non ancora presenti oggi nella tabella `materiali` sono stati inseriti con `data-inizio-attestato = oggi`.
 - I record già presenti oggi vengono saltati senza errore.
+- Per ogni volontario inserito c'è un movimento in `mov-risorse` (`tipo-risorsa` = `VOLONTARIO`, `da` vuoto, `a` = servizio scelto).
 
 ## Postcondizioni — Fallimento parziale
 
@@ -90,7 +91,7 @@ Operatore di segreteria campo
 3. Per i volontari da inserire, l'operatore può modificare per ciascuno: mansione, servizio, responsabile (SI/NO), autista (SI/NO), cellulare, benefici di legge (SI/NO), numero giorni benefici.
 4. Il campo servizio è popolato dalla tabella `servizi`; se il caricamento fallisce, viene usato solo il default `IN ATTESA DI SERVIZIO`.
 5. In alternativa alla modifica riga per riga, sopra la tabella l'operatore sceglie una mansione e/o un servizio e clicca **Applica a N**: il valore **sovrascrive** quello di tutte le N righe ancora inseribili (stato `pending` o `failed`; le righe `exists` e `inserted` restano escluse). Dopo l'applicazione ogni riga resta modificabile singolarmente.
-6. L'operatore clicca **Inserisci volontari**: il sistema inserisce uno per uno i record pendenti nella tabella `volontari`, aggiornando lo stato di ogni riga in tempo reale.
+6. L'operatore clicca **Inserisci volontari**: il sistema inserisce uno per uno i record pendenti nella tabella `volontari`, aggiornando lo stato di ogni riga in tempo reale, e scrive il movimento di ciascuno in `mov-risorse`. Se la scrittura del movimento fallisce, il volontario resta inserito e l'errore non viene mostrato.
 7. I record falliti possono essere ritentati con **Riprova solo quelli in errore**.
 8. Quando tutti i record sono in stato `inserted` o `exists`, il pulsante **Check-in mezzi** diventa abilitato.
 9. L'operatore avanza allo Step 4.

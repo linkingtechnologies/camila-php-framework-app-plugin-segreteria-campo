@@ -40,5 +40,9 @@ jobs:
           ini-values: date.timezone=Europe/London, display_errors=On
           coverage: none
 
+      # for the browser tests; Node and Chrome are already on the runner
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: segreteria-campo/tests/browser
+
       - run: php tests/run.php --plugin=../segreteria-campo --with=../worktable
         working-directory: framework

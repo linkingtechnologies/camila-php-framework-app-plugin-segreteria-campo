@@ -9,21 +9,17 @@ UC-GD — Consultare la guida di una pagina e il manuale completo
 ## Contesto di sistema
 
 La documentazione per chi usa il programma e' **Markdown**, in un'unica fonte, e si
-legge in tre modi:
+legge in due modi:
 
 * in un **pannello** dentro la pagina, mentre si lavora (il «?»);
 * nel **manuale completo** (`guide.php`), una pagina sola con menu laterale e ricerca,
-  che si apre dal pulsante **Manuale** del tab AIUTO;
-* in un **`.odt`** stampabile (`docs/<lingua>/manual.odt`), *derivato* dagli stessi
-  Markdown e non scritto a mano.
+  che si apre dal pulsante **Manuale** del tab AIUTO, e si stampa dal browser.
 
 La fonte e' fatta di una **guida generale** (la radice: come si legge, indice dei
 capitoli), di **capitoli** che raccontano l'evento per fasi — preparare, accreditare,
 gestire, tracciare, rendicontare, piu' l'accoglienza solo per chi ospita civili — e di
 una **guida per ogni pagina** (SPA, o dashboard PHP senza SPA) scritta accanto al codice.
 I capitoli dicono *quando e perche'* e rimandano alle guide delle pagine per il *come*.
-
-Il manuale `.odt` scritto a mano e' stato sostituito (vedi AGENTS.md §Manuale utente).
 
 ---
 
@@ -37,7 +33,7 @@ fine; trova un argomento cercandolo; e puo' stampare l'intero manuale quando ser
 
 ## Primary Actor
 
-Operatore di segreteria campo. Per il punto D, chi mantiene il plugin.
+Operatore di segreteria campo.
 
 ---
 
@@ -47,7 +43,7 @@ Operatore di segreteria campo. Per il punto D, chi mantiene il plugin.
 |---|---|
 | Operatore | Capire cosa fare e cosa significa ogni pulsante, senza perdere il lavoro in corso |
 | Chi gestisce l'evento | Una guida che segue le fasi dell'evento e non l'organizzazione dei dati |
-| Chi mantiene il plugin | Che la guida segua il codice: se un'etichetta cambia, un controllo lo segnala; un solo comando produce l'`.odt` |
+| Chi mantiene il plugin | Che la guida segua il codice: se un'etichetta cambia, un controllo lo segnala |
 | Traduttore | Una struttura stabile (identificativi) su cui allineare le lingue |
 
 ---
@@ -63,12 +59,11 @@ Operatore di segreteria campo. Per il punto D, chi mantiene il plugin.
 ## Postcondizioni — Successo
 
 - La guida e' visibile, aperta sul punto giusto; la pagina sottostante non ha perso lo stato.
-- Il manuale e' consultabile per intero e per ricerca; l'`.odt` si puo' rigenerare da zero.
+- Il manuale e' consultabile per intero e per ricerca.
 
 ## Postcondizioni — Errore/Fallimento parziale
 
 - Se la guida non si carica, la pagina funziona come prima: la guida e' sempre un di piu'.
-- Se il controllo delle guide non passa, l'`.odt` non viene generato.
 
 ---
 
@@ -100,12 +95,6 @@ Operatore di segreteria campo. Per il punto D, chi mantiene il plugin.
 6. In alto a destra di ogni guida di pagina c'e' **Apri la pagina ↗**, che apre la pagina nel programma in una nuova scheda; lo stesso ↗ sta nei risultati.
 7. Con `?view=<guida>` o un frammento `#g-<guida>-<id>` la pagina si posiziona su quella sezione.
 8. Dal browser l'operatore stampa: ogni guida comincia su una pagina nuova e il menu non si stampa.
-
-### D. Produrre il manuale stampabile (chi mantiene il plugin)
-
-1. Esegue `php docs/build-guide.php`: il sistema controlla le guide (etichette, collegamenti, pagine, passi) e poi scrive `docs/<lingua>/manual.odt`.
-2. In bozza i `[DA VERIFICARE]` sono ammessi e contati; con `--release` bloccano, e LibreOffice mette i numeri di pagina nell'indice.
-3. Se il controllo non passa, il sistema elenca cosa non va sotto la guida a cui appartiene e non genera l'`.odt`.
 
 ---
 
@@ -146,12 +135,6 @@ Operatore di segreteria campo. Per il punto D, chi mantiene il plugin.
 
 ### C6b. Nessuna sessione aperta
 - Il programma passa dal login e non riporta alla pagina richiesta.
-
-### D3a. Un `[DA VERIFICARE]` nel testo, in bozza
-- La generazione prosegue e lo segnala; nell'`.odt` il segnaposto e' evidenziato.
-
-### D3b. `--release` con segnaposto, collegamenti non risolti o indice senza numeri
-- Uscita con errore: la versione non e' pulita.
 
 ### *a. Collegamenti e immagini non sicuri
 - Un collegamento con schema diverso da `http`, `https`, `mailto` (per esempio `javascript:`) perde il collegamento e resta testo. Il testo della guida non e' mai interpretato come HTML.

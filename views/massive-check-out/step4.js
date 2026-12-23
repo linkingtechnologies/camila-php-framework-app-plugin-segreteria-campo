@@ -284,36 +284,72 @@ export async function Step4({ state, client, goTo, html, render, root }) {
     const date = todayISO();
     const dateTime = nowDateTime();
 
+    let done = 0;
+    const failed = [];       // not updated: still in service
+    const noMovement = [];   // checked out, but the movement was not written
+    let sessionError = null; // nothing else can succeed after this one
+
     try {
-      for (const id of selected) {
+      // one record's error does not stop the others
+      for (const id of [...selected]) {
         const r0 = rowsInServizio.find(x => x.id === id);
         if (!r0) continue;
 
         const servizioPrima = safe(r0.servizio);
+        const who = r0.idMateriale || r0.codiceInventario;
 
-        await MaterialiAPI.update(id, {
-          "data-fine-attestato": date,
-          "data/ora-uscita-definitiva": dateTime,
-          "servizio": "USCITA DEFINITIVA"
-        });
+        try {
+          await MaterialiAPI.update(id, {
+            "data-fine-attestato": date,
+            "data/ora-uscita-definitiva": dateTime,
+            "servizio": "USCITA DEFINITIVA"
+          });
+        } catch (e) {
+          if (isSessionError(e)) { sessionError = e; break; }
+          failed.push({ who, e });   // stays selected, to be tried again
+          continue;
+        }
 
-        await writeMov({
-          dateTime,
-          gruppo: state?.org?.name || "",
-          risorsa: `${r0.idMateriale}${r0.codiceInventario ? " (" + r0.codiceInventario + ")" : ""}`,
-          tiporisorsa: "MATERIALE",
-          da: servizioPrima,
-          a1: "USCITA DEFINITIVA"
-        });
+        done++;
+        selected.delete(id);
+
+        try {
+          await writeMov({
+            dateTime,
+            gruppo: state?.org?.name || "",
+            risorsa: `${r0.idMateriale}${r0.codiceInventario ? " (" + r0.codiceInventario + ")" : ""}`,
+            tiporisorsa: "MATERIALE",
+            da: servizioPrima,
+            a1: "USCITA DEFINITIVA"
+          });
+        } catch (e) {
+          noMovement.push({ who, e });
+          if (isSessionError(e)) { sessionError = e; break; }
+        }
       }
 
-      successMsg = `Check-out materiali completato: ${selected.size} record aggiornati (servizio = USCITA DEFINITIVA).`;
+      state.step4SelectedMaterialiIds = [...selected];
 
-      deselectAll();
+      // the reload clears both messages: they are set after it
       await load();
+
+      if (done) {
+        successMsg = `Check-out materiali completato: ${done} ${done === 1 ? "materiale aggiornato" : "materiali aggiornati"} (servizio = USCITA DEFINITIVA).`;
+      }
+
+      const names = list => list.map(x => x.who).join(", ");
+      const problems = [];
+      if (failed.length) {
+        const count = failed.length === 1 ? "1 materiale, che resta" : `${failed.length} materiali, che restano`;
+        problems.push(`Check-out non riuscito per ${count} in servizio: ${names(failed)} (${errorText(failed[0].e)}).`);
+      }
+      if (noMovement.length) {
+        problems.push(`Check-out registrato, ma movimento non scritto per: ${names(noMovement)} (${errorText(noMovement[0].e)}).`);
+      }
+      if (sessionError) error = sessionError;
+      else if (problems.length) error = new Error(problems.join(" "));
     } catch (e) {
       error = e;
-      rerender();
     } finally {
       busyCheckout = false;
       rerender();

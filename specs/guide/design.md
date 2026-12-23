@@ -13,11 +13,7 @@ docs/guide/<lingua>/generale.md    la radice del manuale: come si legge e indice
 docs/guide/<lingua>/manuale/*.md   i capitoli (Parte I `01`-`02`, Parte II `03`-`09` (il 9 e' l'indice delle procedure per compito), Parte III `A`-`G`)
 docs/guide/guide.json              indice: radice, capitoli e guide delle pagine, nell'ordine del manuale
 views/shared/guide.js              parser + renderer + pannello + pagina del manuale (menu laterale, ricerca)
-guide.php                          shell del manuale completo (nessuna sessione, come docs.php)
-docs/build-guide.php               controllo + generazione dell'.odt, un comando solo
-docs/build-manual.php              scrive docs/<lingua>/manual.odt da guide.json e dai Markdown
-docs/odt-update-index.py           aiuto di --update-index: numeri di pagina nell'indice, tramite LibreOffice
-docs/it/manual.odt                 il manuale generato (derivato: non si modifica a mano)
+guide.php                          shell del manuale completo (nessuna sessione)
 app-boot.js                        crea il pannello se la SPA e' nell'indice
 guide-links.js                     il "?" accanto ai pulsanti delle dashboard
 guide-version.inc.php              versione per la cache (usata da guide.php e dashboards.inc.php)
@@ -68,10 +64,8 @@ delle pagine seguono con `group` "Funzionalità · …". Un capitolo racconta *q
 rimanda con `guide:` alla guida della pagina per il *come*. L'ordine dell'indice e' l'ordine del
 manuale stampato.
 
-Il formato `.odt` (o PDF, o HTML) e' un **derivato**: lo si produce da `guide.json` e dai Markdown,
-con `docs/build-manual.php`, e non si modifica a mano. **Il file prodotto e' `docs/<lingua>/manual.odt`, lo stesso nome del vecchio manuale scritto a mano, che sostituisce** (una copia del vecchio e' stata tenuta fuori dal plugin). L'HTML in `docs/<lingua>/html/` che `docs.php` serviva viene dal vecchio manuale e non e' rigenerato: non e' piu' linkato. Il pulsante **Manuale** del tab AIUTO
-(`dashboard_m4.inc.php`) apre `guide.php`; `docs.php`, con il vecchio `.odt`, resta ma non e' piu'
-linkato.
+Il pulsante **Manuale** del tab AIUTO
+(`dashboard_m4.inc.php`) apre `guide.php`.
 
 **Il menu laterale di `guide.php`.** `renderManual` affianca al testo un menu `position: sticky` con
 tutte le guide: le parti (i `group` del manifesto) come etichette, sotto ogni guida i suoi titoli di
@@ -86,7 +80,7 @@ menu non c'e'.
 **Il collegamento alla pagina.** Ogni guida di pagina, nel manuale, ha in alto a destra **Apri la
 pagina ↗**, che apre `../../index.php?dashboard=<id>` (relativo alla radice del plugin, quindi vale per
 qualunque indirizzo del server) in una nuova scheda; lo stesso ↗ sta nei risultati della ricerca. Non c'e'
-nelle guide generale e nei capitoli, ne' in stampa, ne' nell'`.odt`. Se non c'e' una sessione aperta il
+nelle guide generale e nei capitoli, ne' in stampa. Se non c'e' una sessione aperta il
 programma passa dal login e poi non riporta alla pagina richiesta. Il Database risorse si apre sulla scheda
 predefinita (volontari); le altre si raggiungono dai pulsanti della home. `check-guides.php` verifica che
 `dashboard_<id>.inc.php` esista (segnala `PAGINA`), tranne per gli id `<plugin>--<id>`.
@@ -110,37 +104,6 @@ titolo, guida, testo fino al titolo successivo).
   conosce i sinonimi.
 * Il corpo del menu e' una radice lit propria (`.side-body`): albero o risultati si disegnano li',
   senza ridisegnare le guide. Lo scroll spy si ferma mentre si mostrano i risultati.
-
-**Un comando per tutto: `docs/build-guide.php`.** Esegue in ordine `check-guides.php` e
-`build-manual.php` e si ferma al primo se qualcosa non torna (`--force` per proseguire).
-
-```bash
-php docs/build-guide.php             # bozza: i [DA VERIFICARE] sono ammessi, indice senza numeri di pagina
-php docs/build-guide.php --release   # versione: nessun [DA VERIFICARE], nessun avviso, indice con i numeri
-```
-
-In bozza il controllo gira con `--allow-markers` (i segnaposto sono contati ma non bloccano); in
-`--release` no, e `build-manual.php` parte con `--update-index`. Se il controllo non passa, stampa le
-righe che dicono cosa non va, ciascuna sotto la sua guida, e non scrive l'`.odt`. In `--release`, avvisi di
-collegamenti non risolti o un indice senza numeri (uscita 3 di `build-manual.php`) danno uscita 1.
-`build-manual.php` si puo' lanciare anche da solo:
-
-```bash
-php docs/build-manual.php                 # scrive docs/<lingua>/manual.odt
-php docs/build-manual.php --update-index  # in piu' fa mettere i numeri di pagina a LibreOffice
-php docs/build-manual.php --toc-depth=3   # indice con anche le sezioni dei capitoli
-```
-
-Lo script produce **solo `.odt`** (niente HTML ne' PDF). Rilegge `guide.json` e i Markdown con lo
-stesso sottoinsieme di `guide.js` (titoli con `{#id}`, elenchi, tabelle, grassetto, corsivo, codice,
-collegamenti) e scrive un pacchetto ODF a mano, senza librerie: pagina del titolo, indice, un livello
-di struttura per parte/capitolo/sezione, interruzione di pagina a ogni capitolo, pie' di pagina con il
-numero. I collegamenti `guide:vista#id` e `#id` diventano collegamenti ai segnalibri del documento; un
-collegamento che non si risolve e un `[DA VERIFICARE]` vengono riportati in fondo (uscita 1 solo per i
-collegamenti rotti). **L'indice esce senza numeri di pagina**: PHP non impagina. Si aggiorna da
-LibreOffice (Strumenti > Aggiorna > Tutti gli indici) oppure con `--update-index`, che avvia LibreOffice
-senza interfaccia tramite `docs/odt-update-index.py` (variabile `LIBREOFFICE_PYTHON` per indicarne
-il Python; su Windows il percorso predefinito e' `C:\Program Files\LibreOffice\program\python.exe`).
 
 **Dashboard PHP senza SPA.** Una pagina che sta in `dashboard_<id>.inc.php` e non ha
 una view JS (Report, Attestati…) ha la guida in `views/dashboards/<id>/guide.<lingua>.md`,
@@ -218,7 +181,7 @@ contratto con `getAnchor()` (`passo-${state.step}`).
 | id doppi, `#id` o `guide:` che non esistono | errore |
 | traduzione con id diversi dalla lingua predefinita | errore |
 | la pagina di una guida (`?dashboard=<id>` derivato da `view`, o `page`) senza `dashboard_<id>.inc.php` | errore (`PAGINA`); non per gli id `<plugin>--<id>` ne' per `"page": false` |
-| `[DA VERIFICARE]` | da risolvere; con `--allow-markers` sono contati ma non bloccano (e' la bozza di `build-guide.php`; `--release` no) |
+| `[DA VERIFICARE]` | da risolvere; con `--allow-markers` sono contati ma non bloccano |
 | SPA con cartella in `views/` e senza guida | informazione |
 | dashboard raggiungibile (`dashboard=<id>` in un `dashboard_*.inc.php` o in `menu.xml`) e senza guida | informazione. Esclusi gli hub dei tab `m0`…`m9`, descritti dalla guida generale, e gli id `plugin--dashboard`. L'elenco e' largo: conta anche i riferimenti dentro altre pagine |
 
@@ -248,4 +211,4 @@ dal PHP: nessuna modifica al framework e nessun elenco di pulsanti da tenere.
 * **Divergenza dal modello "guida nel box di testata"**: il pulsante sta in `app-boot.js` e non in ciascuna testata, perche' ogni passo dei wizard disegna la propria; cosi' non si tocca nessuna vista e il passo corrente lo conosce gia' il boot.
 * Il pulsante e' `position:fixed`, `z-index:900`; il pannello `z-index:9500`. Le finestre e gli overlay delle viste usano 1000 (richieste, consumabili), 1200 (scanner QR) e 9000 (selettore di posizione su mappa, `views/shared/map-picker.js`): il pulsante sta sotto di loro, il pannello sopra, cosi' una finestra aperta mentre la guida e' visibile non la copre.
 * `VERSION` in `app-boot.js` e' `window.APP_CONFIG?.version || Date.now()`. `mountMiniApp()` (framework, dal 2026-12-13) mette in `APP_CONFIG` una versione che cambia quando cambiano i file del plugin, guide comprese: finche' restano uguali lavora la cache del browser. Con un framework precedente vale `Date.now()`.
-* **Distribuzione**: `install-camila-app-plugin.sh` clona il repository GitHub del plugin e copia tutto (`cp -r repo/*`), quindi guide, `guide.php` e `docs/` arrivano nel pacchetto senza altri passaggi. Ne segue che il lavoro va portato nel repository del plugin (non nella copia installata) prima di una versione, e che `docs/it/manual.odt` viaggia solo se e' stato committato.
+* **Distribuzione**: `install-camila-app-plugin.sh` clona il repository GitHub del plugin e copia tutto (`cp -r repo/*`), quindi guide, `guide.php` e `docs/` arrivano nel pacchetto senza altri passaggi. Ne segue che il lavoro va portato nel repository del plugin (non nella copia installata) prima di una versione.

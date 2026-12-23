@@ -153,9 +153,10 @@ Per ogni risorsa processata con successo:
 
 ### 2c/3c/4c. Errore di aggiornamento o di scrittura mov-risorse
 
-- Il sistema mostra il messaggio di errore API.
-- Gli altri record della stessa sessione non vengono interrotti.
-- Il record rimane in stato "in servizio" e può essere ritentato.
+- Gli altri record selezionati (volontari, mezzi o materiali) vengono elaborati comunque; alla fine compaiono quanti sono usciti e l'elenco di quelli con errore, con il messaggio dell'API.
+- Se fallisce l'aggiornamento, il record rimane "in servizio" e selezionato: si può ritentare.
+- Se fallisce solo il movimento, il record risulta uscito e il messaggio dice che il movimento manca.
+- Se la sessione è scaduta l'elaborazione si ferma e compare l'invito a rientrare.
 
 ### *a. Navigazione indietro senza organizzazione in state
 

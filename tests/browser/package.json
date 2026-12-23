@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Browser tests: see ../README.md",
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

@@ -41,8 +41,7 @@ vedi *Nessun dato disponibile!*.
 
 ## Le mappe non mostrano le carte {#mappe}
 
-Le carte geografiche arrivano da servizi su Internet: senza connessione lo sfondo resta grigio. La
-[Mappa servizi (locale)](guide:dashboards/12l) funziona anche senza Internet.
+Le carte geografiche arrivano da servizi su Internet: senza connessione lo sfondo resta grigio.
 
 ## Il badge non si legge {#badge}
 

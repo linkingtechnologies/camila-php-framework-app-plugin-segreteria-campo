@@ -77,3 +77,36 @@ test('pages: the activity log shows the radio messages', function (TestApp $app)
         check(str_contains($response->body, 'Argine in controllo'), "m6$view does not show the message");
     }
 });
+
+test('pages: "Applica modello" makes a PDF with every template a sheet offers', function (TestApp $app) {
+    foreach (glob(SC_PLUGIN . '/examples/it/*.xlsx') as $file) {
+        sc_import($app, $file);
+    }
+    $admin = $app->login('admin1');
+    // the examples have no notice; its template needs both sizes filled in
+    $admin->api('POST', 'records/avvisi', array('oggetto' => 'Prova', 'testo' => 'Testo', 'carattere' => 'helvetica',
+        'dimensione-titolo' => '20', 'dimensione-testo' => '14'));
+    $broken = array();
+    $applied = 0;
+    foreach ($app->sql('SELECT id, short_title FROM ' . $app->table('camila_worktables') . ' WHERE id > 1') as $sheet) {
+        // the templates listed on the "Applica modello" page, sent as its form does
+        $page = "cf_worktable{$sheet['id']}.php?camila_xml2pdf";
+        preg_match_all('/<option[^>]*value=["\']([^"\']*?\.xml)["\']/i', $admin->get($page)->body, $options);
+        foreach ($options[1] as $option) {
+            $template = html_entity_decode($option, ENT_QUOTES);
+            try {
+                $response = $admin->post($page, array('camila_xml2pdf' => $template));
+                $problem = str_starts_with($response->body, '%PDF') ? ''
+                    : "status {$response->status} " . substr(trim(strip_tags($response->body)), 0, 150);
+            } catch (RuntimeException $e) {
+                $problem = substr($e->getMessage(), -300);
+            }
+            if ($problem !== '') {
+                $broken[] = "$template: $problem";
+            }
+            $applied++;
+        }
+    }
+    check($applied >= 50, "only $applied templates are offered");
+    same(array(), $broken, 'templates that do not become a PDF');
+});

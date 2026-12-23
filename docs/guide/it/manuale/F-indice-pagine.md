@@ -48,4 +48,3 @@ della pagina iniziale.
 | Riepilogo ospiti e risorse | Report → **Altre risorse** | [Riepilogo ospiti e risorse](guide:dashboards/01) |
 | Mappe servizi e GeoTracker | indirizzo `?dashboard=m7` | [Mappe servizi e GeoTracker](guide:dashboards/m7) |
 | Mappa servizi | dalla pagina precedente | [Mappa servizi](guide:dashboards/12) |
-| Mappa servizi (locale) | dalla pagina precedente | [Mappa servizi (locale)](guide:dashboards/12l) |

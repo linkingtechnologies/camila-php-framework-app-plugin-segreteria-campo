@@ -391,48 +391,84 @@ export async function Step2({ state, client, goTo, html, render, root }) {
     const date = todayISO();
     const dateTime = nowDateTime();
 
+    let done = 0;
+    const failed = [];       // not updated: still in service
+    const noMovement = [];   // checked out, but the movement was not written
+    let sessionError = null; // nothing else can succeed after this one
+
     try {
+      // one volunteer's error does not stop the others
       for (const v0 of volunteers) {
         const v = applyDraft(v0);
+        const who = `${v.cognome} ${v.nome}`;
 
         const ben = safe(v.beneficiLegge) || "NO";
 
         const servizioPrima = safe(v0.servizio) || DEFAULT_SERVIZIO;
 
-        await VolontariAPI.update(v.id, {
-          "data-fine-attestato": date,
-          "data/ora-uscita-definitiva": dateTime,
-          "servizio": "USCITA DEFINITIVA",
+        try {
+          await VolontariAPI.update(v.id, {
+            "data-fine-attestato": date,
+            "data/ora-uscita-definitiva": dateTime,
+            "servizio": "USCITA DEFINITIVA",
 
-          // persist campi UI (opzionale)
-          "mansione": safe(v.mansione),
-          "responsabile": safe(v.responsabile) || "NO",
-          "autista": safe(v.autista) || "NO",
-          "cellulare": safe(v.cellulare),
+            // persist campi UI (opzionale)
+            "mansione": safe(v.mansione),
+            "responsabile": safe(v.responsabile) || "NO",
+            "autista": safe(v.autista) || "NO",
+            "cellulare": safe(v.cellulare),
 
-          "benefici-di-legge": ben,
-          "num-gg-ben-legge": ben === "SI" ? safe(v.numGgBenefici) : ""
-        });
+            "benefici-di-legge": ben,
+            "num-gg-ben-legge": ben === "SI" ? safe(v.numGgBenefici) : ""
+          });
+        } catch (e) {
+          if (isSessionError(e)) { sessionError = e; break; }
+          failed.push({ who, e });   // stays selected, to be tried again
+          continue;
+        }
 
-        await writeMov({
-          dateTime,
-          gruppo: state?.org?.name || "",
-          risorsa: v.nome + " " + v.cognome,
-          tiporisorsa: "VOLONTARIO",
-          da: servizioPrima,
-          a1: "USCITA DEFINITIVA"
-        });
+        done++;
+        selected.delete(v.id);
+
+        try {
+          await writeMov({
+            dateTime,
+            gruppo: state?.org?.name || "",
+            risorsa: v.nome + " " + v.cognome,
+            tiporisorsa: "VOLONTARIO",
+            da: servizioPrima,
+            a1: "USCITA DEFINITIVA"
+          });
+        } catch (e) {
+          noMovement.push({ who, e });
+          if (isSessionError(e)) { sessionError = e; break; }
+        }
       }
 
-      successMsg = `Check-out completato: ${volunteers.length} volontari aggiornati (data fine = ${formatDMY(
-        date
-      )}, servizio = USCITA DEFINITIVA).`;
+      state.step2SelectedIds = [...selected];
 
-      deselectAll();
+      // the reload clears both messages: they are set after it
       await loadVolontari();
+
+      if (done) {
+        successMsg = `Check-out completato: ${done} ${done === 1 ? "volontario aggiornato" : "volontari aggiornati"} (data fine = ${formatDMY(
+          date
+        )}, servizio = USCITA DEFINITIVA).`;
+      }
+
+      const names = list => list.map(x => x.who).join(", ");
+      const problems = [];
+      if (failed.length) {
+        const count = failed.length === 1 ? "1 volontario, che resta" : `${failed.length} volontari, che restano`;
+        problems.push(`Check-out non riuscito per ${count} in servizio: ${names(failed)} (${errorText(failed[0].e)}).`);
+      }
+      if (noMovement.length) {
+        problems.push(`Check-out registrato, ma movimento non scritto per: ${names(noMovement)} (${errorText(noMovement[0].e)}).`);
+      }
+      if (sessionError) error = sessionError;
+      else if (problems.length) error = new Error(problems.join(" "));
     } catch (e) {
       error = e;
-      rerender();
     } finally {
       busyCheckout = false;
       rerender();

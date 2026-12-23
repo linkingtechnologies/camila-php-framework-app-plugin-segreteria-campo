@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 /*
  * The full manual: every Markdown guide in one page, in the order of
- * docs/guide/guide.json. Like docs.php it needs no Camila session: the guides
- * hold no data. The page is a shell; views/shared/guide.js loads and renders.
+ * docs/guide/guide.json. It needs no Camila session: the guides hold no
+ * data. The page is a shell; views/shared/guide.js loads and renders.
  *
  *   guide.php                       the whole manual
  *   guide.php?view=massive-check-in scrolls to that SPA's guide

@@ -11,8 +11,6 @@ Sotto **Mappe**:
 
 - **Mappa servizi (OpenStreetMap)**: la [mappa dei servizi](guide:dashboards/12) con le
   carte di OpenStreetMap;
-- **Mappa servizi (locale)**: la [versione che funziona senza
-  Internet](guide:dashboards/12l);
 - **Mappa servizi (Google Maps)**: la versione con Google non è più supportata; usa le
   mappe qui sopra.
 

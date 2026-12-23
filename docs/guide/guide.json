@@ -48,8 +48,6 @@
     { "view": "dashboards/m7", "title": "Mappe servizi e GeoTracker", "group": "Funzionalità · Monitoraggio" },
     { "view": "dashboards/12", "title": "Mappa servizi", "group": "Funzionalità · Monitoraggio",
       "source": ["templates/tbs/it/resources_osm.htm", "dashboard_m7.inc.php"] },
-    { "view": "dashboards/12l", "title": "Mappa servizi (locale)", "group": "Funzionalità · Monitoraggio",
-      "source": ["templates/tbs/it/resources_jmap.htm", "dashboard_m7.inc.php"] },
     { "view": "massive-check-in", "title": "Check-in massivo", "group": "Funzionalità · Accreditamento risorse" },
     { "view": "pre-accreditations-summary", "title": "Riepilogo preaccreditamenti", "group": "Funzionalità · Accreditamento risorse" },
     { "view": "org-status", "title": "Stato registrazione", "group": "Funzionalità · Accreditamento risorse" },

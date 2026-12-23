@@ -360,23 +360,22 @@ The common rules are in the guidelines; the format is specified in [`specs/guide
 * `guide-links.js` adds the "?" next to the dashboard buttons that open a page with a guide, and a fixed one
   inside PHP dashboards (`views/dashboards/<id>/`; their `guide.json` entry lists extra files in `source` for
   the check). In a wizard the panel follows the step. No "?" in totem mode.
-* `php docs/build-guide.php` checks and writes `docs/<lang>/manual.odt`; `--release` also refuses
-  `[DA VERIFICARE]` and warnings, and numbers the index with LibreOffice. The manual chapters were written
+* There is no printable file: the manual is `guide.php`, printed from the browser. The manual chapters were written
   without checking them against the running interface.
 * `php docs/check-guides.php` also lists reachable dashboards without a guide (`22`-`26`, whose tab is
   commented out in `menu.xml`, and `gmap`/`omap`, another application).
 * **Alignment rule**: a change the operator sees updates `use-case.md`, the guide of the page **and** the
   chapters that describe it (search for the page name); a new page goes in the table above and in
   `guide.json`.
-* `docs.php` and `docs/it/html/` belong to the old hand written manual and are no longer linked.
-  `generate-plugin-docs` still converts an `.odt` into that HTML.
 
 ---
 
 ## Tests
 
-HTTP tests of installation, pages and endpoints, run by the framework's runner and in CI: how to run
-them and what they cover is in [tests/README.md](tests/README.md).
+HTTP tests of installation, pages and endpoints, and browser tests of the single page applications,
+run by the framework's runner and in CI: how to run them and what they cover is in
+[tests/README.md](tests/README.md). A new `app-*.js` is opened by the browser tests without changes
+to them; it needs a `dashboard_<name>.inc.php` with the same name.
 
 ## Old section names
 

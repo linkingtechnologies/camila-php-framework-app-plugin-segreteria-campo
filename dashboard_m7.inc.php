@@ -18,7 +18,6 @@ if (isset($params['chiave_mappa_google']) && $params['chiave_mappa_google'] != '
 }
 
 $camilaUI->insertButton('?dashboard=12&mt=osm', 'Mappa servizi (OpenStreetMap)', 'map-marker');
-$camilaUI->insertButton('?dashboard=12l', 'Mappa servizi (locale)', 'map-marker');
 
 $camilaUI->insertDivider();
 

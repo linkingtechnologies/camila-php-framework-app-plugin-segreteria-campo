@@ -7,7 +7,7 @@ declare(strict_types=1);
  *   php docs/check-guides.php [--allow-markers]
  *
  * `--allow-markers` counts the [DA VERIFICARE] left in the text but does not treat them as
- * a problem: for a draft build. docs/build-guide.php --release runs it without.
+ * a problem.
  *
  * Read-only. By convention **bold** in a guide is text exactly as the interface
  * shows it, so each bold label must appear in the JS of that SPA (or in

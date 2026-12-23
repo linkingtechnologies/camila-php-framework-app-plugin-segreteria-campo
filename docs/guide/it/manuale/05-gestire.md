@@ -53,8 +53,7 @@ le scorte nei magazzini e la sede delle organizzazioni; con **Modifica** si posi
 trascinandoli. È la pagina da usare di norma.
 
 Esistono anche le mappe più semplici di una versione precedente, che si aprono dall'indirizzo
-`?dashboard=m7` ([Mappe servizi e GeoTracker](guide:dashboards/m7)); una funziona anche senza Internet
-([Mappa servizi locale](guide:dashboards/12l)).
+`?dashboard=m7` ([Mappe servizi e GeoTracker](guide:dashboards/m7)).
 
 ## 5.6 Comunicazioni live {#comunicazioni}
 
