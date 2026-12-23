@@ -9,7 +9,7 @@ $lang = 'it';
 
 $rSheet = $camilaWT->getWorktableSheetId('REPORT');
 
-$camilaReport = new CamilaReport($lang, $camilaWT, CAMILA_HOMEDIR.'/plugins/'.basename(dirname(__FILE__)).'/reports', $_GET['report']);
+$camilaReport = new CamilaReport($lang, $camilaWT, CAMILA_HOMEDIR.'/plugins/'.basename(dirname(__FILE__)).'/reports', $_GET['report'] ?? null);
 $camilaReport->shouldGenerateToc = true;
 $camilaReport->shouldGenerateHeader = true;
 $camilaReport->shouldGenerateFooter = true;
@@ -34,9 +34,9 @@ if (!isset($_REQUEST['format'])) {
 	$camilaUI->insertTitle('Report', 'dashboard');
 	foreach ($camilaReport->getReports() as $k => $v) {
 		if ($k == $camilaReport->getCurrentReportName()) {
-			$camilaUI->insertButton('?dashboard=m1&report='.$_GET['report'], $camilaReport->getCurrentReportTitle(), 'dashboard');
-			$camilaUI->insertSecondaryButton('?dashboard=m1&format=pdf&report='.$_GET['report'], $camilaReport->getCurrentReportTitle().' (in PDF)', 'file');
-			$camilaUI->insertSecondaryButton('?dashboard=m1&format=docx&report='.$_GET['report'], $camilaReport->getCurrentReportTitle().' (in .docx)', 'file');
+			$camilaUI->insertButton('?dashboard=m1&report='.($_GET['report'] ?? ''), $camilaReport->getCurrentReportTitle(), 'dashboard');
+			$camilaUI->insertSecondaryButton('?dashboard=m1&format=pdf&report='.($_GET['report'] ?? ''), $camilaReport->getCurrentReportTitle().' (in PDF)', 'file');
+			$camilaUI->insertSecondaryButton('?dashboard=m1&format=docx&report='.($_GET['report'] ?? ''), $camilaReport->getCurrentReportTitle().' (in .docx)', 'file');
 		} else {
 			$camilaUI->insertButton('?dashboard=m1&report='.$k, $v, 'dashboard');
 			$camilaUI->insertSecondaryButton('?dashboard=m1&format=pdf&report='.$k, $v. ' (in PDF)', 'file');

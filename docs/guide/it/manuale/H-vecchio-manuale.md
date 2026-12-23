@@ -53,5 +53,5 @@ la guida di quella pagina è il riferimento.
 | Gestione magazzini | [Magazzini](guide:warehouse-manager) |
 | Stato organizzazione | [Stato registrazione](guide:org-status) |
 | Check-in / Check-out massivo Organizzazione | [Check-in massivo](guide:massive-check-in), [Check-out massivo](guide:massive-check-out) |
-| Mappa servizi | [Mappe](guide:map-center) (la vecchia mappa resta in [Mappa servizi](guide:dashboards/12)) |
+| Mappa servizi | [Mappe](guide:map-center) |
 | Pulsanti REGISTRAZIONE VOLONTARI / MEZZI nella pagina iniziale | tolti: la registrazione è nel [Check-in massivo](guide:massive-check-in) |

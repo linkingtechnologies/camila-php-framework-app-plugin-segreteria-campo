@@ -5,7 +5,7 @@
   <title>GESTIONE EVENTO</title>
   <lic_title>menu.segreteria-campo.m0</lic_title>
   <url>?dashboard=m0</url>
-  <pages>02,03,04,27,28,massive-check-in,org-status,massive-check-out,resource-board,service-manager,intervention-manager,team-manager,stock-manager,warehouse-manager,map-center,m6,m1,01,m7,12,comms-feed,requests-board,resource-manager</pages>
+  <pages>02,03,04,27,28,massive-check-in,org-status,massive-check-out,resource-board,service-manager,intervention-manager,team-manager,stock-manager,warehouse-manager,map-center,m6,m1,01,m7,comms-feed,requests-board,resource-manager</pages>
  </tab>
  <tab>
    <id>pre-accreditations</id>

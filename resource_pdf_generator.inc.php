@@ -2,10 +2,10 @@
 $camilaWT  = new CamilaWorkTable();
 $camilaWT->db = $_CAMILA['db'];
 
-if ($title == '')
+if (($title ?? '') == '')
 	$title = 'Moduli accreditamento ' . $resourceName;
 
-if ($icon=='')
+if (($icon ?? '')=='')
 	$icon = 'barcode';
 
 $orderBy = ' ORDER BY ${'.$resourceTable.'.'.$provinceColumn.'}, ${'.$resourceTable.'.'.$organizationColumn.'}';
@@ -16,7 +16,7 @@ if ($_CAMILA['user_visibility_type'] == 'personal')
 
 $vSheet = $camilaWT->getWorktableSheetId($resourceTable);
 
-if ($filterColumn != '')
+if (($filterColumn ?? '') != '')
 {
 	$where = ' WHERE ${'.$resourceTable.'.'.$filterColumn.'} = ' . $_CAMILA['db']->qstr($filterValue);
 }

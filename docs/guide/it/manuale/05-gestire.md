@@ -52,8 +52,8 @@ Le [Mappe](guide:map-center) mostrano sul territorio dove si trovano le risorse 
 le scorte nei magazzini e la sede delle organizzazioni; con **Modifica** si posizionano i servizi
 trascinandoli. È la pagina da usare di norma.
 
-Esistono anche le mappe più semplici di una versione precedente, che si aprono dall'indirizzo
-`?dashboard=m7` ([Mappe servizi e GeoTracker](guide:dashboards/m7)).
+La posizione dei telefoni delle squadre si vede invece con il [GeoTracker](guide:dashboards/m7),
+che si apre dall'indirizzo `?dashboard=m7`.
 
 ## 5.6 Comunicazioni live {#comunicazioni}
 

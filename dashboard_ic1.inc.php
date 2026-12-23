@@ -5,7 +5,7 @@ $checks = $camilaIntegrity->getChecks();
 
 global $_CAMILA;
 
-if ($_REQUEST['camila_custom']!='')
+if (($_REQUEST['camila_custom'] ?? '')!='')
 {
 
 	if (array_key_exists('fix', $_REQUEST)) {

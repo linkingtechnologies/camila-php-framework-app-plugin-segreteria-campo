@@ -32,7 +32,7 @@ if (!isset($_REQUEST['camila_xml2pdf'])) {
 
 	if ($_REQUEST['dashboard'] == 'pre-accreditations-by-service') {
 		$mapping = '';
-		$title = 'Volontari preaccreditati per turno ' . $_REQUEST['custom'];
+		$title = 'Volontari preaccreditati per turno ' . ($_REQUEST['custom'] ?? '');
 		$camilaUI->insertTitle($title, 'user');
 		if (!empty($turni)) {
 			
@@ -59,7 +59,7 @@ if (!isset($_REQUEST['camila_xml2pdf'])) {
 		}
 	} else if ($_REQUEST['dashboard'] == 'pre-accreditations-by-overnight-stay') {
 		$mapping = '';
-		$title = 'Pernottamenti per turno ' . $_REQUEST['custom'];
+		$title = 'Pernottamenti per turno ' . ($_REQUEST['custom'] ?? '');
 		$camilaUI->insertTitle($title, 'user');
 	
 		if (!empty($turni)) {
@@ -82,7 +82,7 @@ if (!isset($_REQUEST['camila_xml2pdf'])) {
 		}
 	} else if ($_REQUEST['dashboard'] == 'pre-accreditations-vehicles-by-service') {
 		$mapping = '';
-		$title = 'Mezzi preaccreditati per turno ' . $_REQUEST['custom'];
+		$title = 'Mezzi preaccreditati per turno ' . ($_REQUEST['custom'] ?? '');
 		$camilaUI->insertTitle($title, 'truck');
 		
 		if (!empty($turni)) {

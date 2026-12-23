@@ -1,18 +1,9 @@
-# Mappe servizi e GeoTracker {#top}
+# GeoTracker {#top}
 
-Una pagina di collegamenti alle mappe dei servizi e al GeoTracker, il servizio che
-mostra sulla mappa la posizione dei telefoni delle squadre. Non c'è un pulsante nella
-pagina iniziale: si apre scrivendo l'indirizzo `?dashboard=m7` dopo quello
-dell'applicazione. Per le mappe di ogni giorno usa le [Mappe](guide:map-center).
-
-## Le mappe dei servizi {#mappe}
-
-Sotto **Mappe**:
-
-- **Mappa servizi (OpenStreetMap)**: la [mappa dei servizi](guide:dashboards/12) con le
-  carte di OpenStreetMap;
-- **Mappa servizi (Google Maps)**: la versione con Google non è più supportata; usa le
-  mappe qui sopra.
+Una pagina di collegamenti al GeoTracker, il servizio che mostra sulla mappa la posizione
+dei telefoni delle squadre. Non c'è un pulsante nella pagina iniziale: si apre scrivendo
+l'indirizzo `?dashboard=m7` dopo quello dell'applicazione. Per le mappe dei servizi usa le
+[Mappe](guide:map-center).
 
 ## Il GeoTracker {#geotracker}
 
@@ -30,7 +21,7 @@ mostrato in quel momento.
 ## Lo stato della configurazione {#stato}
 
 In fondo la pagina dice cosa è configurato: **URL GeoTracker configurato!** oppure l'avviso
-*URL GeoTracker non configurato!*; **Chiave per mappa Google configurata!** oppure *Chiave
-per mappa Google non configurata!*; **Host GeoTracker configurato!** oppure *Host
+*URL GeoTracker non configurato!*;
+**Host GeoTracker configurato!** oppure *Host
 GeoTracker non configurato!*. Si correggono in [Informazioni
 intervento](guide:dashboards/05).

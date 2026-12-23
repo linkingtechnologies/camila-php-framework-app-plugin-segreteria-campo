@@ -261,13 +261,13 @@ if (!isset($_REQUEST['service'])) {
 	$form->fields['nominativo']->autosuggest_idfield = 'id';
 	$form->fields['nominativo']->autosuggest_infofields = $infoField1.','.$infoField2.','.$infoField3;
 	$form->fields['nominativo']->autosuggest_pickfields = $infoField1.','.$infoField2.','.$infoField3;
-	$form->fields['nominativo']->autosuggest_destfields = $infofield3;
+	$form->fields['nominativo']->autosuggest_destfields = ''; // was $infofield3, never defined: nothing is filled in
 
 	$form->fields['nominativo']->autosuggest_callback = 'ale';
 
     $code = "<script>\n";
     $code .= 'function ' .$form->fields['nominativo']->autosuggest_callback . '(o){ /*alert(o.info);*/}';
-    $code .= ' camila_addDOMLoadEvent(function(){ ' . $script . ' });';
+    $code .= ' camila_addDOMLoadEvent(function(){  });';
     $code .= "</script>\n";
     $_CAMILA['page']->camila_add_js($code);
 	  

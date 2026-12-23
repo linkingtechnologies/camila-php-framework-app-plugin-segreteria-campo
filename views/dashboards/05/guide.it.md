@@ -31,9 +31,9 @@ I campi dei modelli vogliono il *nome di un modello esistente*, senza l'estensio
 `.xml` (per esempio «volontari_Attestati (logo 1)»). Un nome sbagliato non dà errore
 qui: il guaio si vede quando provi a stampare.
 
-Se l'installazione usa il GeoTracker o le mappe di Google compaiono anche *Host
-geotracker*, *URL geotracker* e *Chiave mappa google*: i dati per collegare quei
-servizi.
+Se l'installazione usa il GeoTracker compaiono anche *Host geotracker* e *URL geotracker*: i
+dati per collegarlo. Una *Chiave mappa google*, se compare in un'installazione vecchia, non
+serve più.
 
 ## Prima di toccare qualcosa {#cautela}
 
