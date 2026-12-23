@@ -62,14 +62,14 @@ Operatore di segreteria campo / coordinatore operativo.
 3. Il sistema mostra la barra servizi: chip blu per i servizi attivi, bottone `+N ▼` per espandere i servizi non assegnati (chip gialli, drop target).
 4. Ogni colonna contiene una card per ogni gruppo (organizzazione o squadra) che ha risorse in quel servizio.
 5. Ogni card mostra: nome gruppo, conteggi per tipo (👤 volontari / 🚚 mezzi / 🛠 materiali), pulsanti "Cambia servizio" e "Cambia squadra".
-6. L'operatore filtra tramite la casella di ricerca; il sistema filtra le card in tempo reale su: nome gruppo, servizio, nominativi volontari, targhe e marca/modello mezzi, ID e categoria materiali.
+6. L'operatore filtra tramite la casella di ricerca; il sistema filtra le card in tempo reale su: nome gruppo, servizio, nominativi volontari, targhe, codici di inventario e marca/modello mezzi, ID e categoria materiali.
 6b. L'operatore può filtrare per organizzazione e/o provincia tramite due dropdown nella toolbar; il sistema mostra un banner giallo con il conteggio "stai vedendo X di Y risorse" e un pulsante ✕ per rimuovere il filtro.
 
 ### Espansione card e drag risorsa singola
 
 7. L'operatore espande una card con ▼; il sistema mostra le liste dettagliate:
    - Volontari: cognome, nome (con handle ⠿)
-   - Mezzi: targa, marca/modello (con handle ⠿)
+   - Mezzi: targa (o codice di inventario se manca), marca/modello (con handle ⠿)
    - Materiali: ID/inventario, categoria (con handle ⠿)
 8. L'operatore trascina l'header di categoria (es. "👤 Volontari (6) ⠿") verso una colonna o chip di destinazione; il sistema sposta tutte le risorse di quel tipo.
 9. L'operatore trascina una singola riga risorsa verso una colonna o chip di destinazione; il sistema sposta solo quella risorsa.

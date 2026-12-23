@@ -188,3 +188,111 @@ test('browser: a totem account checks an organization in and out with its code',
     sc_add_totem_account($app);
     sc_full_cycle($app, 'totem1', true);
 });
+
+/* What "mov-risorse" says, one line for each movement. */
+function sc_movements(callable $api): array
+{
+    $written = array();
+    foreach ($api('GET', 'records/mov-risorse?size=5000')['records'] as $m) {
+        $written[] = "{$m['gruppo']}|{$m['tipo-risorsa']}|{$m['risorsa']}|{$m['da']}|{$m['a']}";
+        check(preg_match('/^\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d/', (string) $m['data/ora']) === 1, 'a movement has no date and time');
+    }
+    sort($written);
+    return $written;
+}
+
+test('browser: resources and squads are moved on the board', function (TestApp $app) {
+    $api = function (string $method, string $path, $body = null) use ($app) {
+        $response = $app->visitor()->api($method, $path, $body, 'token-oper1');
+        same(200, $response->status, "$method $path: " . substr($response->body, 0, 200));
+        return $response->json();
+    };
+    $organization = 'Gruppo Prova';
+    $common = array('organizzazione' => $organization, 'codice-organizzazione' => '001', 'provincia' => 'CR',
+        'servizio' => 'IN ATTESA DI SERVIZIO', 'data-inizio-attestato' => date('Y-m-d'));
+    foreach (array('CUCINA', 'LOGISTICA') as $service) {
+        $api('POST', 'records/servizi', array('nome' => $service));
+    }
+    for ($i = 1; $i <= 2; $i++) {
+        $api('POST', 'records/volontari',
+            $common + array('codice-fiscale' => "PRVPRV80A0{$i}H501X", 'cognome' => "Cognome$i", 'nome' => "Nome$i"));
+        $api('POST', 'records/materiali', $common + array('id-materiale' => "MAT00$i"));
+    }
+    $api('POST', 'records/mezzi', $common + array('targa' => 'TEST001'));
+    $api('POST', 'records/mezzi', $common + array('codice-inventario' => 'INV2'));   // no plate
+    $api('POST', 'records/squadre-dichiarate',
+        array('nome' => 'Squadra Alfa', 'organizzazioni' => $organization, 'n-volontari' => 4));
+
+    $r = sc_browser($app, 'resource-board.js', array());
+    same(array(), $r['problems'], 'errors in the browser');
+
+    // where each resource is now, and in which squad
+    $where = array();
+    foreach (array('volontari' => 'cognome', 'mezzi' => 'codice-inventario', 'materiali' => 'id-materiale') as $sheet => $field) {
+        foreach ($api('GET', "records/$sheet?size=50")['records'] as $record) {
+            $name = (string) ($record[$field] ?: ($record['targa'] ?? ''));
+            $where[$name] = $record['servizio'] . '|' . $record['squadra'];
+        }
+    }
+    ksort($where);
+    same(array('Cognome1' => 'CUCINA|', 'Cognome2' => 'LOGISTICA|Squadra Beta', 'INV2' => 'CUCINA|',
+        'MAT001' => 'LOGISTICA|Squadra Beta', 'MAT002' => 'LOGISTICA|Squadra Beta',
+        'TEST001' => 'LOGISTICA|Squadra Beta'), $where, 'service and squad after the moves');
+
+    same('CUCINA', $api('GET', 'records/squadre-dichiarate?size=50')['records'][0]['servizio'], 'declared squad');
+    foreach ($api('GET', 'records/servizi?size=50')['records'] as $service) {
+        if ($service['nome'] === 'CUCINA') {
+            same('Squadra Alfa', $service['squadre-attivate'], 'squads of the service');
+            same($organization, $service['organizzazioni-attivate'], 'organizations of the service');
+        }
+    }
+
+    $expected = array(
+        "$organization|VOLONTARIO|Cognome1 Nome1|IN ATTESA DI SERVIZIO|CUCINA",
+        "$organization|MEZZO|INV2|IN ATTESA DI SERVIZIO|CUCINA",
+        "$organization|SQUADRA DICHIARATA|Squadra Alfa|IN ATTESA DI SERVIZIO|CUCINA",
+    );
+    foreach (array(array('IN ATTESA DI SERVIZIO', 'LOGISTICA'), array("SQUADRA: \u{2014}", 'SQUADRA: Squadra Beta')) as $move) {
+        list($from, $to) = $move;
+        foreach (array(array('VOLONTARIO', 'Cognome2 Nome2'), array('MEZZO', 'TEST001'),
+            array('MATERIALE', 'MAT001'), array('MATERIALE', 'MAT002')) as $resource) {
+            $expected[] = "$organization|{$resource[0]}|{$resource[1]}|$from|$to";
+        }
+    }
+    sort($expected);
+    same($expected, sc_movements($api), 'movements');
+});
+
+test('browser: a vehicle and equipment are transferred to another organization', function (TestApp $app) {
+    $api = function (string $method, string $path, $body = null) use ($app) {
+        $response = $app->visitor()->api($method, $path, $body, 'token-oper1');
+        same(200, $response->status, "$method $path: " . substr($response->body, 0, 200));
+        return $response->json();
+    };
+    $api('POST', 'records/db-organizzazioni', array('codice' => '001', 'denominazione' => 'Gruppo Prova', 'provincia' => 'CR'));
+    $api('POST', 'records/db-organizzazioni', array('codice' => '002', 'denominazione' => 'Gruppo Destinazione', 'provincia' => 'MN'));
+    $owner = array('organizzazione' => 'Gruppo Prova', 'codice-organizzazione' => '001', 'provincia' => 'CR');
+    $api('POST', 'records/db-mezzi', $owner + array('targa' => 'TEST001'));
+    $api('POST', 'records/db-materiali', $owner + array('id-materiale' => 'MAT001'));
+
+    $r = sc_browser($app, 'transfer.js', array('destination' => 'Gruppo Destinazione', 'reason' => 'Prestito per il campo'));
+    same(array(), $r['problems'], 'errors in the browser');
+
+    foreach (array('db-mezzi', 'db-materiali') as $sheet) {
+        $record = $api('GET', "records/$sheet?size=50")['records'][0];
+        same('Gruppo Destinazione|002|MN',
+            "{$record['organizzazione']}|{$record['codice-organizzazione']}|{$record['provincia']}", "owner in $sheet");
+    }
+    // one line each: the refused attempt left none
+    $register = array();
+    foreach ($api('GET', 'records/trasferimenti-risorse?size=50')['records'] as $line) {
+        $register[] = implode('|', array($line['tipo-risorsa'], $line['targa'] ?: $line['id-materiale'],
+            $line['organizzazione-origine'], $line['codice-organizzazione-origine'], $line['provincia-origine'],
+            $line['organizzazione-destinazione'], $line['codice-organizzazione-destinazione'],
+            $line['provincia-destinazione'], $line['motivazione']));
+    }
+    sort($register);
+    $move = 'Gruppo Prova|001|CR|Gruppo Destinazione|002|MN|Prestito per il campo';
+    same(array("MATERIALE|MAT001|$move", "MEZZO|TEST001|$move"), $register, 'register of the transfers');
+});
+

@@ -18,6 +18,8 @@ function getRecords(res) {
 
 function norm(v) { return String(v ?? "").trim(); }
 function safe(v) { return norm(v); }
+// What a vehicle is called: its plate, or the inventory code if it has none.
+function vehicleName(r) { return norm(r.targa) || norm(r["codice-inventario"]); }
 
 function isActive(r) {
   return !!norm(r["data-inizio-attestato"]) && !norm(r["data-fine-attestato"]);
@@ -179,7 +181,7 @@ function cardMatchesSearch(card, q) {
     card.service,
     card.squadra ? `${norm(card.squadra.nome)} ${norm(card.squadra.organizzazioni)}` : "",
     ...card.volontari.map(r  => `${norm(r.cognome)} ${norm(r.nome)} ${norm(r["codice-fiscale"])}`),
-    ...card.mezzi.map(r      => `${norm(r.targa)} ${norm(r.marca)} ${norm(r.modello)}`),
+    ...card.mezzi.map(r      => `${norm(r.targa)} ${norm(r["codice-inventario"])} ${norm(r.marca)} ${norm(r.modello)}`),
     ...card.materiali.map(r  => `${norm(r["id-materiale"])} ${norm(r["codice-inventario"])} ${norm(r.categoria)} ${norm(r.tipologia)}`)
   ].join(" ").toLocaleLowerCase("it");
   return hay.includes(needle);
@@ -278,7 +280,7 @@ async function applyServiceChange(client, card, newService, selectedTypes) {
     await client.table("mezzi").update(r.id, { servizio: newService });
     await writeMov(client, {
       groupValue: card.groupValue,
-      risorsa:    safe(r.targa) || safe(r["codice-inventario"]),
+      risorsa:    vehicleName(r),
       tipoRisorsa: "MEZZO",
       da: card.service,
       a:  newService
@@ -313,7 +315,7 @@ async function applySquadraChange(client, card, newSquadra, selectedTypes) {
     await client.table("mezzi").update(r.id, { squadra: newSquadra });
     await writeMov(client, {
       groupValue:  card.groupValue,
-      risorsa:     safe(r.targa) || safe(r["codice-inventario"]),
+      risorsa:     vehicleName(r),
       tipoRisorsa: "MEZZO",
       da:          `SQUADRA: ${oldSquadra || "—"}`,
       a:           `SQUADRA: ${newSquadra}`
@@ -340,7 +342,7 @@ async function applySingleMove(client, { category, resource, card, fromService }
     tipoRisorsa = "VOLONTARIO";
   } else if (category === "mezzi") {
     table = "mezzi";
-    risorsa = safe(resource.targa) || safe(resource["codice-inventario"]);
+    risorsa = vehicleName(resource);
     tipoRisorsa = "MEZZO";
   } else {
     table = "materiali";
@@ -803,17 +805,17 @@ export async function GOR({ state, client, html, render, root }) {
            @dragend=${e => { e.stopPropagation(); onDragEnd(); }}
         ><i class="ri-truck-line"></i> Mezzi (${card.mezzi.length}) ⠿</p>
         <table class="table is-narrow is-fullwidth is-size-7" style="margin-bottom:0">
-          <thead><tr><th></th><th>Targa</th><th>Marca/Modello</th><th></th></tr></thead>
+          <thead><tr><th></th><th>Targa / Inv.</th><th>Marca/Modello</th><th></th></tr></thead>
           <tbody>
             ${card.mezzi.map(r => html`
               <tr draggable="true" style="${dragRow}"
-                  title="Trascina ${norm(r.targa)}"
+                  title="Trascina ${vehicleName(r)}"
                   data-id="${r.id}"
                   @dragstart=${e => onDragStartResource(e, card, "mezzi", r)}
                   @dragend=${e => { e.stopPropagation(); onDragEnd(); }}
               >
                 <td style="width:1rem;color:#aaa">⠿</td>
-                <td>${norm(r.targa) || "—"}</td>
+                <td>${vehicleName(r) || "—"}</td>
                 <td>${[norm(r.marca), norm(r.modello)].filter(Boolean).join(" ") || "—"}</td>
                 <td style="width:1.5rem">
                   <button class="button is-white is-small p-0" style="height:1.2rem;min-width:1.2rem"
@@ -955,7 +957,7 @@ export async function GOR({ state, client, html, render, root }) {
       const label = category === "volontari"
         ? `${norm(resource.cognome)} ${norm(resource.nome)}`
         : category === "mezzi"
-          ? norm(resource.targa)
+          ? vehicleName(resource) || "—"
           : norm(resource["id-materiale"]) || norm(resource["codice-inventario"]) || "—";
 
       const selectableServices = [

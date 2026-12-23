@@ -38,7 +38,8 @@ Una scheda mostra il nome del gruppo e quante risorse ha, per tipo. Se non ne ha
 dice *vuoto*. La freccia (**Espandi dettagli**) apre l'elenco:
 
 - volontari, con **Cognome** e **Nome**;
-- mezzi, con **Targa** e **Marca/Modello**;
+- mezzi, con **Targa / Inv.** (la targa o, se manca, il codice di inventario) e
+  **Marca/Modello**;
 - materiali, con **ID / Inv.** e **Categoria**.
 
 In basso ci sono due pulsanti con un'icona: **Cambia servizio** e **Cambia

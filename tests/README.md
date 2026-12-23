@@ -36,13 +36,18 @@ geocoding get an empty answer. The test application uses the Bulma interface, as
 | `cases/browser.php`, `browser/pages.js` | every single page application (each `app-*.js`) starts: it draws itself, with no script error, failed request or error message |
 | `cases/browser.php`, `browser/check-in-out.js`, `browser/check-out-resources.js` | volunteers are checked in with the totem code and then checked out: records and movements; a refused check-out does not stop the others and can be tried again; the same for the check-out of vehicles and materials |
 | `cases/browser.php`, `browser/full-cycle.js` | volunteers, vehicles and materials of one organization are checked in and out twice over: by an operator who picks it from the list, and by a totem account that starts from its home page and types the code; group, type, resource, from and to of every movement |
+| `cases/browser.php`, `browser/resource-board.js` | on the resource board an operator moves one volunteer with the button, a vehicle without a plate by dragging it, the rest of a card, changes their squad and moves a declared squad, which is added to the service: what each resource says and every movement |
+| `cases/browser.php`, `browser/transfer.js` | an operator transfers a vehicle and equipment to another organization: new owner and one line each in the register; a transfer the register refuses is undone |
 
 `cases/00_helpers.php` holds what they share. A fixed bug deserves a test that fails without the fix.
 
 ## Not covered
 
-What the applications do after they start, except massive check-in and check-out: organisation status,
-requests, interventions, teams, services, stock, warehouse, resource board, map, communications. In
-check-in, the resources that are not pre-accredited. In all of them, what a user who is not an
-administrator sees when they start. Also the QR scan with a camera, the content of PDFs and printed
-reports, Telegram and radio beyond the plugin's own endpoints, MySQL and GrugletDB.
+What the applications do after they start, except massive check-in and check-out, the moves on the
+resource board and the transfer in the resource database: organisation status, requests,
+interventions, teams, services, stock, warehouse, map, communications, the rest of the resource
+database. On the resource board, the filters, the search and the timeline of availability; in
+check-in, the resources that are not pre-accredited. In the applications without a test of their own,
+what a user who is not an administrator sees when they start. Also the QR scan with a camera, the
+content of PDFs and printed reports, Telegram and radio beyond the plugin's own endpoints, MySQL and
+GrugletDB.
