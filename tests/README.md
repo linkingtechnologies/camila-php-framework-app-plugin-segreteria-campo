@@ -34,7 +34,7 @@ geocoding get an empty answer. The test application uses the Bulma interface, as
 | `cases/pages.php` | dashboards and sheets open without PHP errors, their files exist, access is checked, the activity log shows the radio messages, every template a sheet offers under "Applica modello" becomes a PDF |
 | `cases/api.php` | the endpoints of `api/handlers.inc.php`; the report prints the same organization codes; who gets the list of codes and the report |
 | `cases/browser.php`, `browser/pages.js` | every single page application (each `app-*.js`) starts: it draws itself, with no script error, failed request or error message |
-| `cases/browser.php`, `browser/check-in-out.js` | volunteers are checked in with the totem code and then checked out: records and movements; a refused check-out does not stop the others and can be tried again; the same for the check-out of vehicles and materials |
+| `cases/browser.php`, `browser/check-in-out.js`, `browser/check-out-resources.js` | volunteers are checked in with the totem code and then checked out: records and movements; a refused check-out does not stop the others and can be tried again; the same for the check-out of vehicles and materials |
 
 `cases/00_helpers.php` holds what they share. A fixed bug deserves a test that fails without the fix.
 
