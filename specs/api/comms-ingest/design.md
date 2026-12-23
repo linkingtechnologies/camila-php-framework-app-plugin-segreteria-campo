@@ -179,9 +179,9 @@ Base path: `/app/segreteriacampo/cf_api.php/segreteria-campo`
 |---|---|
 | `data/ora` | `entry.timestamp` (unix → datetime) |
 | `num-messaggio` | `entry.id` |
-| `chiamante` | `entry.from` |
-| `chiamato` | `entry.to` |
-| `messaggio` | `entry.text` |
+| `chiamante` | `entry.from` (emoji rimossi) |
+| `chiamato` | `entry.to` (emoji rimossi) |
+| `messaggio` | `entry.text` (emoji → `[emoji]`) |
 | `priorità` | `'ALTA'` se `entry.highPriority === true`, altrimenti `'MEDIA'` |
 | `servizio` | `'Sala Radio'` |
 | `canale-origine` | `'Radio'` |
@@ -189,7 +189,7 @@ Base path: `/app/segreteriacampo/cf_api.php/segreteria-campo`
 | `message-id` | `entry.id` |
 | `update-type` | `'message'` / `'edited_message'` |
 | `received-date` | timestamp server al momento della ricezione |
-| `payload` | JSON dell'entry |
+| `payload` | JSON dell'entry (emoji → `[emoji]`) |
 
 ---
 

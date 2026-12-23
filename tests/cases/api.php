@@ -163,3 +163,136 @@ test('api: a totem account does not get the report by its address', function (Te
     check(!str_starts_with($app->login('totem1')->get($address)->body, '%PDF'), 'the totem got the report');
     check(str_starts_with($app->login('oper1')->get($address)->body, '%PDF'), 'an operator does not get the report');
 });
+
+test('api: the radio endpoints need credentials and a list of messages', function (TestApp $app) {
+    $sheet = sc_sheet($app, 'Com. Digitali');
+    $call = function (string $method, string $path, $body, array $headers = array()) use ($app) {
+        return $app->visitor()->request($method, SC_API . "/$path", $body === null ? null : json_encode($body),
+            array_merge(array('Content-Type: application/json'), $headers));
+    };
+    $messages = array('messagesPayload' => array(array('id' => '1', 'text' => 'x')));
+
+    same(401, $call('GET', 'radio/health', null)->status, 'health without credentials');
+    same(401, $call('PUT', 'radio/messages', $messages)->status, 'messages without credentials');
+    // no account configured: an empty one must not open the door (other tests may have left one)
+    @unlink("{$app->dir}/var/segreteria-campo-radio.json");
+    $empty = array('Authorization: Basic ' . base64_encode(':'));
+    same(403, $call('PUT', 'radio/messages', $messages, $empty)->status, 'empty account, nothing configured');
+
+    foreach (array(null, array(), array('messagesPayload' => array()), array('messagesPayload' => 'text')) as $body) {
+        same(400, sc_radio($app, 'PUT', 'radio/messages', $body)->status, 'payload ' . json_encode($body));
+    }
+    same(0, (int) $app->value("SELECT COUNT(*) FROM {$sheet['table']}"), 'something was recorded');
+}, array('quick' => true));
+
+test('api: radio messages are recorded with their priority', function (TestApp $app) {
+    $sheet = sc_sheet($app, 'Com. Digitali');
+    $response = sc_radio($app, 'PUT', 'radio/messages', array('messagesPayload' => array(
+        array('id' => '1', 'timestamp' => 1800000000, 'from' => 'Squadra 1', 'to' => 'Sala Radio', 'text' => 'urgent',
+            'highPriority' => true),
+        array('id' => '2', 'from' => 'Squadra 2', 'to' => 'Sala Radio', 'text' => 'routine'),
+    )));
+    $answer = $response->json();
+    same('2|0|0', "{$answer['inserted_count']}|{$answer['updated_count']}|{$answer['error_count']}", $response->body);
+
+    $c = $sheet['columns'];
+    $rows = $app->sql("SELECT {$c['Chiamante']} AS a, {$c['Chiamato']} AS b, {$c['Messaggio']} AS c, {$c['Priorità']} AS d, "
+        . "{$c['Canale origine']} AS e, {$c['Servizio']} AS f FROM {$sheet['table']} ORDER BY id");
+    same(array('Squadra 1|Sala Radio|urgent|ALTA|Radio|Sala Radio', 'Squadra 2|Sala Radio|routine|MEDIA|Radio|Sala Radio'),
+        array_map(fn($row) => implode('|', $row), $rows), 'recorded messages');
+});
+
+test('api: emoji from the radio do not reach the database', function (TestApp $app) {
+    $sheet = sc_sheet($app, 'Com. Digitali');
+    $c = $sheet['columns'];
+    $message = array('id' => '1', 'from' => "Squadra \u{1F692}1", 'to' => "Sala\u{1F4FB} Radio");
+    $stored = "SELECT {$c['Chiamante']} AS a, {$c['Chiamato']} AS b, {$c['Messaggio']} AS c, {$c['Payload']} AS d FROM {$sheet['table']}";
+
+    // a new message, then the same one corrected: two different queries
+    foreach (array("fire \u{1F525}" => 'fire [emoji]', "out \u{1F44D}" => 'out [emoji]') as $text => $expected) {
+        sc_radio($app, 'PUT', 'radio/messages', array('messagesPayload' => array(array('text' => $text) + $message)));
+        $rows = $app->sql($stored);
+        same(1, count($rows), 'rows');
+        same("Squadra 1|Sala Radio|$expected", "{$rows[0]['a']}|{$rows[0]['b']}|{$rows[0]['c']}", 'recorded message');
+        check(preg_match('/[\x{10000}-\x{10FFFF}]/u', $rows[0]['d']) === 0, "an emoji is in the payload: {$rows[0]['d']}");
+    }
+});
+
+/* A call of Telegram to the webhook, with the secret header when there is one. */
+function sc_telegram(TestApp $app, ?array $update, ?string $secret = null): void
+{
+    $headers = array('Content-Type: application/json');
+    if ($secret !== null) {
+        $headers[] = "X-Telegram-Bot-Api-Secret-Token: $secret";
+    }
+    $response = $app->visitor()->request('POST', SC_API . '/telegram/webhook',
+        $update === null ? null : json_encode($update), $headers);
+    same(200, $response->status, 'answer to Telegram: ' . $response->body);
+}
+
+test('api: what Telegram sends is recorded only if it is a text or a position', function (TestApp $app) {
+    $sheet = sc_sheet($app, 'Com. Digitali');
+    // no secret configured: it is optional, and then anyone can post (specs/api/comms-ingest)
+    @unlink("{$app->dir}/var/segreteria-campo-telegram.json");
+    $message = array('message_id' => 1, 'date' => 1800000000, 'chat' => array('id' => 1),
+        'from' => array('id' => 1, 'first_name' => 'Mario', 'last_name' => 'Prova'));
+
+    sc_telegram($app, null);
+    sc_telegram($app, array('update_id' => 1, 'callback_query' => array('id' => '1')));
+    sc_telegram($app, array('update_id' => 2, 'message' => $message + array('text' => '/start')));
+    foreach (array('photo', 'document', 'voice', 'video', 'sticker') as $i => $attachment) {
+        sc_telegram($app, array('update_id' => 3 + $i, 'message' => $message + array($attachment => array())));
+    }
+    same(0, (int) $app->value("SELECT COUNT(*) FROM {$sheet['table']}"), 'something was recorded');
+
+    sc_telegram($app, array('update_id' => 10,
+        'message' => $message + array('location' => array('latitude' => 45.5, 'longitude' => 10.25))));
+    sc_telegram($app, array('update_id' => 11, 'message' => $message + array('text' => "ok \u{1F44D}")));
+    sc_telegram($app, array('update_id' => 12, 'edited_message' => $message + array('text' => 'corrected')));
+
+    $c = $sheet['columns'];
+    $rows = $app->sql("SELECT {$c['Chiamante']} AS a, {$c['Tipo Contenuto']} AS b, {$c['Messaggio']} AS c, "
+        . "{$c['Latitudine']} AS d, {$c['Longitudine']} AS e, {$c['Update Type']} AS f, {$c['Canale origine']} AS g "
+        . "FROM {$sheet['table']} ORDER BY id");
+    same(array(
+        'Mario Prova|Posizione||45.5|10.25|message|Telegram',
+        'Mario Prova|Testo|ok [emoji]|||message|Telegram',
+        'Mario Prova|Testo|corrected|||edited_message|Telegram',
+    ), array_map(fn($row) => implode('|', $row), $rows), 'recorded messages');
+});
+
+test('api: operators change every sheet, the registers of movements only grow', function (TestApp $app) {
+    sc_add_totem_account($app);
+    $registers = array('MOV. RISORSE', 'MOV. CONSUMABILI', 'TRASFERIMENTI RISORSE');
+    $expected = array();
+    $actual = array();
+    $titles = array_column($app->sql('SELECT DISTINCT upper(short_title) AS t FROM ' . $app->table('camila_worktables')), 't');
+    // RUBRICA is a sheet of the test application too
+    foreach (array_diff($titles, array('RUBRICA')) as $title) {
+        $name = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($title)), '-');
+        $response = $app->visitor()->api('GET', "permissions/$name", null, 'token-oper1');
+        same(200, $response->status, "permissions/$name: " . substr($response->body, 0, 200));
+        $expected[$title] = in_array($title, $registers, true) ? 'create read' : 'create read update delete';
+        $actual[$title] = implode(' ', array_keys(array_filter($response->json()['can'])));
+        $anonymous = $app->visitor()->request('GET', "cf_api.php/records/$name?size=1");
+        check(in_array($anonymous->status, array(401, 403), true), "anonymous reads $name: {$anonymous->status}");
+    }
+    check(count($expected) > 30 && count(array_intersect($registers, $titles)) === 3, 'sheets are missing');
+    same($expected, $actual, 'what an operator may do');
+
+    // a line of a register stays as it was written, for operators and for the totem
+    $admin = function (string $method, string $path, $body = null) use ($app) {
+        $response = $app->visitor()->api($method, $path, $body, 'token-admin1');
+        same(200, $response->status, "$method $path: " . substr($response->body, 0, 200));
+        return $response->json();
+    };
+    $id = $admin('POST', 'records/mov-risorse', array('gruppo' => 'x', 'risorsa' => 'first'));
+    foreach (array('oper1', 'totem1') as $user) {
+        foreach (array(array('PUT', array('risorsa' => 'changed')), array('DELETE', null)) as list($method, $body)) {
+            $response = $app->visitor()->api($method, "records/mov-risorse/$id", $body, "token-$user");
+            same(403, $response->status, "$method as $user: {$response->body}");
+        }
+    }
+    same('first', $admin('GET', "records/mov-risorse/$id")['risorsa'], 'the line was changed');
+});
+

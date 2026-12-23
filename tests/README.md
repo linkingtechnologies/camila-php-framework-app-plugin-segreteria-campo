@@ -32,7 +32,7 @@ geocoding get an empty answer. The test application uses the Bulma interface, as
 |---|---|
 | `cases/install.php` | every sheet definition is installed, every example workbook is imported |
 | `cases/pages.php` | dashboards and sheets open without PHP errors, their files exist, access is checked, the activity log shows the radio messages, every template a sheet offers under "Applica modello" becomes a PDF |
-| `cases/api.php` | the endpoints of `api/handlers.inc.php`; the report prints the same organization codes; who gets the list of codes and the report |
+| `cases/api.php` | the endpoints of `api/handlers.inc.php`: credentials, payload, priority and repeats of the radio, secret, texts, positions and attachments of Telegram; the report prints the same organization codes; who gets the list of codes and the report; on the data API, an operator may do everything on every sheet but the three registers of movements, which only grow, and an anonymous visitor nothing |
 | `cases/browser.php`, `browser/pages.js` | every single page application (each `app-*.js`) starts: it draws itself, with no script error, failed request or error message |
 | `cases/browser.php`, `browser/check-in-out.js`, `browser/check-out-resources.js` | volunteers are checked in with the totem code and then checked out: records and movements; a refused check-out does not stop the others and can be tried again; the same for the check-out of vehicles and materials |
 | `cases/browser.php`, `browser/full-cycle.js` | volunteers, vehicles and materials of one organization are checked in and out twice over: by an operator who picks it from the list, and by a totem account that starts from its home page and types the code; group, type, resource, from and to of every movement |
@@ -49,5 +49,5 @@ interventions, teams, services, stock, warehouse, map, communications, the rest 
 database. On the resource board, the filters, the search and the timeline of availability; in
 check-in, the resources that are not pre-accredited. In the applications without a test of their own,
 what a user who is not an administrator sees when they start. Also the QR scan with a camera, the
-content of PDFs and printed reports, Telegram and radio beyond the plugin's own endpoints, MySQL and
-GrugletDB.
+content of PDFs and printed reports, Telegram and radio beyond the plugin's own endpoints, what a
+totem account may change through the data API (today, what an operator may), MySQL and GrugletDB.

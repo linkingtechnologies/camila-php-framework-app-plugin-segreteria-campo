@@ -132,4 +132,5 @@ Restituisce contatori: `inserted_count`, `updated_count`, `error_count`.
 ### Emoji e caratteri 4-byte
 - Colonne DB in `utf8` (non `utf8mb4`): i caratteri 4-byte vengono sanificati prima dell'insert.
 - `messaggio`, `payload`: sostituiti con `[emoji]`.
-- `chiamante`, `username`: rimossi.
+- `chiamante`, `username` e, per la radio, `chiamato`: rimossi.
+- Vale per i due canali, Telegram e radio.

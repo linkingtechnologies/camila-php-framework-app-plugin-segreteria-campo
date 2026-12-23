@@ -352,6 +352,11 @@ return [
             $msgId    = (string) ($entry['id'] ?? '');
             $dataOra  = isset($entry['timestamp']) ? date('Y-m-d H:i:s', $entry['timestamp']) : date('Y-m-d H:i:s');
             $priorita = !empty($entry['highPriority']) ? 'ALTA' : 'MEDIA';
+            // emoji would make the query fail on utf8 columns, as for Telegram
+            $from    = sc_utf8_sanitize((string) ($entry['from'] ?? ''), '');
+            $to      = sc_utf8_sanitize((string) ($entry['to']   ?? ''), '');
+            $text    = sc_utf8_sanitize((string) ($entry['text'] ?? ''));
+            $payload = sc_utf8_sanitize(json_encode($entry, JSON_UNESCAPED_UNICODE));
 
             $esisteId = '';
             if ($msgId !== '') {
@@ -371,12 +376,12 @@ return [
                 $db  = $_CAMILA['db'];
                 $upd = "UPDATE \${" . SC_WT_COMUNICAZIONI . "}"
                      . " SET \${" . SC_WT_COMUNICAZIONI . ".Data/ora}="       . $db->qstr($dataOra)
-                     . ", \${"    . SC_WT_COMUNICAZIONI . ".Chiamante}="      . $db->qstr($entry['from'] ?? '')
-                     . ", \${"    . SC_WT_COMUNICAZIONI . ".Chiamato}="       . $db->qstr($entry['to']   ?? '')
-                     . ", \${"    . SC_WT_COMUNICAZIONI . ".Messaggio}="      . $db->qstr($entry['text'] ?? '')
+                     . ", \${"    . SC_WT_COMUNICAZIONI . ".Chiamante}="      . $db->qstr($from)
+                     . ", \${"    . SC_WT_COMUNICAZIONI . ".Chiamato}="       . $db->qstr($to)
+                     . ", \${"    . SC_WT_COMUNICAZIONI . ".Messaggio}="      . $db->qstr($text)
                      . ", \${"    . SC_WT_COMUNICAZIONI . ".Priorità}="       . $db->qstr($priorita)
                      . ", \${"    . SC_WT_COMUNICAZIONI . ".Update Type}="    . $db->qstr('edited_message')
-                     . ", \${"    . SC_WT_COMUNICAZIONI . ".Payload}="        . $db->qstr(json_encode($entry, JSON_UNESCAPED_UNICODE))
+                     . ", \${"    . SC_WT_COMUNICAZIONI . ".Payload}="        . $db->qstr($payload)
                      . " WHERE id=" . $db->qstr($esisteId);
                 $result = $wt->startExecuteQuery($upd, false);
                 $result === false ? $errorCount++ : $updatedCount++;
@@ -384,15 +389,15 @@ return [
                 $values = [
                     $dataOra,
                     $msgId,
-                    $entry['from'] ?? '',
-                    $entry['to']   ?? '',
-                    $entry['text'] ?? '',
+                    $from,
+                    $to,
+                    $text,
                     'Sala Radio', '', $priorita,
                     'Radio', 'Testo',
                     null, null, '', '',
                     '', $msgId, '', '', '',
                     'message', '', date('Y-m-d H:i:s'),
-                    json_encode($entry, JSON_UNESCAPED_UNICODE),
+                    $payload,
                 ];
                 $result = $wt->insertRow(SC_WT_COMUNICAZIONI, defined('CAMILA_LANG') ? CAMILA_LANG : 'it', $fields, $values, 'sala-radio');
                 if ($result === false) {
