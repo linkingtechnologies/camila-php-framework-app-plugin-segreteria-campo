@@ -120,8 +120,9 @@ the SPA answers "how many do I expect and how many arrived".
 
 * Pass every free text through `sc_utf8_sanitize()` before inserting: columns are `utf8`, not `utf8mb4`,
   and 4-byte characters (emoji) make the query fail.
-* The numeric codes of the organisations come from `CamilaCode` and depend on `var/code.key`; reports
-  get them with the `numeric-code` component, never with SQL ([`specs/api/totem/`](specs/api/totem/)).
+* The numeric codes of the organisations come from `CamilaCode` (the same in every installation, unless
+  there is a `var/code.key`); reports get them with the `numeric-code` component, never with SQL
+  ([`specs/api/totem/`](specs/api/totem/)).
 * The pages also use the framework's `GET /whoami` ([`specs/api/whoami/`](specs/api/whoami/)) and the
   extended `describe()` ([`specs/api/describe/`](specs/api/describe/)).
 

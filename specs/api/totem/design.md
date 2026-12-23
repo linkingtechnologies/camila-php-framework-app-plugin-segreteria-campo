@@ -40,12 +40,12 @@ Il totem e le pagine di check-in, check-out e stato organizzazioni chiedono un c
 
 ## Il codice numerico
 
-`code` è `CamilaCode::numeric(<organizzazione>, 'organization')` del framework: 8 cifre ricavate con un HMAC dal nome e da un segreto dell'installazione, `var/code.key`, creato al primo uso.
+`code` è `CamilaCode::numeric(<organizzazione>, 'organization')` del framework: 8 cifre ricavate con un HMAC dal nome. La chiave è quella predefinita del framework, uguale in tutte le installazioni, salvo che esista `var/code.key`.
 
 - Stessa organizzazione, stesso codice; maiuscole e spazi in più non contano.
-- Chi non ha il segreto non può ricavarlo dal nome.
+- Con la chiave predefinita, che è pubblica, chi conosce il nome di un'organizzazione può calcolarne il codice: serve a guidare chi usa il totem, non è un segreto.
 - Due organizzazioni con lo stesso codice sono molto improbabili, non impossibili: il totem usa la prima.
-- Il segreto va conservato insieme al database: se cambia, cambiano tutti i codici.
+- Se si usa `var/code.key`, va conservato insieme al database: se cambia o si perde, cambiano tutti i codici.
 
 I report che stampano i QR non ripetono il calcolo: usano il componente `numeric-code` con gli stessi `context` e `digits` (`templates/it/HOME_Elenco preaccreditamenti intervento.xml`, e `EVENTI_Modulo accreditamento.xml` del plugin `preaccreditamenti`). Vedi la [guida ai report XML](https://github.com/linkingtechnologies/camila-php-framework/blob/master/camila/REPORT-XML-GUIDE.md).
 
@@ -55,7 +55,7 @@ Il report "Elenco preaccreditamenti intervento" contiene tutti i codici e i codi
 
 ### QR stampati da un'altra installazione
 
-Il modulo di accreditamento di `preaccreditamenti` è stampato di solito da un'installazione diversa da quella del campo. I due codici coincidono solo se le due installazioni hanno lo stesso segreto: copia `var/code.key` dall'installazione dei preaccreditamenti in quella del campo, prima del primo check-in. Se non lo fai, il totem risponde «Codice non riconosciuto» e l'organizzazione si sceglie dall'elenco.
+Il modulo di accreditamento di `preaccreditamenti` è stampato di solito da un'installazione diversa da quella del campo. Senza `var/code.key` i codici coincidono da soli. Chi vuole codici non calcolabili scrive a mano un segreto in `var/code.key` e lo copia in tutte e due le installazioni, prima di stampare i moduli. Con il file in una sola delle due, il totem risponde «Codice non riconosciuto».
 
 ---
 
