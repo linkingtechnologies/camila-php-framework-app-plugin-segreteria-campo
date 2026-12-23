@@ -37,7 +37,7 @@ Volontario in arrivo al campo
 ## Precondizioni
 
 - La tabella `volontari-preaccreditati` contiene i dati dei volontari attesi.
-- Il totem ha scaricato i codici organizzazione tramite `GET /totem/organization-codes`.
+- Il totem ha scaricato i codici organizzazione tramite `GET /organization-codes` (serve un account amministratore).
 
 ---
 
@@ -52,7 +52,7 @@ Volontario in arrivo al campo
 
 ### Step 1 — Caricamento codici
 
-1. Il totem chiama `GET /segreteria-campo/totem/organization-codes` all'avvio.
+1. Il totem chiama `GET /segreteria-campo/organization-codes` all'avvio, con un account amministratore.
 2. Scarica e memorizza localmente la lista `{org, cod}`.
 3. I codici sono validi per tutta la sessione (deterministici: stessa org → stesso codice).
 

@@ -114,12 +114,14 @@ the SPA answers "how many do I expect and how many arrived".
 | Route | Access |
 |---|---|
 | `GET /status` | session |
-| `GET /totem/organization-codes` | session |
+| `GET /organization-codes` (also `GET /totem/organization-codes`) | session with `?code=`; the whole list for administrators |
 | `POST /telegram/webhook` | public, own authentication (`var/segreteria-campo-telegram.json`) |
 | `GET /radio/health`, `PUT /radio/messages` | public, Basic Auth (`var/segreteria-campo-radio.json`) |
 
 * Pass every free text through `sc_utf8_sanitize()` before inserting: columns are `utf8`, not `utf8mb4`,
   and 4-byte characters (emoji) make the query fail.
+* The numeric codes of the organisations come from `CamilaCode` and depend on `var/code.key`; reports
+  get them with the `numeric-code` component, never with SQL ([`specs/api/totem/`](specs/api/totem/)).
 * The pages also use the framework's `GET /whoami` ([`specs/api/whoami/`](specs/api/whoami/)) and the
   extended `describe()` ([`specs/api/describe/`](specs/api/describe/)).
 
@@ -369,6 +371,11 @@ The common rules are in the guidelines; the format is specified in [`specs/guide
   `generate-plugin-docs` still converts an `.odt` into that HTML.
 
 ---
+
+## Tests
+
+HTTP tests of installation, pages and endpoints, run by the framework's runner and in CI: how to run
+them and what they cover is in [tests/README.md](tests/README.md).
 
 ## Old section names
 

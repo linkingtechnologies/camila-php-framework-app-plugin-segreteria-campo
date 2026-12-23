@@ -1,0 +1,79 @@
+<?php
+PHP_SAPI === 'cli' || exit;
+
+// Pages as the server sends them: the JavaScript in them is not run.
+
+test('pages: an anonymous visitor only gets the login form', function (TestApp $app) {
+    foreach (array('index.php', 'index.php?dashboard=m0', 'index.php?dashboard=m2', 'cf_worktable2.php') as $page) {
+        check($app->visitor()->get($page)->isLoginForm(), "$page is open to anyone");
+    }
+}, array('quick' => true));
+
+test('pages: every dashboard opens for the administrator', function (TestApp $app) {
+    $admin = $app->login('admin1');
+    $broken = array();
+    foreach (sc_dashboards() as $name) {
+        list(, $problem) = sc_open($admin, "index.php?dashboard=$name");
+        if ($problem !== '') {
+            $broken[] = "$name: $problem";
+        }
+    }
+    same(array(), $broken, 'dashboards with a problem');
+}, array('quick' => true));
+
+test('pages: every script and style a dashboard names exists', function (TestApp $app) {
+    $admin = $app->login('admin1');
+    $files = array();
+    foreach (sc_dashboards() as $name) {
+        list($response) = sc_open($admin, "index.php?dashboard=$name");
+        $body = $response->body ?? '';   // a broken page is reported by the test above
+        preg_match_all('#["\'](?:\./)?(plugins/segreteria-campo/[^"\'?]+\.(?:js|css))[?"\']#', $body, $matches);
+        foreach ($matches[1] as $file) {
+            $files[$file] = $name;
+        }
+    }
+    check(count($files) > 0, 'no script found in any dashboard: the pattern of this test is out of date');
+    $missing = array();
+    foreach ($files as $file => $name) {
+        if ($admin->get($file)->status !== 200) {
+            $missing[] = "$file (dashboard $name)";
+        }
+    }
+    same(array(), $missing, 'files named by a page and not there');
+});
+
+test('pages: every sheet opens', function (TestApp $app) {
+    $admin = $app->login('admin1');
+    $broken = array();
+    foreach ($app->sql('SELECT id, short_title FROM ' . $app->table('camila_worktables') . ' WHERE id > 1') as $sheet) {
+        list(, $problem) = sc_open($admin, "cf_worktable{$sheet['id']}.php");
+        if ($problem !== '') {
+            $broken[] = "{$sheet['short_title']}: $problem";
+        }
+    }
+    same(array(), $broken, 'sheets with a problem');
+});
+
+test('pages: an ordinary user does not get the administrator tabs', function (TestApp $app) {
+    $user = $app->login('oper1');
+    $menu = simplexml_load_file(SC_PLUGIN . '/conf/menu.xml');
+    $checked = 0;
+    foreach ($menu->xpath('//*[admin="true"]') as $tab) {
+        $page = 'index.php' . (string) $tab->url;
+        check(str_contains($user->get($page)->body, 'Dashboard not found'), "$page is open to an ordinary user");
+        $checked++;
+    }
+    check($checked > 0, 'conf/menu.xml has no administrator tab: the test checked nothing');
+}, array('quick' => true));
+
+test('pages: the activity log shows the radio messages', function (TestApp $app) {
+    $message = array('id' => '1', 'timestamp' => 1800000000, 'from' => 'Squadra 1', 'to' => 'Sala Radio', 'text' => 'Argine in controllo');
+    same(1, sc_radio($app, 'PUT', 'radio/messages', array('messagesPayload' => array($message)))->json()['inserted_count'] ?? null,
+        'the message was not recorded');
+    $admin = $app->login('admin1');
+    foreach (array('', '&t=partial', '&t=all') as $view) {
+        list($response, $problem) = sc_open($admin, "index.php?dashboard=m6$view");
+        same('', $problem, "m6$view");
+        check(str_contains($response->body, 'Argine in controllo'), "m6$view does not show the message");
+    }
+});

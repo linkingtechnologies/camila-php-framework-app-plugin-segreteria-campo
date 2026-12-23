@@ -35,7 +35,7 @@ $camilaWT->db = $_CAMILA['db'];
 
 $rSheet = $camilaWT->getWorktableSheetId('REPORT');
 $aSheet = $camilaWT->getWorktableSheetId('BROGLIACCIO');
-$cSheet = $camilaWT->getWorktableSheetId('COMUNICAZIONI RADIO');
+$cSheet = $camilaWT->getWorktableSheetId('COM. DIGITALI');
 
 $fin = Array();
 
@@ -74,13 +74,14 @@ while (!$result->EOF) {
 	$result->MoveNext();
 }
 
-$query = 'SELECT ${COMUNICAZIONI RADIO.DATA/ORA},ID,${COMUNICAZIONI RADIO.CHIAMANTE},${COMUNICAZIONI RADIO.CHIAMATO},${COMUNICAZIONI RADIO.MESSAGGIO} FROM ${COMUNICAZIONI RADIO} ORDER BY ${COMUNICAZIONI RADIO.DATA/ORA}';
+// radio and Telegram messages
+$query = 'SELECT ${COM. DIGITALI.Data/ora},ID,${COM. DIGITALI.Chiamante},${COM. DIGITALI.Chiamato},${COM. DIGITALI.Messaggio},${COM. DIGITALI.Canale origine} FROM ${COM. DIGITALI} ORDER BY ${COM. DIGITALI.Data/ora}';
 $result = $camilaWT->startExecuteQuery($query);
 $s = array();
 while (!$result->EOF) {
 	$f = $result->fields;
-	$key = $f[0].'r';
-	$fin[$key] = '[Sala radio] Da "' . $f[2] . '" a "'.$f[3] . '": "' . $f[4] . '"';
+	$key = $f[0].'r'.$f[1];
+	$fin[$key] = '[' . ($f[5] ?: 'Comunicazioni') . '] Da "' . $f[2] . '" a "'.$f[3] . '": "' . $f[4] . '"';
 	$result->MoveNext();
 }
 
@@ -230,7 +231,7 @@ $camilaUI->insertTitle('Menu', 'list');
 $camilaUI->insertButton('index.php?dashboard=m6&t=partial', 'Tutte le attività senza movimentazioni segreteria', 'list');
 $camilaUI->insertButton('index.php?dashboard=m6&t=all', 'Tutte le attività', 'list');
 $camilaUI->insertButton('cf_worktable'.$aSheet.'.php', 'Brogliaccio attività', 'list');
-$camilaUI->insertButton('cf_worktable'.$cSheet.'.php', 'Comunicazioni radio', 'list');	
+$camilaUI->insertButton('cf_worktable'.$cSheet.'.php', 'Comunicazioni digitali', 'list');	
 $_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '</div>'));
 $_CAMILA['page']->add_raw(new HAW_raw(HAW_HTML, '</div>'));
 $camilaUI->closeBox();

@@ -67,7 +67,7 @@ Operatore di segreteria campo
 2. Il sistema mostra un campo di inserimento codice numerico e un pulsante "Scansiona QR code" (sempre visibile; usa jsQR, compatibile con tutti i browser).
 3. **Inserimento manuale**: l'operatore digita il codice e clicca "Conferma" (o preme Invio).
 4. **Scansione QR**: l'operatore clicca "Scansiona QR code" → il sistema carica jsQR, attiva la fotocamera e avvia il rilevamento automatico (~10fps via canvas); al riconoscimento del QR procede come al punto seguente.
-5. Il sistema chiama `GET /segreteria-campo/totem/organization-codes` e cerca l'entry con il codice inserito.
+5. Il sistema chiama `GET /segreteria-campo/organization-codes?code=<codice>`, che restituisce la sola organizzazione con quel codice.
 6. Se trovata: memorizza `{ name, code, province: "" }` in `state.org` e avanza allo Step 2.
 7. Se non trovata: mostra "Codice non riconosciuto. Verifica e riprova."
 

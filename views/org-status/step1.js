@@ -239,9 +239,9 @@ export async function Step1({ state, client, goTo, html, render, root }) {
     rerender();
 
     try {
-      const res   = await client.call("GET", "/segreteria-campo/totem/organization-codes");
+      const res   = await client.call("GET", "/segreteria-campo/organization-codes", null, { code });
       const list  = Array.isArray(res?.data) ? res.data : [];
-      const match = list.find(item => String(item.code) === String(code));
+      const match = list[0];   // the server filters by code
 
       if (!match) {
         totemError   = "Codice non riconosciuto. Verifica e riprova.";

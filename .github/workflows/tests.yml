@@ -1,0 +1,44 @@
+# The plugin's tests (tests/README.md), run by the framework's runner. Separate from
+# build.yml: no package, no nginx.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # every night too: the framework and the worktable plugin change on their own
+  schedule:
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: linkingtechnologies/camila-php-framework
+          path: framework
+
+      - uses: actions/checkout@v7
+        with:
+          path: segreteria-campo
+
+      - uses: actions/checkout@v7
+        with:
+          repository: linkingtechnologies/camila-php-framework-app-plugin-worktable
+          path: worktable
+
+      # the framework's vendor/ is committed: nothing to install
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, exif, fileinfo, gd, mbstring, mysqli, openssl, pdo_mysql, pdo_sqlite, sqlite3, xsl, zip
+          ini-values: date.timezone=Europe/London, display_errors=On
+          coverage: none
+
+      - run: php tests/run.php --plugin=../segreteria-campo --with=../worktable
+        working-directory: framework

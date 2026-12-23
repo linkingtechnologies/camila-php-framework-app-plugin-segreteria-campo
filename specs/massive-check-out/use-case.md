@@ -83,7 +83,7 @@ Per ogni risorsa processata con successo:
 2. Il sistema mostra un campo di inserimento codice numerico e un pulsante "Scansiona QR code" (sempre visibile; usa jsQR, compatibile con tutti i browser).
 3. **Inserimento manuale**: l'operatore digita il codice e clicca "Conferma" (o preme Invio).
 4. **Scansione QR**: il sistema carica jsQR, attiva la fotocamera e rileva automaticamente il codice.
-5. Il sistema chiama `GET /segreteria-campo/totem/organization-codes` e cerca l'entry con il codice.
+5. Il sistema chiama `GET /segreteria-campo/organization-codes?code=<codice>`, che restituisce la sola organizzazione con quel codice.
 6. Se trovata: chiama `select()` che imposta `state.org` e avanza allo Step 2.
 7. Se non trovata: mostra "Codice non riconosciuto. Verifica e riprova."
 

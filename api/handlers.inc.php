@@ -13,10 +13,13 @@
  *   Config: var/segreteria-campo-telegram.json (bot_token, bot_name, webhook_secret)
  *   Writes to: worktable SC_WT_COMUNICAZIONI
  *
- * GET /segreteria-campo/totem/organization-codes                   [PRIVATE]
- *   Returns a list of {org, cod} pairs — deterministic numeric codes
- *   derived from organisation names in the VOLONTARI PREACCREDITATI worktable.
- *   Used by totem kiosks for offline verification.
+ * GET /segreteria-campo/organization-codes                         [PRIVATE]
+ *   The organisations of the VOLONTARI PREACCREDITATI worktable, each with its
+ *   numeric code (CamilaCode, see specs/api/totem).
+ *   With ?code=12345678, any user: only the organisation with that code.
+ *   Without code, administrators only: the whole list.
+ *   GET /segreteria-campo/totem/organization-codes is the same endpoint under its
+ *   old name.
  *
  * GET /segreteria-campo/radio/health                               [PUBLIC — Basic Auth]
  *   Health check for the radio integration. Verifies DB connectivity.
@@ -78,6 +81,59 @@ function sc_telegram_send(int $chatId, string $text): void {
     ]]);
     @file_get_contents($url, false, $ctx);
 }
+
+// Numeric codes of the organisations. The report template that prints them asks
+// for the same context and digits (templates/it, component "numeric-code").
+// Looking up one code is open to every user, since the totem and check-in pages
+// need it; the whole list is for administrators.
+$organizationCodes = function(array $params, ?array $body, array $path): array {
+    global $_CAMILA;
+
+    $code = isset($params['code']) ? trim((string) $params['code'][0]) : null;
+    if ($code === null && ($_CAMILA['adm_user_group'] ?? '') !== CAMILA_ADM_USER_GROUP) {
+        return ['__status' => 403, 'message' => 'The whole list is for administrators: ask for one code with ?code='];
+    }
+
+    $sql = <<<'SQL'
+SELECT DISTINCT
+    ${VOLONTARI PREACCREDITATI.ORGANIZZAZIONE}       AS organizzazione,
+    ${VOLONTARI PREACCREDITATI.PROVINCIA}            AS provincia,
+    ${VOLONTARI PREACCREDITATI.CODICE ORGANIZZAZIONE}  AS cod_org
+FROM ${VOLONTARI PREACCREDITATI}
+WHERE Id IS NOT NULL
+SQL;
+
+    $wt     = new CamilaWorkTable();
+    $wt->db = $_CAMILA['db'];
+
+    $result = $wt->startExecuteQuery($sql, true, ADODB_FETCH_ASSOC);
+    if ($result === false) {
+        return ['__status' => 500, 'message' => 'query failed', 'db_error' => $wt->db->ErrorMsg()];
+    }
+    // one row for each organisation
+    $rows = [];
+    while (!$result->EOF) {
+        $org = (string) $result->fields['organizzazione'];
+        if (trim($org) !== '' && !isset($rows[$org])) {
+            $rows[$org] = [
+                'organizzazione'        => $org,
+                'provincia'             => $result->fields['provincia'],
+                'codice-organizzazione' => $result->fields['cod_org'],
+                'code'                  => CamilaCode::numeric($org, 'organization'),
+            ];
+        }
+        $result->MoveNext();
+    }
+    $wt->endExecuteQuery();
+
+    if ($code !== null) {
+        $rows = array_filter($rows, function (array $row) use ($code): bool {
+            return (string) $row['code'] === $code;
+        });
+    }
+
+    return ['data' => array_values($rows)];
+};
 
 return [
 
@@ -204,89 +260,11 @@ return [
     ],
 
     // -------------------------------------------------------------------------
-    // PRIVATE: Token codes by organisation
-    // GET /segreteria-campo/codici-totem
+    // PRIVATE: numeric codes by organisation
+    // GET /segreteria-campo/organization-codes
     // -------------------------------------------------------------------------
-    'GET /totem/organization-codes' => function(array $params, ?array $body, array $path): array {
-        global $_CAMILA;
-
-        $sqlCodes = <<<'SQL'
-SELECT DISTINCT
-    organizzazione,
-    (
-        LENGTH(u) * 7919
-      + INSTR(r, SUBSTR(u, 1, 1))  * 101
-      + INSTR(r, SUBSTR(u, 3, 1))  * 211
-      + INSTR(r, SUBSTR(u, 6, 1))  * 307
-      + INSTR(r, SUBSTR(u, 10, 1)) * 401
-      + INSTR(r, SUBSTR(u, 15, 1)) * 503
-      + INSTR(r, SUBSTR(u, LENGTH(u), 1)) * 601
-      + 888
-    ) % 2147483629 AS code
-FROM (
-    SELECT ${VOLONTARI PREACCREDITATI.ORGANIZZAZIONE} AS organizzazione,
-           UPPER(TRIM(COALESCE(${VOLONTARI PREACCREDITATI.ORGANIZZAZIONE}, ''))) AS u,
-           ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-&/' AS r
-    FROM ${VOLONTARI PREACCREDITATI}
-    WHERE Id IS NOT NULL
-) AS t
-SQL;
-
-        $sqlMeta = <<<'SQL'
-SELECT DISTINCT
-    ${VOLONTARI PREACCREDITATI.ORGANIZZAZIONE}       AS organizzazione,
-    ${VOLONTARI PREACCREDITATI.PROVINCIA}            AS provincia,
-    ${VOLONTARI PREACCREDITATI.CODICE ORGANIZZAZIONE}  AS cod_org
-FROM ${VOLONTARI PREACCREDITATI}
-WHERE Id IS NOT NULL
-SQL;
-
-        $wt     = new CamilaWorkTable();
-        $wt->db = $_CAMILA['db'];
-
-        // prima query: codici hash
-        $rCodes = $wt->startExecuteQuery($sqlCodes, true, ADODB_FETCH_ASSOC);
-        if ($rCodes === false) {
-            return ['__status' => 500, 'message' => 'query codes failed', 'db_error' => $wt->db->ErrorMsg()];
-        }
-        $codes  = [];
-        while (!$rCodes->EOF) {
-            $codes[$rCodes->fields['organizzazione']] = (int) $rCodes->fields['code'];
-            $rCodes->MoveNext();
-        }
-        $wt->endExecuteQuery();
-
-        // seconda query: provincia e codice-organizzazione (un record per org)
-        $rMeta = $wt->startExecuteQuery($sqlMeta, true, ADODB_FETCH_ASSOC);
-        if ($rMeta === false) {
-            return ['__status' => 500, 'message' => 'query meta failed', 'db_error' => $wt->db->ErrorMsg()];
-        }
-        $meta  = [];
-        while (!$rMeta->EOF) {
-            $org = $rMeta->fields['organizzazione'];
-            if ($org !== null && $org !== '' && !isset($meta[$org])) {
-                $meta[$org] = [
-                    'provincia' => $rMeta->fields['provincia'],
-                    'cod_org'   => $rMeta->fields['cod_org'],
-                ];
-            }
-            $rMeta->MoveNext();
-        }
-        $wt->endExecuteQuery();
-
-        // join in memoria
-        $rows = [];
-        foreach ($codes as $org => $code) {
-            $rows[] = [
-                'organizzazione'        => $org,
-                'provincia'             => $meta[$org]['provincia'] ?? null,
-                'codice-organizzazione' => $meta[$org]['cod_org']   ?? null,
-                'code'                  => $code,
-            ];
-        }
-
-        return ['data' => $rows];
-    },
+    'GET /organization-codes'       => $organizationCodes,
+    'GET /totem/organization-codes' => $organizationCodes,
 
     // -------------------------------------------------------------------------
     // PUBLIC (own Basic Auth): Radio health check

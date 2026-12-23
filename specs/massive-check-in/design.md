@@ -306,13 +306,13 @@ In modalità totem `load()` (caricamento organizzazioni) non viene eseguita. Lo 
 ### Flusso inserimento manuale
 
 1. L'operatore digita il codice numerico e clicca "Conferma" (o preme Invio).
-2. `lookupTotem()` chiama `client.call("GET", "/segreteria-campo/totem/organization-codes")`.
-3. Cerca in `res.data` l'entry con `String(item.cod) === String(code)`.
+2. `lookupTotem()` chiama `client.call("GET", "/segreteria-campo/organization-codes", null, { code })`.
+3. Il server restituisce in `res.data` la sola organizzazione con quel codice.
 4. Se trovata: imposta `state.org = { name: match.org, code: String(match.cod), province: "" }` e chiama `goTo(2)`.
 5. Se non trovata: mostra "Codice non riconosciuto. Verifica e riprova."
 6. In caso di errore API: usa `normalizeApiError` + `userFriendlyErrorText` (stesso pattern step 1 standard).
 
-### Formato risposta `/segreteria-campo/totem/organization-codes`
+### Formato risposta `/segreteria-campo/organization-codes`
 
 ```json
 {
@@ -321,20 +321,18 @@ In modalità totem `load()` (caricamento organizzazioni) non viene eseguita. Lo 
       "organizzazione": "A.V. USIGNOLO",
       "provincia": "MI",
       "codice-organizzazione": "ORG0006",
-      "code": 131778
+      "code": 48293716
     },
     ...
   ]
 }
 ```
 
-Il confronto codice usa `String()` su entrambi i lati (robusto a number/string).
-
 Mapping campi → `state.org`:
 - `match.organizzazione` → `state.org.name`
 - `match["codice-organizzazione"]` → `state.org.code`
 - `match.provincia` → `state.org.province`
-- `match.code` è usato solo per il lookup (non salvato in state)
+- `match.code` non viene salvato in state
 
 ### Flusso scansione QR
 
