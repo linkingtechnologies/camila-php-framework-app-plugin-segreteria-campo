@@ -411,7 +411,7 @@ export async function Step3({ state, client, goTo, html, render, root }) {
         writeMov({
           dateTime,
           gruppo: org?.name || "",
-          risorsa: safe(r.nome) + " " + safe(r.cognome),
+          risorsa: safe(r.cognome) + " " + safe(r.nome),
           tiporisorsa: "VOLONTARIO",
           da: "",
           a1: insertRow["servizio"]

@@ -35,7 +35,7 @@ geocoding get an empty answer. The test application uses the Bulma interface, as
 | `cases/api.php` | the endpoints of `api/handlers.inc.php`; the report prints the same organization codes; who gets the list of codes and the report |
 | `cases/browser.php`, `browser/pages.js` | every single page application (each `app-*.js`) starts: it draws itself, with no script error, failed request or error message |
 | `cases/browser.php`, `browser/check-in-out.js`, `browser/check-out-resources.js` | volunteers are checked in with the totem code and then checked out: records and movements; a refused check-out does not stop the others and can be tried again; the same for the check-out of vehicles and materials |
-| `cases/browser.php`, `browser/full-cycle.js` | volunteers, vehicles and materials of one organization are checked in and out twice over: by an operator who picks it from the list, and by a totem account that starts from its home page and types the code |
+| `cases/browser.php`, `browser/full-cycle.js` | volunteers, vehicles and materials of one organization are checked in and out twice over: by an operator who picks it from the list, and by a totem account that starts from its home page and types the code; group, type, resource, from and to of every movement |
 
 `cases/00_helpers.php` holds what they share. A fixed bug deserves a test that fails without the fix.
 

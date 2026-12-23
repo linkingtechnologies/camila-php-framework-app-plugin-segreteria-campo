@@ -51,6 +51,7 @@ Per ogni risorsa processata con successo:
 - `data-fine-attestato` = data odierna (`YYYY-MM-DD`)
 - `data/ora-uscita-definitiva` = data e ora corrente (`YYYY-MM-DD HH:mm:ss`)
 - Un record di movimento viene inserito in `mov-risorse` con: `da` = servizio precedente, `a` = `"USCITA DEFINITIVA"`, `tipo-risorsa` = tipo entità.
+- `risorsa` è scritta come al check-in (vedi la specifica del Massive Check-in).
 
 ## Postcondizioni — Errore
 

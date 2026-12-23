@@ -278,7 +278,7 @@ async function applyServiceChange(client, card, newService, selectedTypes) {
     await client.table("mezzi").update(r.id, { servizio: newService });
     await writeMov(client, {
       groupValue: card.groupValue,
-      risorsa:    safe(r.targa),
+      risorsa:    safe(r.targa) || safe(r["codice-inventario"]),
       tipoRisorsa: "MEZZO",
       da: card.service,
       a:  newService
@@ -313,7 +313,7 @@ async function applySquadraChange(client, card, newSquadra, selectedTypes) {
     await client.table("mezzi").update(r.id, { squadra: newSquadra });
     await writeMov(client, {
       groupValue:  card.groupValue,
-      risorsa:     safe(r.targa),
+      risorsa:     safe(r.targa) || safe(r["codice-inventario"]),
       tipoRisorsa: "MEZZO",
       da:          `SQUADRA: ${oldSquadra || "—"}`,
       a:           `SQUADRA: ${newSquadra}`
@@ -340,7 +340,7 @@ async function applySingleMove(client, { category, resource, card, fromService }
     tipoRisorsa = "VOLONTARIO";
   } else if (category === "mezzi") {
     table = "mezzi";
-    risorsa = safe(resource.targa);
+    risorsa = safe(resource.targa) || safe(resource["codice-inventario"]);
     tipoRisorsa = "MEZZO";
   } else {
     table = "materiali";

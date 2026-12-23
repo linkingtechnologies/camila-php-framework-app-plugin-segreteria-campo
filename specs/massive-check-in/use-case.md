@@ -43,6 +43,7 @@ Operatore di segreteria campo
 - I materiali selezionati non ancora presenti oggi nella tabella `materiali` sono stati inseriti con `data-inizio-attestato = oggi`.
 - I record già presenti oggi vengono saltati senza errore.
 - Per ogni volontario inserito c'è un movimento in `mov-risorse` (`tipo-risorsa` = `VOLONTARIO`, `da` vuoto, `a` = servizio scelto).
+- Nei movimenti (check-in, check-out, tabellone risorse) la risorsa è scritta sempre allo stesso modo: `Cognome Nome` per i volontari, la targa per i mezzi, l'ID materiale per i materiali; per mezzi e materiali che non l'hanno, il codice inventario.
 
 ## Postcondizioni — Fallimento parziale
 

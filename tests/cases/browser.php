@@ -134,8 +134,10 @@ function sc_full_cycle(TestApp $app, string $user, bool $totem): void
     for ($i = 1; $i <= $count; $i++) {
         $api('POST', 'records/volontari-preaccreditati',
             $common + array('codice-fiscale' => "PRVPRV80A0{$i}H501X", 'cognome' => "Cognome$i", 'nome' => "Nome$i"));
-        $api('POST', 'records/mezzi-preaccreditati', $common + array('targa' => "TEST00$i", 'marca' => 'Marca'));
-        $api('POST', 'records/materiali-preaccreditati', $common + array('id-materiale' => "MAT00$i"));
+        $api('POST', 'records/mezzi-preaccreditati', $common + array('targa' => "TEST00$i",
+            'marca' => 'Marca', 'modello' => 'Modello', 'codice-inventario' => "INVM$i"));
+        $api('POST', 'records/materiali-preaccreditati', $common + array('id-materiale' => "MAT00$i",
+            'tipologia' => 'Tenda', 'codice-inventario' => "INVX$i"));
     }
     $code = null;
     foreach (sc_codes($app) as $row) {
@@ -157,7 +159,25 @@ function sc_full_cycle(TestApp $app, string $user, bool $totem): void
             check((string) $record['data-fine-attestato'] !== '', "$sheet: no end date");
         }
     }
-    same($count * 3 * 2, count($api('GET', 'records/mov-risorse?size=5000')['records']), 'movements');
+    // each resource has two movements, into the camp from nowhere and out of it, and both name it
+    // the same way: surname and name, plate, material code
+    $expected = array();
+    $names = array('VOLONTARIO' => array('Cognome1 Nome1', 'Cognome2 Nome2'),
+        'MEZZO' => array('TEST001', 'TEST002'), 'MATERIALE' => array('MAT001', 'MAT002'));
+    foreach ($names as $type => $resources) {
+        foreach ($resources as $resource) {
+            $expected[] = "$organization|$type|$resource||IN ATTESA DI SERVIZIO";
+            $expected[] = "$organization|$type|$resource|IN ATTESA DI SERVIZIO|USCITA DEFINITIVA";
+        }
+    }
+    $written = array();
+    foreach ($api('GET', 'records/mov-risorse?size=5000')['records'] as $m) {
+        $written[] = "{$m['gruppo']}|{$m['tipo-risorsa']}|{$m['risorsa']}|{$m['da']}|{$m['a']}";
+        check(preg_match('/^\d{4}-\d\d-\d\d \d\d:\d\d/', (string) $m['data/ora']) === 1, 'a movement has no date and time');
+    }
+    sort($expected);
+    sort($written);
+    same($expected, $written, 'movements');
 }
 
 test('browser: an operator checks an organization in and out', function (TestApp $app) {

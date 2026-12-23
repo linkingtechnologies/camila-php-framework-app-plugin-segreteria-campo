@@ -434,7 +434,7 @@ export async function Step2({ state, client, goTo, html, render, root }) {
           await writeMov({
             dateTime,
             gruppo: state?.org?.name || "",
-            risorsa: v.nome + " " + v.cognome,
+            risorsa: who,
             tiporisorsa: "VOLONTARIO",
             da: servizioPrima,
             a1: "USCITA DEFINITIVA"

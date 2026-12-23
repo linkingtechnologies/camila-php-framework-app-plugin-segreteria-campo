@@ -317,7 +317,7 @@ export async function Step4({ state, client, goTo, html, render, root }) {
           await writeMov({
             dateTime,
             gruppo: state?.org?.name || "",
-            risorsa: `${r0.idMateriale}${r0.codiceInventario ? " (" + r0.codiceInventario + ")" : ""}`,
+            risorsa: who,
             tiporisorsa: "MATERIALE",
             da: servizioPrima,
             a1: "USCITA DEFINITIVA"

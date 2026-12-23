@@ -275,12 +275,10 @@ export async function Step7({ state, client, goTo, html, render, root }) {
 
         const dateTime = new Date().toLocaleString("sv-SE", { hour12: false }).replace(",", "");
         const idMat = safe(r["id-materiale"]);
-        const tip = safe(r["tipologia"]);
-        const inv = safe(r["codice-inventario"]);
         writeMov({
           dateTime,
           gruppo: org?.name || "",
-          risorsa: idMat + (tip ? " - " + tip : "") + (inv ? " (" + inv + ")" : ""),
+          risorsa: idMat,
           tiporisorsa: "MATERIALE",
           da: "",
           a1: insertRow["servizio"]

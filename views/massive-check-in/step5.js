@@ -341,7 +341,7 @@ export async function Step5({ state, client, goTo, html, render, root }) {
         writeMov({
           dateTime,
           gruppo: org?.name || "",
-          risorsa: [safe(r.targa), safe(r.marca), safe(r.modello)].filter(Boolean).join(" "),
+          risorsa: safe(r.targa),
           tiporisorsa: "MEZZO",
           da: "",
           a1: insertRow["servizio"]
