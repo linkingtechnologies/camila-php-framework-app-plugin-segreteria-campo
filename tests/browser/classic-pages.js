@@ -20,5 +20,15 @@ run('admin1', async (page, input, problems, settled) => {
     await cells.nth(1).click();
     await settled();
   }
+  // a cell of a sheet is changed in place, the main use the framework makes of jQuery (with x-editable)
+  await page.goto(input.base + input.sheet);
+  await page.waitForLoadState('load');
+  await settled();
+  await page.locator('td', { hasText: input.from }).first().click();
+  const field = page.locator('.editable-input input');
+  await field.waitFor();
+  await field.fill(input.to);
+  await page.click('.editable-submit');
+  await settled();
   return { problems, cells: found };
 });

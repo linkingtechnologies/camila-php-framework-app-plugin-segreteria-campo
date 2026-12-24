@@ -14,7 +14,7 @@ switch ($wt_short_title) {
 					$camilakey_id = $data['camilakey_id'] ?? null;
 					
 					$service = $row->column[($row->number_of_columns)-1]->text;
-					$link = "index.php?dashboard=02&service=".urlencode($service).'&id='.urlencode($camilakey_id);
+					$link = "index.php?dashboard=02&service=".urlencode((string) $service).'&id='.urlencode((string) $camilakey_id);
 					$l = new CHAW_link('Movimenta', $link);
 					if (is_array($row->column[0]))
 						$row->column[0][] = $l;
@@ -40,7 +40,7 @@ switch ($wt_short_title) {
 					$camilakey_id = $data['camilakey_id'] ?? null;
 					
 					$service = $row->column[($row->number_of_columns)-1]->text;
-					$link = "index.php?dashboard=04&service=".urlencode($service).'&id='.urlencode($camilakey_id);
+					$link = "index.php?dashboard=04&service=".urlencode((string) $service).'&id='.urlencode((string) $camilakey_id);
 					$l = new CHAW_link('Movimenta', $link);
 					if (is_array($row->column[0]))
 						$row->column[0][] = $l;
@@ -66,7 +66,7 @@ switch ($wt_short_title) {
 					$camilakey_id = $data['camilakey_id'] ?? null;
 					
 					$service = $row->column[($row->number_of_columns)-1]->text;
-					$link = "index.php?dashboard=03&service=".urlencode($service).'&id='.urlencode($camilakey_id);
+					$link = "index.php?dashboard=03&service=".urlencode((string) $service).'&id='.urlencode((string) $camilakey_id);
 					$l = new CHAW_link('Movimenta', $link);
 					if (is_array($row->column[0]))
 						$row->column[0][] = $l;

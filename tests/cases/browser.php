@@ -65,12 +65,20 @@ test('browser: the pages of the framework raise no script error', function (Test
     foreach (glob(SC_PLUGIN . '/examples/it/*.xlsx') as $file) {
         sc_import($app, $file);
     }
+    $admin = $app->login('admin1');
+    $response = $admin->api('POST', 'records/mezzi', array('targa' => 'EDIT001', 'marca' => 'Before editing'));
+    same(200, $response->status, $response->body);
+    $sheet = $app->sql('SELECT id FROM ' . $app->table('camila_worktables') . " WHERE upper(short_title) = 'MEZZI'");
+    $sheet = 'cf_worktable' . $sheet[0]['id'] . '.php';
     // the home page, the preferences, a sheet, a page refused to the user and a plain table
     $r = sc_browser($app, 'classic-pages.js', array('pages' => array('index.php',
         'index.php?camila_preferences', 'cf_worktable1.php', 'cf_admin.php'),
-        'table' => 'index.php?dashboard=m1'));
+        'table' => 'index.php?dashboard=m1',
+        'sheet' => $sheet, 'from' => 'Before editing', 'to' => 'After editing'));
     check($r['cells'] > 1, 'no table to select cells in');
     same(array(), $r['problems'], 'errors in the browser');
+    $records = $app->visitor()->api('GET', 'records/mezzi?filter=targa,eq,EDIT001', null, 'token-admin1')->json()['records'];
+    same('After editing', (string) $records[0]['marca'], 'the cell changed in place');
 });
 
 test('browser: volunteers are checked in with the totem code and checked out', function (TestApp $app) {
