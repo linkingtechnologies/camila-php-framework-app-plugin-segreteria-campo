@@ -42,7 +42,10 @@ if (($_REQUEST['camila_custom'] ?? '')!='')
 			$resourceType = 'VOLONTARIO';
 			if ($resourceTable == 'MEZZI')
 				$resourceType = 'MEZZO';
-			$query = 'SELECT id,COALESCE(${'.$resourceTable.'.cognome},\'\') || \' \' || COALESCE(${'.$resourceTable.'.nome},\'\'),${'.$resourceTable.'.ORGANIZZAZIONE},${' .$resourceTable. '.DATA/ORA USCITA DEFINITIVA} FROM ${'.$resourceTable.'} WHERE ${'.$resourceTable.'.servizio} = \'USCITA DEFINITIVA\' AND (${' .$resourceTable. '.DATA/ORA USCITA DEFINITIVA} IS NOT NULL) AND (COALESCE(${'.$resourceTable.'.cognome},\'\') || \' \' || COALESCE(${'.$resourceTable.'.nome},\'\')) NOT IN (SELECT COALESCE(${mov. risorse.risorsa},\'\') FROM ${mov. risorse} WHERE ${mov. risorse.a} = \'USCITA DEFINITIVA\' AND ${mov. risorse.tipo risorsa} = \'VOLONTARIO\')';
+			// the database library writes it as this database joins texts: MySQL does not with "||"
+			$fullName = $_CAMILA['db']->Concat('COALESCE(${'.$resourceTable.'.cognome},\'\')', '\' \'',
+				'COALESCE(${'.$resourceTable.'.nome},\'\')');
+			$query = 'SELECT id,'.$fullName.',${'.$resourceTable.'.ORGANIZZAZIONE},${' .$resourceTable. '.DATA/ORA USCITA DEFINITIVA} FROM ${'.$resourceTable.'} WHERE ${'.$resourceTable.'.servizio} = \'USCITA DEFINITIVA\' AND (${' .$resourceTable. '.DATA/ORA USCITA DEFINITIVA} IS NOT NULL) AND ('.$fullName.') NOT IN (SELECT COALESCE(${mov. risorse.risorsa},\'\') FROM ${mov. risorse} WHERE ${mov. risorse.a} = \'USCITA DEFINITIVA\' AND ${mov. risorse.tipo risorsa} = \'VOLONTARIO\')';
 			if ($resourceTable == 'MEZZI')
 				$query = 'SELECT id,${'.$resourceTable.'.targa},${'.$resourceTable.'.ORGANIZZAZIONE},${' .$resourceTable. '.DATA/ORA USCITA DEFINITIVA} FROM ${'.$resourceTable.'} WHERE ${'.$resourceTable.'.servizio} = \'USCITA DEFINITIVA\' AND (${' .$resourceTable. '.DATA/ORA USCITA DEFINITIVA} IS NOT NULL ) AND COALESCE(${'.$resourceTable.'.targa},\'\') NOT IN (SELECT TRIM(COALESCE(${mov. risorse.risorsa},\'\')) FROM ${mov. risorse} WHERE ${mov. risorse.a} = \'USCITA DEFINITIVA\' AND ${mov. risorse.tipo risorsa} = \'MEZZO\')';
 

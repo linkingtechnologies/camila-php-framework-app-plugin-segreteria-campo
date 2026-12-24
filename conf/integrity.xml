@@ -25,6 +25,7 @@
       <title>Volontari in uscita definitiva senza movimentazione</title>
       <query>SELECT ${volontari.provincia} AS PROVINCIA,${volontari.organizzazione} AS ORGANIZZAZIONE, COALESCE(${volontari.nome},'') || ' ' || COALESCE(${volontari.cognome},'') AS RISORSA, ${volontari.servizio} AS SERVIZIO,${volontari.DATA/ORA USCITA DEFINITIVA} AS 'DATA/ORA USCITA DEFINITIVA',last_upd as 'ULTIMA MODIFICA' FROM ${volontari} WHERE ${volontari.servizio} = 'USCITA DEFINITIVA' AND (COALESCE(${volontari.cognome},'') || ' ' || COALESCE(${volontari.nome},'')) NOT IN (SELECT COALESCE(${mov. risorse.risorsa},'') FROM ${mov. risorse} WHERE ${mov. risorse.a} = 'USCITA DEFINITIVA' AND ${mov. risorse.tipo risorsa} = 'VOLONTARIO')
 	  </query>
+      <mysqlQuery>SELECT ${volontari.provincia} AS PROVINCIA,${volontari.organizzazione} AS ORGANIZZAZIONE, CONCAT(COALESCE(${volontari.nome},''), ' ', COALESCE(${volontari.cognome},'')) AS RISORSA, ${volontari.servizio} AS SERVIZIO,${volontari.DATA/ORA USCITA DEFINITIVA} AS 'DATA/ORA USCITA DEFINITIVA',last_upd as 'ULTIMA MODIFICA' FROM ${volontari} WHERE ${volontari.servizio} = 'USCITA DEFINITIVA' AND (CONCAT(COALESCE(${volontari.cognome},''), ' ', COALESCE(${volontari.nome},''))) NOT IN (SELECT COALESCE(${mov. risorse.risorsa},'') FROM ${mov. risorse} WHERE ${mov. risorse.a} = 'USCITA DEFINITIVA' AND ${mov. risorse.tipo risorsa} = 'VOLONTARIO')</mysqlQuery>
       <source>db</source>
 	  <object>volontari</object>
       <type>count</type>
