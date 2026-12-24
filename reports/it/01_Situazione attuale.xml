@@ -2,7 +2,7 @@
 <reports>
  <report>
   <id>1</id>
-  <query>SELECT ${VOLONTARI.SERVIZIO},count(*) AS TOTALE FROM ${VOLONTARI} WHERE ${volontari.SERVIZIO} &lt;&gt; 'USCITA DEFINITIVA' AND ${volontari.SERVIZIO} NOT LIKE '%NON IN SERVIZIO%' GROUP BY ${volontari.servizio} ORDER BY ${volontari.servizio}</query>
+  <query>SELECT ${VOLONTARI.SERVIZIO},count(*) AS TOTALE FROM ${VOLONTARI} WHERE COALESCE(${volontari.SERVIZIO},'') &lt;&gt; 'USCITA DEFINITIVA' AND COALESCE(${volontari.SERVIZIO},'') NOT LIKE '%NON IN SERVIZIO%' GROUP BY ${volontari.servizio} ORDER BY ${volontari.servizio}</query>
   <graphs>
    <graph>
     <id>1</id>
@@ -23,7 +23,7 @@
 
  <report>
   <id>2</id>
-  <query>SELECT ${VOLONTARI.ORGANIZZAZIONE},count(*) AS TOTALE FROM ${VOLONTARI} WHERE ${volontari.SERVIZIO} &lt;&gt; 'USCITA DEFINITIVA' AND ${volontari.SERVIZIO} NOT LIKE '%NON IN SERVIZIO%' GROUP BY ${volontari.ORGANIZZAZIONE} ORDER BY ${volontari.ORGANIZZAZIONE}</query>
+  <query>SELECT ${VOLONTARI.ORGANIZZAZIONE},count(*) AS TOTALE FROM ${VOLONTARI} WHERE COALESCE(${volontari.SERVIZIO},'') &lt;&gt; 'USCITA DEFINITIVA' AND COALESCE(${volontari.SERVIZIO},'') NOT LIKE '%NON IN SERVIZIO%' GROUP BY ${volontari.ORGANIZZAZIONE} ORDER BY ${volontari.ORGANIZZAZIONE}</query>
   <graphs>
    <graph>
     <id>1</id>
@@ -43,7 +43,7 @@
  </report>
 <!--  <report>
   <id>1bis</id>
-  <query>SELECT ${VOLONTARI.SERVIZIO},count(*) AS TOTALE FROM ${VOLONTARI} WHERE ${volontari.SERVIZIO} &lt;&gt; 'USCITA DEFINITIVA' GROUP BY ${volontari.servizio} ORDER BY ${volontari.servizio}</query>
+  <query>SELECT ${VOLONTARI.SERVIZIO},count(*) AS TOTALE FROM ${VOLONTARI} WHERE COALESCE(${volontari.SERVIZIO},'') &lt;&gt; 'USCITA DEFINITIVA' GROUP BY ${volontari.servizio} ORDER BY ${volontari.servizio}</query>
   <graphs>
    <graph>
     <id>2</id>
@@ -56,7 +56,7 @@
  
   <report>
   <id>2</id>
-  <query>SELECT ${VOLONTARI.PROVINCIA},count(*) AS TOTALE FROM ${VOLONTARI} WHERE ${volontari.SERVIZIO} &lt;&gt; 'USCITA DEFINITIVA' AND ${volontari.SERVIZIO} NOT LIKE '%NON IN SERVIZIO%' GROUP BY ${VOLONTARI.PROVINCIA} ORDER BY ${VOLONTARI.PROVINCIA}</query>
+  <query>SELECT ${VOLONTARI.PROVINCIA},count(*) AS TOTALE FROM ${VOLONTARI} WHERE COALESCE(${volontari.SERVIZIO},'') &lt;&gt; 'USCITA DEFINITIVA' AND COALESCE(${volontari.SERVIZIO},'') NOT LIKE '%NON IN SERVIZIO%' GROUP BY ${VOLONTARI.PROVINCIA} ORDER BY ${VOLONTARI.PROVINCIA}</query>
   <graphs>
    <graph>
     <id>1</id>
@@ -352,7 +352,7 @@ COUNT(*) AS TOTALE FROM ${OSPITI} GROUP BY fascia ORDER BY fascia</mysqlQuery>
 
 <!--  <report>
   <id>61</id>
-  <query>select r.provincia_organizzazione as provincia, count(*) from (SELECT ${MOV. RISORSE.RISORSA} as risorsa FROM ${MOV. RISORSE} WHERE ${MOV. RISORSE.A} LIKE '%CUCINA%' AND ${MOV. RISORSE.TIPO RISORSA}='VOLONTARIO' and ${MOV. RISORSE.GRUPPO} &lt;&gt; 'C.V.P.C. PARCO DEL TICINO' group by ${MOV. RISORSE.RISORSA}) as t inner join rl_dbvol r on concat (r.cognome,' ',r.nome) = t.risorsa  group by r.provincia_organizzazione</query>
+  <query>select r.provincia_organizzazione as provincia, count(*) from (SELECT ${MOV. RISORSE.RISORSA} as risorsa FROM ${MOV. RISORSE} WHERE ${MOV. RISORSE.A} LIKE '%CUCINA%' AND ${MOV. RISORSE.TIPO RISORSA}='VOLONTARIO' and COALESCE(${MOV. RISORSE.GRUPPO},'') &lt;&gt; 'C.V.P.C. PARCO DEL TICINO' group by ${MOV. RISORSE.RISORSA}) as t inner join rl_dbvol r on concat (r.cognome,' ',r.nome) = t.risorsa  group by r.provincia_organizzazione</query>
   <graphs>
    <graph>
     <id>1</id>

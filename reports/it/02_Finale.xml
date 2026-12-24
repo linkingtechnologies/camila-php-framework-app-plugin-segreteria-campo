@@ -434,7 +434,7 @@ ORDER BY
 		(SELECT ${COM. DIGITALI.Data/ora} AS TS,
 		DATE_FORMAT(${COM. DIGITALI.Data/ora}, '%e/%c %H:%i') AS 'Data/ora', 
 		'SALA RADIO' AS 'Funzione',
-		CONCAT('Da ',${COM. DIGITALI.chiamante},' a ',${COM. DIGITALI.chiamato},': ',${COM. DIGITALI.messaggio}) AS 'Descrizione'
+		CONCAT('Da ',COALESCE(${COM. DIGITALI.chiamante},''),' a ',COALESCE(${COM. DIGITALI.chiamato},''),': ',COALESCE(${COM. DIGITALI.messaggio},'')) AS 'Descrizione'
 		FROM ${COM. DIGITALI} WHERE ${COM. DIGITALI.Canale origine} IN ('Radio','Telegram'))
 		ORDER BY TS</mysqlQuery>
 		<sqliteQuery>
@@ -455,7 +455,7 @@ UNION
     CAST(strftime('%m', ${COM. DIGITALI.Data/ora}) AS INTEGER) || ' ' || 
     strftime('%H:%M', ${COM. DIGITALI.Data/ora}) AS 'Data/ora',
     'SALA RADIO' AS 'Funzione',
-    'Da ' || ${COM. DIGITALI.chiamante} || ' a ' || ${COM. DIGITALI.chiamato} || ': ' || ${COM. DIGITALI.messaggio} AS 'Descrizione'
+    'Da ' || COALESCE(${COM. DIGITALI.chiamante},'') || ' a ' || COALESCE(${COM. DIGITALI.chiamato},'') || ': ' || COALESCE(${COM. DIGITALI.messaggio},'') AS 'Descrizione'
   FROM ${COM. DIGITALI} WHERE ${COM. DIGITALI.Canale origine} IN ('Radio','Telegram')
 
 ORDER BY TS

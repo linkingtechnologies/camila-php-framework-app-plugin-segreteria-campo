@@ -31,6 +31,7 @@ geocoding get an empty answer. The test application uses the Bulma interface, as
 | File | What must stay true |
 |---|---|
 | `cases/install.php` | every sheet definition is installed, every example workbook is imported |
+| `cases/empty.php` | a row with an empty cell is still listed by the checks on the data, corrected by them and counted by the reports |
 | `cases/pages.php` | dashboards and sheets open without PHP errors, their files exist, access is checked, the activity log shows the radio messages, every template a sheet offers under "Applica modello" becomes a PDF |
 | `cases/api.php` | the endpoints of `api/handlers.inc.php`: credentials, payload, priority and repeats of the radio, secret, texts, positions and attachments of Telegram; the report prints the same organization codes; who gets the list of codes and the report; on the data API, an operator may do everything on every sheet but the three registers of movements, which only grow, and an anonymous visitor nothing |
 | `cases/browser.php`, `browser/pages.js` | every single page application (each `app-*.js`) starts: it draws itself, with no script error, failed request or error message |

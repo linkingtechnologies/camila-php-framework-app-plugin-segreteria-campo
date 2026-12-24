@@ -23,7 +23,7 @@
     <check>
       <id>0v2</id>
       <title>Volontari in uscita definitiva senza movimentazione</title>
-      <query>SELECT ${volontari.provincia} AS PROVINCIA,${volontari.organizzazione} AS ORGANIZZAZIONE, ${volontari.nome} || ' ' || ${volontari.cognome} AS RISORSA, ${volontari.servizio} AS SERVIZIO,${volontari.DATA/ORA USCITA DEFINITIVA} AS 'DATA/ORA USCITA DEFINITIVA',last_upd as 'ULTIMA MODIFICA' FROM ${volontari} WHERE ${volontari.servizio} = 'USCITA DEFINITIVA' AND (${volontari.cognome} || ' ' || ${volontari.nome}) NOT IN (SELECT ${mov. risorse.risorsa} FROM ${mov. risorse} WHERE ${mov. risorse.a} = 'USCITA DEFINITIVA' AND ${mov. risorse.tipo risorsa} = 'VOLONTARIO')
+      <query>SELECT ${volontari.provincia} AS PROVINCIA,${volontari.organizzazione} AS ORGANIZZAZIONE, COALESCE(${volontari.nome},'') || ' ' || COALESCE(${volontari.cognome},'') AS RISORSA, ${volontari.servizio} AS SERVIZIO,${volontari.DATA/ORA USCITA DEFINITIVA} AS 'DATA/ORA USCITA DEFINITIVA',last_upd as 'ULTIMA MODIFICA' FROM ${volontari} WHERE ${volontari.servizio} = 'USCITA DEFINITIVA' AND (COALESCE(${volontari.cognome},'') || ' ' || COALESCE(${volontari.nome},'')) NOT IN (SELECT COALESCE(${mov. risorse.risorsa},'') FROM ${mov. risorse} WHERE ${mov. risorse.a} = 'USCITA DEFINITIVA' AND ${mov. risorse.tipo risorsa} = 'VOLONTARIO')
 	  </query>
       <source>db</source>
 	  <object>volontari</object>
@@ -62,7 +62,7 @@
     <check>
       <id>0m2</id>
       <title>Mezzi in uscita definitiva senza movimentazione</title>
-      <query>SELECT ${mezzi.provincia} AS PROVINCIA,${mezzi.organizzazione} AS ORGANIZZAZIONE, ${mezzi.targa} AS RISORSA, ${mezzi.servizio} AS SERVIZIO,${mezzi.DATA/ORA USCITA DEFINITIVA} AS 'DATA/ORA USCITA DEFINITIVA',last_upd as 'ULTIMA MODIFICA' FROM ${mezzi} WHERE ${mezzi.servizio} = 'USCITA DEFINITIVA' AND ${mezzi.targa} NOT IN (SELECT TRIM(${mov. risorse.risorsa}) FROM ${mov. risorse} WHERE ${mov. risorse.a} = 'USCITA DEFINITIVA' AND ${mov. risorse.tipo risorsa} = 'MEZZO')
+      <query>SELECT ${mezzi.provincia} AS PROVINCIA,${mezzi.organizzazione} AS ORGANIZZAZIONE, ${mezzi.targa} AS RISORSA, ${mezzi.servizio} AS SERVIZIO,${mezzi.DATA/ORA USCITA DEFINITIVA} AS 'DATA/ORA USCITA DEFINITIVA',last_upd as 'ULTIMA MODIFICA' FROM ${mezzi} WHERE ${mezzi.servizio} = 'USCITA DEFINITIVA' AND COALESCE(${mezzi.targa},'') NOT IN (SELECT TRIM(COALESCE(${mov. risorse.risorsa},'')) FROM ${mov. risorse} WHERE ${mov. risorse.a} = 'USCITA DEFINITIVA' AND ${mov. risorse.tipo risorsa} = 'MEZZO')
 	  </query>
       <source>db</source>
 	  <object>mezzi</object>
@@ -172,7 +172,7 @@
     <check>
       <id>6</id>
       <title>Nome organizzazione mezzi registrati</title>
-      <query>SELECT ${mezzi.targa} AS TARGA, ${mezzi.organizzazione} AS ORGANIZZAZIONE FROM ${mezzi} WHERE ${mezzi.organizzazione} NOT IN (SELECT DISTINCT ${volontari.organizzazione} FROM ${volontari})</query>
+      <query>SELECT ${mezzi.targa} AS TARGA, ${mezzi.organizzazione} AS ORGANIZZAZIONE FROM ${mezzi} WHERE COALESCE(${mezzi.organizzazione},'') NOT IN (SELECT DISTINCT COALESCE(${volontari.organizzazione},'') FROM ${volontari})</query>
       <source>db</source>
 	  <object>mezzi</object>
       <type>count</type>

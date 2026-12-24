@@ -506,7 +506,7 @@ if (!isset($_REQUEST['service'])) {
 
 								if ($from == $serviceEndServiceValue && $serviceEndServiceValue != '' && $serviceEndServiceValue != $to) {
 									$query.= ',${' .$resourceTable. '.DATA/ORA USCITA DEFINITIVA}=NULL';
-									$query.= ',${' .$resourceTable. '.DATA FINE ATTESTATO}=' . $camilaWT->db->qstr('');
+									$query.= ',${' .$resourceTable. '.DATA FINE ATTESTATO}=NULL';
 								}
 							}
 
