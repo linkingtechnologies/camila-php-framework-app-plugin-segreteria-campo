@@ -53,8 +53,7 @@ async function run(user, script) {
     await page.fill('input[name=pwd]', input.password);
     await Promise.all([page.waitForNavigation(), page.press('input[name=pwd]', 'Enter')]);
 
-    // the home page is not under test (the framework writes its start script before jQuery
-    // there, so it logs "$ is not defined")
+    // what the login and the home page logged is not about what the script opens
     await page.waitForLoadState('networkidle');
     problems.length = 0;
 

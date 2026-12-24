@@ -61,6 +61,18 @@ test('browser: every single page application starts without errors', function (T
     same(array(), $broken, 'pages with errors');
 });
 
+test('browser: the pages of the framework raise no script error', function (TestApp $app) {
+    foreach (glob(SC_PLUGIN . '/examples/it/*.xlsx') as $file) {
+        sc_import($app, $file);
+    }
+    // the home page, the preferences, a sheet, a page refused to the user and a plain table
+    $r = sc_browser($app, 'classic-pages.js', array('pages' => array('index.php',
+        'index.php?camila_preferences', 'cf_worktable1.php', 'cf_admin.php'),
+        'table' => 'index.php?dashboard=m1'));
+    check($r['cells'] > 1, 'no table to select cells in');
+    same(array(), $r['problems'], 'errors in the browser');
+});
+
 test('browser: volunteers are checked in with the totem code and checked out', function (TestApp $app) {
     sc_load_volunteers($app);
     $organization = sc_codes($app)[0];
