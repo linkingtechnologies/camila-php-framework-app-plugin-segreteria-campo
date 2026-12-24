@@ -93,7 +93,7 @@ function sc_page_problem(TestResponse $response): string
 function sc_add_totem_account(TestApp $app): void
 {
     $users = $app->table('camila_users');
-    $columns = array_column($app->sql("PRAGMA table_info($users)"), 'name');
+    $columns = $app->columns($users);
     $copy = array_map(function ($column) {
         $values = array('id' => '900', 'username' => "'totem1'", 'grp' => "'totem'", 'token' => "'token-totem1'");
         return $values[$column] ?? $column;
