@@ -9,7 +9,7 @@ php tests/run.php --plugin=../camila-php-framework-app-plugin-segreteria-campo -
 ```
 
 `--filter=api` and `--keep` work as for the framework's tests. A run takes several minutes and needs
-PHP 8.3 with curl, sqlite3 and pdo_sqlite. It creates a throw-away application with this plugin and
+PHP 8.3 or 8.4 with curl, sqlite3 and pdo_sqlite. It creates a throw-away application with this plugin and
 `worktable` installed: installations and their data are never touched.
 
 ## Browser tests
