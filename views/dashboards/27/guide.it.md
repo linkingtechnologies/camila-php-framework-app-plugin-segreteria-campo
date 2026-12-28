@@ -35,8 +35,8 @@ completo.
 
 L'aspetto dell'attestato (logo, testi, impaginazione) dipende dal modello
 indicato dal parametro `modelloattestatovolontari`. Si cambia in *Configurazione →
-Informazioni intervento* (la pagina **Dati intervento**): scrivi il nome del modello
-nel campo con quel nome e premi **Aggiorna**. I loghi si caricano in *Configurazione
+Informazioni intervento* (la pagina **Dati intervento**): scegli il modello nel campo
+*Modello attestato volontari* e premi **Salva**. I loghi si caricano in *Configurazione
 → Carica loghi*.
 
 Nell'installazione base i modelli per i volontari sono quattro: con il logo 1 o il

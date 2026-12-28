@@ -7,9 +7,9 @@
 <!-- $BeginBlock form -->
 <page font="helvetica" fontsize="6">
 
-	<image top="15" left="20" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
-	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/evento.txt --></paragraph>
-	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/segreteriacampo.txt --></paragraph>
+	<image top="15" left="20" height="15" width="15" position="absolute" file="${param:logo}" />
+	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:evento}</paragraph>
+	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:segreteriacampo}</paragraph>
 	<paragraph top="25" left="38" fontcolor="red" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">Modulo A</paragraph>
 
 
@@ -30,7 +30,7 @@ DATA PARTENZA DAL CAMPO PER IL RIENTRO IN SEDE: ${data fine attestato}
 KM RILEVATI ALLA PARTENZA DAL CAMPO PER IL RIENTRO IN SEDE: ${km alla partenza}
 KM RILEVATI ALL’ARRIVO NELLA SEDE DELL’ORGANIZZAZIONE: ___________________
 
-<!-- $Include var/templates/it/comune.txt -->, ${data fine attestato}
+${param:comune}, ${data fine attestato}
 </paragraph>
 
       </page>
@@ -42,9 +42,9 @@ KM RILEVATI ALL’ARRIVO NELLA SEDE DELL’ORGANIZZAZIONE: ___________________
 <!-- $BeginBlock row1 -->
 	
 
-	<image top="15" left="20" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
-	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/evento.txt --></paragraph>
-	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/segreteriacampo.txt --></paragraph>
+	<image top="15" left="20" height="15" width="15" position="absolute" file="${param:logo}" />
+	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:evento}</paragraph>
+	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:segreteriacampo}</paragraph>
 	<paragraph top="25" left="38" fontcolor="red" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">Modulo A</paragraph>
 
 
@@ -65,7 +65,7 @@ DATA PARTENZA DAL CAMPO PER IL RIENTRO IN SEDE: ${data fine attestato}
 KM RILEVATI ALLA PARTENZA DAL CAMPO PER IL RIENTRO IN SEDE: ${km alla partenza}
 KM RILEVATI ALL’ARRIVO NELLA SEDE DELL’ORGANIZZAZIONE: ___________________
 
-<!-- $Include var/templates/it/comune.txt -->, ${data fine attestato}
+${param:comune}, ${data fine attestato}
 </paragraph>
 
 	<paragraph position="absolute" top="210" left="20" width="170" font="helvetica" fontstyle="I" fontsize="10" border="0" lineheight ="5" textalign="J"></paragraph>

@@ -51,7 +51,7 @@
     { "view": "org-status", "title": "Stato registrazione", "group": "Funzionalità · Accreditamento risorse" },
     { "view": "massive-check-out", "title": "Check-out massivo", "group": "Funzionalità · Accreditamento risorse" },
     { "view": "dashboards/27", "title": "Attestati volontari", "group": "Funzionalità · Accreditamento risorse",
-      "source": ["resource_pdf_generator.inc.php", "dashboard_m0.inc.php", "dashboard_m2.inc.php", "dashboard_05.inc.php"] },
+      "source": ["../worktable/lang/it.lang.php", "../camila-php-framework-app-plugin-worktable/lang/it.lang.php", "resource_pdf_generator.inc.php", "dashboard_m0.inc.php", "dashboard_m2.inc.php", "dashboard_05.inc.php"] },
     { "view": "dashboards/28", "title": "Attestati mezzi", "group": "Funzionalità · Accreditamento risorse",
       "source": ["resource_pdf_generator.inc.php", "dashboard_m0.inc.php", "dashboard_m2.inc.php", "dashboard_05.inc.php"] },
     { "view": "dashboards/pre-accreditations", "title": "Preaccreditamenti", "group": "Funzionalità · Preaccreditamenti" },
@@ -68,9 +68,9 @@
     { "view": "service-manager", "title": "Servizi", "group": "Funzionalità · Anagrafiche" },
     { "view": "warehouse-manager", "title": "Magazzini", "group": "Funzionalità · Anagrafiche" },
     { "view": "dashboards/05", "title": "Informazioni intervento", "group": "Funzionalità · Configurazione",
-      "source": ["dashboard_m2.inc.php"] },
+      "source": ["dashboard_m2.inc.php", "../worktable/lang/it.lang.php", "../camila-php-framework-app-plugin-worktable/lang/it.lang.php"] },
     { "view": "dashboards/06", "title": "Carica loghi", "group": "Funzionalità · Configurazione",
-      "source": ["dashboard_05.inc.php"] },
+      "source": ["../worktable/lang/it.lang.php", "../camila-php-framework-app-plugin-worktable/lang/it.lang.php", "dashboard_05.inc.php"] },
     { "view": "smart-assistant", "title": "L'assistente intelligente", "group": "Funzionalità · Pagina iniziale", "floating": false, "page": "m0" }
   ]
 }

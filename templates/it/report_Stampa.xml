@@ -5,9 +5,9 @@
 
 <!-- $BeginBlock form -->
 <page>
-	<image top="15" left="20" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
-	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/evento.txt --></paragraph>
-	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/segreteriacampo.txt --></paragraph>
+	<image top="15" left="20" height="15" width="15" position="absolute" file="${param:logo}" />
+	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:evento}</paragraph>
+	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:segreteriacampo}</paragraph>
 	<paragraph top="25" left="38" fontcolor="red" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">Report attività</paragraph>
 
 	<paragraph position="absolute" top="40" left="20" width="170" fontsize="12" fontstyle="B" border="0" textalign="L">REPORT ATTIVITA' N. ${NUMERO REPORT} DEL ${DATA}
@@ -33,9 +33,9 @@
 <!-- $BeginBlock row1 -->
 <page>
 
-	<image top="15" left="20" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
-	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/evento.txt --></paragraph>
-	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/segreteriacampo.txt --></paragraph>
+	<image top="15" left="20" height="15" width="15" position="absolute" file="${param:logo}" />
+	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:evento}</paragraph>
+	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:segreteriacampo}</paragraph>
 	<paragraph top="25" left="38" fontcolor="red" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">Report attività</paragraph>
 
 	<paragraph position="absolute" top="40" left="20" width="170" fontsize="12" fontstyle="B" border="0" textalign="L">REPORT ATTIVITA' N. ${NUMERO REPORT} DEL ${DATA}

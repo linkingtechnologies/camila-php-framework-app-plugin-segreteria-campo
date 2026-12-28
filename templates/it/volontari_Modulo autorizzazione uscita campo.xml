@@ -13,10 +13,10 @@
 <!-- $BeginBlock table -->
 <page font="helvetica" fontsize="6">
 
-	<image top="15" left="20" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
-	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/evento.txt --></paragraph>
-	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/comune.txt --></paragraph>
-	<paragraph top="25" left="38" fontcolor="red" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L"><!-- $Include var/templates/it/segreteriacampo.txt --> <!-- $Include var/templates/it/nomecampo.txt --></paragraph>
+	<image top="15" left="20" height="15" width="15" position="absolute" file="${param:logo}" />
+	<paragraph top="15" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:evento}</paragraph>
+	<paragraph top="20" left="38" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:comune}</paragraph>
+	<paragraph top="25" left="38" fontcolor="red" fontsize="12" fontstyle="B" position="absolute" border="0" width="150" textalign="L">${param:segreteriacampo} ${param:nomecampo}</paragraph>
 
 	<paragraph position="absolute" left="0" top="35" width="180" fontsize="14" lineheight="8" textalign="L" border="0">MODULO AUTORIZZAZIONE USCITA CAMPO                      MODULO N°_____
 

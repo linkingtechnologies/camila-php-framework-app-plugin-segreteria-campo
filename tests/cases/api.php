@@ -296,3 +296,32 @@ test('api: operators change every sheet, the registers of movements only grow', 
     same('first', $admin('GET', "records/mov-risorse/$id")['risorsa'], 'the line was changed');
 });
 
+test('api: the parameters of the plugin, their values and who reads them', function (TestApp $app) {
+    $v = $app->visitor();
+    $list = function (string $token) use ($v) {
+        $response = $v->api('GET', 'params?plugin=segreteria-campo', null, $token);
+        same(200, $response->status, $response->body);
+        return array_column($response->json()['params'], null, 'name');
+    };
+    $declared = array();
+    foreach (simplexml_load_file(SC_PLUGIN . '/conf/params.xml')->xpath('param|group/param') as $param) {
+        $declared[] = (string) $param['name'];
+    }
+
+    $admin = $list('token-admin1');
+    same($declared, array_keys($admin), 'the parameters of the page, in the order of the plugin');
+    // every default suits its type and is among the choices offered
+    foreach ($admin as $name => $param) {
+        if (isset($param['options'])) {
+            check(in_array($param['value'], $param['options'], true), "$name: '{$param['value']}' is not offered");
+        }
+        $response = $v->api('PUT', "params/$name", array('value' => $param['value']), 'token-admin1');
+        same(200, $response->status, "$name: {$response->body}");
+    }
+
+    $operator = $list('token-oper1');
+    same(array('evento', 'comune', 'segreteriacampo', 'nomecampo'), array_keys($operator), 'what an operator reads');
+    same(array(), array_filter(array_column($operator, 'writable')), 'what an operator writes');
+    // the Smart Assistant asks for it, for every user
+    same($admin['comune']['value'], $v->api('GET', 'templates/comune', null, 'token-oper1')->json()['value'] ?? null, 'comune');
+});

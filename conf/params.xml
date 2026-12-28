@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The parameters of the plugin, in the groups and order of the page (dashboard 05).
+     <default> is the value of a new installation and of a reset.
+     See camila/specs/parameters/design.md. -->
+<params>
+  <group id="event">
+    <label lang="it">Dati intervento</label>
+    <label lang="en">Event</label>
+    <param name="evento" type="text" userRead="true" maxlength="200">
+      <label lang="it">Nome dell'intervento</label>
+      <label lang="en">Event name</label>
+      <default>INTERVENTO DI PROTEZIONE CIVILE</default>
+    </param>
+    <param name="comune" type="text" userRead="true" maxlength="200">
+      <label lang="it">Comune</label>
+      <label lang="en">Municipality</label>
+      <default>Ornate</default>
+    </param>
+    <param name="segreteriacampo" type="text" userRead="true" maxlength="200">
+      <label lang="it">Nome della segreteria</label>
+      <label lang="en">Field office name</label>
+      <default>Segreteria Campo</default>
+    </param>
+    <param name="nomecampo" type="text" userRead="true" maxlength="200">
+      <label lang="it">Nome del campo</label>
+      <label lang="en">Camp name</label>
+      <default>Ornate</default>
+    </param>
+    <param name="data" type="text" maxlength="100">
+      <label lang="it">Data dell'intervento</label>
+      <label lang="en">Event date</label>
+      <default>31 Maggio 2023</default>
+    </param>
+  </group>
+  <group id="logos">
+    <label lang="it">Loghi</label>
+    <label lang="en">Logos</label>
+    <param name="logo" type="image">
+      <label lang="it">Logo principale</label>
+      <label lang="en">Main logo</label>
+      <default>logo.jpg</default>
+    </param>
+    <param name="logo2" type="image">
+      <label lang="it">Secondo logo</label>
+      <label lang="en">Second logo</label>
+      <default>logo2.jpg</default>
+    </param>
+  </group>
+  <group id="models">
+    <label lang="it">Modelli di stampa</label>
+    <label lang="en">Print models</label>
+    <param name="modelloattestatovolontari" type="model" prefix="volontari">
+      <label lang="it">Modello attestato volontari</label>
+      <label lang="en">Volunteer certificate template</label>
+      <default>volontari_Attestati (logo 1)</default>
+    </param>
+    <param name="modelloattestatomezzi" type="model" prefix="mezzi">
+      <label lang="it">Modello attestato mezzi</label>
+      <label lang="en">Vehicle certificate template</label>
+      <default>mezzi_Modulo A</default>
+    </param>
+    <param name="modelloaccreditamentovolontari" type="model" prefix="volontari attesi">
+      <label lang="it">Modello accreditamento volontari</label>
+      <label lang="en">Volunteer accreditation template</label>
+      <default>volontari attesi_Modulo accreditamento</default>
+    </param>
+    <param name="modelloaccreditamentomezzi" type="model" prefix="mezzi attesi">
+      <label lang="it">Modello accreditamento mezzi</label>
+      <label lang="en">Vehicle accreditation template</label>
+      <default>mezzi attesi_Modulo accreditamento</default>
+    </param>
+    <param name="modellouscitavolontaripermissione" type="model" prefix="volontari">
+      <label lang="it">Modello uscita per missione</label>
+      <label lang="en">Mission leave template</label>
+      <default>volontari_Modulo uscita per missione</default>
+    </param>
+  </group>
+  <group id="badge">
+    <label lang="it">Badge</label>
+    <label lang="en">Badges</label>
+    <param name="prefissocodiceabarre" type="text" maxlength="20">
+      <label lang="it">Prefisso del codice a barre</label>
+      <label lang="en">Barcode prefix</label>
+      <default>CRS</default>
+    </param>
+  </group>
+  <group id="geotracker">
+    <label lang="it">GeoTracker</label>
+    <label lang="en">GeoTracker</label>
+    <param name="URL_geotracker" type="url" maxlength="200">
+      <label lang="it">URL GeoTracker</label>
+      <label lang="en">GeoTracker URL</label>
+      <default/>
+    </param>
+    <param name="host_geotracker" type="text" maxlength="100">
+      <label lang="it">Host GeoTracker</label>
+      <label lang="en">GeoTracker host</label>
+      <default/>
+    </param>
+  </group>
+  <!-- Google Maps is not used any more: the key of older installations is not imported -->
+  <obsolete name="chiave_mappa_google"/>
+</params>

@@ -10,7 +10,7 @@
 
 	<box top="13.5+54*0" left="15" right="15+85" bottom="13.5+54*1" />
 	<paragraph top="13.5+54*0+6" left="15+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*0+8" left="15+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*0+8" left="15+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*0+11" left="15+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -32,7 +32,7 @@
 
 	<box top="13.5+54*0" left="15" right="15+85" bottom="13.5+54*1" />
 	<paragraph top="13.5+54*0+6" left="15+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*0+8" left="15+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*0+8" left="15+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*0+11" left="15+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -51,7 +51,7 @@
 
 	<box top="13.5+54*0" left="15+95" right="15+95+85" bottom="13.5+54*1" />
 	<paragraph top="13.5+54*0+6" left="15+95+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*0+8" left="15+95+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*0+8" left="15+95+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*0+11" left="15+95+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -70,7 +70,7 @@
 
 	<box top="13.5+54*1" left="15" right="15+85" bottom="13.5+54*2" />
 	<paragraph top="13.5+54*1+6" left="15+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*1+8" left="15+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*1+8" left="15+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*1+11" left="15+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -89,7 +89,7 @@
 
 	<box top="13.5+54*1" left="15+95" right="15+95+85" bottom="13.5+54*2" />
 	<paragraph top="13.5+54*1+6" left="15+95+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*1+8" left="15+95+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*1+8" left="15+95+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*1+11" left="15+95+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -108,7 +108,7 @@
 
 	<box top="13.5+54*2" left="15" right="15+85" bottom="13.5+54*3" />
 	<paragraph top="13.5+54*2+6" left="15+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*2+8" left="15+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*2+8" left="15+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*2+11" left="15+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -127,7 +127,7 @@
 
 	<box top="13.5+54*2" left="15+95" right="15+95+85" bottom="13.5+54*3" />
 	<paragraph top="13.5+54*2+6" left="15+95+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*2+8" left="15+95+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*2+8" left="15+95+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*2+11" left="15+95+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -146,7 +146,7 @@
 
 	<box top="13.5+54*3" left="15" right="15+85" bottom="13.5+54*4" />
 	<paragraph top="13.5+54*3+6" left="15+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*3+8" left="15+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*3+8" left="15+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*3+11" left="15+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -165,7 +165,7 @@
 
 	<box top="13.5+54*3" left="15+95" right="15+95+85" bottom="13.5+54*4" />
 	<paragraph top="13.5+54*3+6" left="15+95+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*3+8" left="15+95+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*3+8" left="15+95+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*3+11" left="15+95+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -184,7 +184,7 @@
 
 	<box top="13.5+54*4" left="15" right="15+85" bottom="13.5+54*5" />
 	<paragraph top="13.5+54*4+6" left="15+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*4+8" left="15+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*4+8" left="15+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*4+11" left="15+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 
@@ -203,7 +203,7 @@
 
 	<box top="13.5+54*4" left="15+95" right="15+95+85" bottom="13.5+54*5" />
 	<paragraph top="13.5+54*4+6" left="15+95+5" fontsize="7" fontstyle="B" position="absolute" border="0" width="60" textalign="L">INVENTARIO MATERIALI</paragraph>
-	<image top="13.5+54*4+8" left="15+95+60" height="15" width="15" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="13.5+54*4+8" left="15+95+60" height="15" width="15" position="absolute" file="${param:logo}" />
 
 	<paragraph top="13.5+54*4+11" left="15+95+6" fill="1" fillcolor="#004487" fontsize="7" lineheight="4" fontstyle="B" fontcolor="#ffffff" position="absolute" border="0" width="44.6" textalign="L">${categoria}</paragraph>
 

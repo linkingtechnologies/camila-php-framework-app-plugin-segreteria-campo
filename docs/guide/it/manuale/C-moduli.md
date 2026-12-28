@@ -21,8 +21,7 @@ Un modulo *sperimentale* per localizzare e monitorare le squadre sul territorio 
 installata sullo smartphone (OwnTracks). La pagina [Mappe servizi e
 GeoTracker](guide:dashboards/m7) mostra lo stato della configurazione e il codice QR con cui si
 configura il telefono; i dati si impostano in [Informazioni intervento](guide:dashboards/05)
-(*Host geotracker*, *URL geotracker*, *Chiave mappa google*). Le mappe del GeoTracker sono su un
-servizio separato.
+(*Host GeoTracker*, *URL GeoTracker*). Le mappe del GeoTracker sono su un servizio separato.
 
 ## C.4 Radio e messaggi {#radio}
 

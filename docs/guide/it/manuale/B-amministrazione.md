@@ -44,9 +44,12 @@ guardare e correggere righe di qualunque tabella, senza controlli di coerenza.
 
 I modelli PDF (badge, attestati, moduli di accreditamento, avvisi…) sono file nella cartella dei
 modelli dell'applicazione. Quale modello usare per attestati e moduli di accreditamento si sceglie in
-[Informazioni intervento](guide:dashboards/05): i campi *modelloattestatovolontari*,
-*modelloattestatomezzi*, *modelloaccreditamentovolontari* e simili contengono il nome del modello,
-senza l'estensione `.xml`. I loghi si caricano da [Carica loghi](guide:dashboards/06).
+[Informazioni intervento](guide:dashboards/05): nei campi *Modello attestato volontari*, *Modello
+accreditamento mezzi* e simili si sceglie dall'elenco dei modelli adatti. I loghi si caricano da
+[Carica loghi](guide:dashboards/06).
+
+In un modello un parametro si richiama con `${param:nome}`, per esempio `${param:evento}`: il nome è
+quello scritto sotto il campo nella pagina.
 
 ## B.5 Personalizzare report e controlli {#personalizzare}
 

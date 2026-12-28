@@ -9,10 +9,10 @@
 <page>
 
 	<box left="15" right="195" top="15" bottom="282" linecolor="#004487" linewidth="1"/>
-	<image top="30" left="95" height="20" width="20" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="30" left="95" height="20" width="20" position="absolute" file="${param:logo}" />
 
-	<paragraph position="absolute" top="55" left="20" width="170" font="helvetica" fontsize="14" fontstyle="B" border="0" lineheight ="7" textalign="C"><!-- $Include var/templates/it/evento.txt -->
-<!-- $Include var/templates/it/comune.txt --><!-- $Include var/templates/it/data.txt --></paragraph>
+	<paragraph position="absolute" top="55" left="20" width="170" font="helvetica" fontsize="14" fontstyle="B" border="0" lineheight ="7" textalign="C">${param:evento}
+${param:comune}${param:data}</paragraph>
 
 	<paragraph position="absolute" top="100.3" left="20.3" width="170" font="helvetica" fontsize="40" fontcolor="#999999" fontstyle="B" border="0" textalign="C">ATTESTATO</paragraph>
 	
@@ -26,10 +26,10 @@
 	
 	<paragraph position="absolute" top="205" left="20" width="170" font="helvetica" fontsize="16" fontstyle="" lineheight ="7" border="0" textalign="C">è stato in visita
 dal giorno ${accesso dal} al giorno ${accesso al}
-presso il campo di Protezione Civile  <!-- $Include var/templates/it/nomecampo.txt -->.
+presso il campo di Protezione Civile  ${param:nomecampo}.
 </paragraph>
 
-	<paragraph position="absolute" top="250" left="30" width="60" font="helvetica" fontsize="12" fontstyle="I" border="0" textalign="L"><!-- $Include var/templates/it/comune.txt -->, ${accesso al}</paragraph>
+	<paragraph position="absolute" top="250" left="30" width="60" font="helvetica" fontsize="12" fontstyle="I" border="0" textalign="L">${param:comune}, ${accesso al}</paragraph>
 	
 	<paragraph position="absolute" top="250" left="125" width="60" font="helvetica" fontsize="12" fontstyle="I" border="0" textalign="C">Firma del responsabile</paragraph>
 
@@ -42,10 +42,10 @@ presso il campo di Protezione Civile  <!-- $Include var/templates/it/nomecampo.t
 <!-- $BeginBlock row1 -->
 	
 	<box left="15" right="195" top="15" bottom="282" linecolor="#004487" linewidth="1"/>
-	<image top="30" left="95" height="20" width="20" position="absolute" file="<!-- $Include var/templates/it/logo.txt -->" />
+	<image top="30" left="95" height="20" width="20" position="absolute" file="${param:logo}" />
 
-	<paragraph position="absolute" top="55" left="20" width="170" font="helvetica" fontsize="14" fontstyle="B" border="0" lineheight ="7" textalign="C"><!-- $Include var/templates/it/evento.txt -->
-<!-- $Include var/templates/it/comune.txt -->, <!-- $Include var/templates/it/data.txt --></paragraph>
+	<paragraph position="absolute" top="55" left="20" width="170" font="helvetica" fontsize="14" fontstyle="B" border="0" lineheight ="7" textalign="C">${param:evento}
+${param:comune}, ${param:data}</paragraph>
 
 	<paragraph position="absolute" top="100.3" left="20.3" width="170" font="helvetica" fontsize="40" fontcolor="#999999" fontstyle="B" border="0" textalign="C">ATTESTATO</paragraph>
 	
@@ -59,9 +59,9 @@ presso il campo di Protezione Civile  <!-- $Include var/templates/it/nomecampo.t
 	
 	<paragraph position="absolute" top="205" left="20" width="170" font="helvetica" fontsize="16" fontstyle="" lineheight ="7" border="0" textalign="C">è stato in visita
 dal giorno ${accesso dal} al giorno ${accesso al}
-presso il campo di Protezione Civile <!-- $Include var/templates/it/nomecampo.txt -->.</paragraph>
+presso il campo di Protezione Civile ${param:nomecampo}.</paragraph>
 	
-	<paragraph position="absolute" top="250" left="30" width="60" font="helvetica" fontsize="12" fontstyle="I" border="0" textalign="L"><!-- $Include var/templates/it/comune.txt -->, ${accesso al}</paragraph>
+	<paragraph position="absolute" top="250" left="30" width="60" font="helvetica" fontsize="12" fontstyle="I" border="0" textalign="L">${param:comune}, ${accesso al}</paragraph>
 	
 	<paragraph position="absolute" top="250" left="125" width="60" font="helvetica" fontsize="12" fontstyle="I" border="0" textalign="C">Firma del responsabile</paragraph>
 

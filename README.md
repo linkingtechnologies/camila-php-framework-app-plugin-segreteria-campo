@@ -74,9 +74,10 @@ docker run -p 8080:8080 -v segreteriacampo-grugletdb-dati:/opt/app/nginx/html/ap
 
 ### Existing application
 
-Needs a framework of 2026-12-13 or later and the
-[worktable plugin](https://github.com/linkingtechnologies/camila-php-framework-app-plugin-worktable), whose
-pages (data explorer, example import, backup, server info) this plugin links.
+Needs a framework later than 2026-12-28 (application parameters, `GET /params`) and the
+[worktable plugin](https://github.com/linkingtechnologies/camila-php-framework-app-plugin-worktable) of the
+same time, whose pages (data explorer, example import, backup, server info) this plugin links and whose
+parameters page it mounts.
 
 Copy this repository into `app/<app>/plugins/segreteria-campo/`, then from `app/<app>/`:
 

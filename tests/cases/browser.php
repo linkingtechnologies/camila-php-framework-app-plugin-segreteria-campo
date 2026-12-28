@@ -316,3 +316,12 @@ test('browser: a vehicle and equipment are transferred to another organization',
     same(array("MATERIALE|MAT001|$move", "MEZZO|TEST001|$move"), $register, 'register of the transfers');
 });
 
+test('browser: the parameters of the event are changed in their page', function (TestApp $app) {
+    $r = sc_browser($app, 'params.js', array('template' => 'mezzi_Pass'));
+    same(array(), $r['problems'], 'errors in the browser');
+    same(false, $r['enabledAtStart'], 'nothing to save yet');
+    same(array('Dati intervento', 'Loghi', 'Modelli di stampa', 'Badge', 'GeoTracker'), $r['groups'], 'the titles');
+    check($r['refused'] !== '', 'no reason beside the refused field');
+    same(array('Città di prova', 'mezzi_Pass', ''), array($r['town'], $r['template'], $r['address']),
+        'what was saved');
+});

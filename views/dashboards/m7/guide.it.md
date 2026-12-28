@@ -7,12 +7,12 @@ l'indirizzo `?dashboard=m7` dopo quello dell'applicazione. Per le mappe dei serv
 
 ## Il GeoTracker {#geotracker}
 
-Se in [Informazioni intervento](guide:dashboards/05) è indicato l'*Host geotracker*
+Se in [Informazioni intervento](guide:dashboards/05) è indicato l'*Host GeoTracker*
 compaiono i pulsanti **GeoTracker (Google Maps)** e **GeoTracker (OpenStreetMap)**, che
 aprono in una nuova scheda le mappe del GeoTracker, un'applicazione separata sul server
 indicato.
 
-Se è indicato anche l'*URL geotracker*, la pagina mostra l'indirizzo e un *codice QR*: si
+Se è indicato anche l'*URL GeoTracker*, la pagina mostra l'indirizzo e un *codice QR*: si
 inquadra con l'app OwnTracks del telefono per configurarla in un colpo solo, con quell'indirizzo
 e un nome di dispositivo di due lettere scelto a caso. Ogni volta che la pagina si apre il
 codice cambia, quindi per ogni telefono si apre la pagina e si inquadra il codice

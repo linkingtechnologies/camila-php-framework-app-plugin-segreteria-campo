@@ -86,6 +86,8 @@ test('pages: "Applica modello" makes a PDF with every template a sheet offers', 
     // the examples have no notice; its template needs both sizes filled in
     $admin->api('POST', 'records/avvisi', array('oggetto' => 'Prova', 'testo' => 'Testo', 'carattere' => 'helvetica',
         'dimensione-titolo' => '20', 'dimensione-testo' => '14'));
+    // characters XML reserves, in a parameter the templates print
+    same(200, $admin->api('PUT', 'params/evento', array('value' => "Città & <prova> d'Adda"))->status, 'evento');
     $broken = array();
     $applied = 0;
     foreach ($app->sql('SELECT id, short_title FROM ' . $app->table('camila_worktables') . ' WHERE id > 1') as $sheet) {

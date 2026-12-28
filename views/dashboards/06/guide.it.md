@@ -13,8 +13,8 @@ report; i modelli di attestato esistono in due varianti, «logo 1» e «logo 2»
 2. Premi **Carica immagini**.
 3. Compare **I file sono stati caricati correttamente!**
 
-L'immagine viene salvata fra quelle del programma, ma *non diventa subito il logo in uso*: va scelta in [Informazioni intervento](guide:dashboards/05), nel campo *logo*
-(o *logo2*), dove compare l'elenco delle immagini caricate. Poi premi **Aggiorna**
+L'immagine viene salvata fra quelle del programma, ma *non diventa subito il logo in uso*: va scelta in [Informazioni intervento](guide:dashboards/05), nel campo *Logo principale*
+(o *Secondo logo*), dove compare l'elenco delle immagini caricate. Poi premi **Salva**
 lì.
 
 ## Un consiglio {#consigli}
