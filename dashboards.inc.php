@@ -7,7 +7,7 @@ $_camilaPluginDir = __DIR__;
 // Stili comuni a ogni dashboard del plugin, SPA e pagine PHP (vedi dashboard.css).
 // Va prima del dispatch: le dashboard iniziano a emettere markup appena incluse.
 $_CAMILA['page']->camila_add_js(
-    "<link href=\"plugins/" . basename(__DIR__) . "/dashboard.css\" rel=\"stylesheet\">\n"
+    "<link href=\"plugins/" . basename(__DIR__) . "/dashboard.css?v=" . filemtime(__DIR__ . '/dashboard.css') . "\" rel=\"stylesheet\">\n"
 );
 
 // Il "?" delle guide accanto ai pulsanti che aprono una SPA (vedi guide-links.js e
