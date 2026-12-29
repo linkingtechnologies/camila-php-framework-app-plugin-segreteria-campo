@@ -25,8 +25,7 @@ Altre schede della stessa area:
   *Ospiti*;
 - *Ospiti esterni*: persone non registrate al campo che usufruiscono di alcuni servizi (per esempio il
   pranzo) per motivi vari, come una casa inagibile;
-- il riepilogo *Occupazione tende* mostra, per ogni tenda, i posti occupati;
-- il prospetto *Cittadinanze* riassume gli ospiti per cittadinanza. [DA VERIFICARE]
+- il riepilogo *Occupazione tende* mostra, per ogni tenda, i posti occupati.
 
 Il badge di ospiti, esterni e visitatori si stampa con il modello apposito, controllando come per gli
 altri badge che la stampa non ridimensioni la pagina ([Stampare i

@@ -21,6 +21,26 @@ test('pages: every dashboard opens for the administrator', function (TestApp $ap
     same(array(), $broken, 'dashboards with a problem');
 }, array('quick' => true));
 
+test('pages: the configuration page leads to the pages of the worktable sections', function (TestApp $app) {
+    $admin = $app->login('admin1');
+    $body = $admin->get('index.php?dashboard=m2')->body;
+    $pages = array('worktable-explorer', 'import-wizard', 'backup', 'endpoints', 'mcp-checker', 'tools',
+        'server-info', 'config');
+    $broken = array();
+    foreach ($pages as $page) {
+        if (!str_contains($body, "?dashboard=worktable--$page\"")) {
+            $broken[] = "$page: no button";
+            continue;
+        }
+        list(, $problem) = sc_open($admin, "index.php?dashboard=worktable--$page");
+        if ($problem !== '') {
+            $broken[] = "$page: $problem";
+        }
+    }
+    same(array(), $broken, 'worktable pages reached from the configuration page');
+    check(!str_contains($body, 'worktable--help'), 'the help of worktable is there too');
+}, array('quick' => true));
+
 test('pages: every script and style a dashboard names exists', function (TestApp $app) {
     $admin = $app->login('admin1');
     $files = array();

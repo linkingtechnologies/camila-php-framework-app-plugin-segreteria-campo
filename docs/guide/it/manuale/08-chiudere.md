@@ -73,7 +73,8 @@ A fine evento, nell'ordine:
 2. lancia il [Controllo dati](guide:manuale/08-chiudere#controllo) e correggi;
 3. stampa attestati e report;
 4. fai un [backup](guide:manuale/08-chiudere#backup) completo e conservalo;
-5. solo dopo, se serve riportare il programma alla versione iniziale per un nuovo evento, un
-   amministratore elimina i dati dalle schede ([Amministrazione](guide:manuale/B-amministrazione#azzerare)).
+5. solo dopo, se serve ripartire da schede vuote per un nuovo evento, un amministratore conserva una
+   copia della cartella del programma e cancella i dati dalle schede
+   ([Azzerare i dati](guide:manuale/B-amministrazione#azzerare)).
 
 *L'eliminazione dei dati non si annulla.*

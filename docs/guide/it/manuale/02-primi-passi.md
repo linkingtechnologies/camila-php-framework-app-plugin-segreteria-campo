@@ -18,7 +18,7 @@ ferma. Per riaprire il programma scrivi di nuovo l'indirizzo nel browser (rilanc
 ### Collegare altre postazioni {#rete}
 
 Altri computer, tablet o telefoni sulla stessa rete aprono lo stesso indirizzo nel loro browser. La
-pagina **Info Server** (*Configurazione*, per l'amministratore), che apre quella degli strumenti *WorkTable*, elenca gli
+pagina **Info server** (*Configurazione*, per l'amministratore), che apre quella degli strumenti *WorkTable*, elenca gli
 indirizzi con cui il computer si raggiunge dalla rete, ognuno con un pulsante *Copia*. Se sono più
 di uno, prova prima quelli che cominciano con `192.168.`: altri possono appartenere a schede di
 rete virtuali.
@@ -81,10 +81,12 @@ Sotto il nome dell'applicazione ci sono i tab:
 - **PREACCREDITAMENTI**: l'[ingresso](guide:dashboards/pre-accreditations) con il riepilogo e le
   tabelle per turno;
 - **VERIFICA DATI**: il [Controllo dati](guide:dashboards/ic1);
-- **CONFIGURAZIONE** (solo per l'amministratore), in tre sezioni: *Evento*, con [Informazioni
-  intervento](guide:dashboards/05) e [Carica loghi](guide:dashboards/06); *Database*, con il **Worktable
-  Explorer** (uno strumento tecnico, che sta nel plugin *Worktable*) e **Importa dati esempio**; *Server*, con
-  [Info Server](guide:manuale/02-primi-passi#rete) e il [Backup](guide:manuale/08-chiudere#backup);
+- **CONFIGURAZIONE** (solo per l'amministratore): la sezione *Evento*, con [Informazioni
+  intervento](guide:dashboards/05) e [Carica loghi](guide:dashboards/06), e poi le pagine degli strumenti
+  *WorkTable*, nelle loro sezioni: *Dati*, con il **Worktable Explorer**, **Importa esempi** e il
+  [Backup](guide:manuale/08-chiudere#backup); *Integrazioni*, con **Endpoints**, **MCP Checker** e
+  **Strumenti**, per chi collega altri programmi; *Sistema*, con
+  [Info server](guide:manuale/02-primi-passi#rete) e la pagina **Sicurezza**;
 - **AIUTO**: il pulsante **Manuale** e la versione del programma.
 
 ### La modalità totem {#totem}

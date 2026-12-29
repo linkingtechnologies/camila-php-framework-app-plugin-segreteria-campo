@@ -155,9 +155,11 @@ Exceptions:
 
 * **Smart Assistant** has no `.inc.php`, dashboard or menu entry: `dashboard_m0.inc.php` mounts it directly
   because it lives on the home page. Its view module is `home.js` (`mountSpa` option `module`).
-* **Worktable Explorer** has its button in `dashboard_m2.inc.php` and points to
-  `?dashboard=worktable--worktable-explorer`: this plugin has no explorer of its own. Backup, server info
-  and **Importa dati esempio** (same tab, `<admin>` in `conf/menu.xml`) are pages of the `worktable` plugin too. Example files
+* **The pages of the `worktable` plugin** (explorer, example import, backup, integrations, server info,
+  configuration) are reached from the configuration tab (`dashboard_m2.inc.php`, `<admin>` in
+  `conf/menu.xml`): this plugin has no pages of its own for them. Their buttons are not written by hand:
+  the page asks `wt_sections()` of `worktable` for the sections *data*, *integrations* and *system*, so a
+  page added to one of them shows up by itself; a new section has to be added to `$wtSections`. Example files
   stay here, in `examples/<lang>/`, named `SHEET NAME_description.xlsx`.
 
 **Totem mode.** `dashboard_m0.inc.php` recognizes a totem user

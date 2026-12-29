@@ -57,5 +57,5 @@ di numeri e grafici.
 ## 6.8 Dove si trovano {#dove}
 
 Le schede di questo capitolo non hanno una pagina propria nella pagina iniziale: si aprono dal menu
-del programma (barra in alto), per area. *Se un nome di scheda citato qui non corrisponde a una voce del menu, vale la voce che vedi.*
-[DA VERIFICARE]
+del programma (barra in alto). *Brogliaccio* e *Report* sono nell'area *Servizi*; *Protocollo*, *Avvisi*,
+*Consegna radio* e *Danneggiamenti* nell'area *Comunicazioni*; *Rubrica* è direttamente nella barra.

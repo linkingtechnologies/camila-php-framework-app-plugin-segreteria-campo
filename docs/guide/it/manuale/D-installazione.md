@@ -29,14 +29,14 @@ attraverso un'interfaccia di programma (API). Non serve Internet per l'uso in re
 
 Si scompatta l'archivio (circa 140 MB), si avvia `avvia_server.bat` e si ferma con
 `ferma_server.bat`. Gli indirizzi per collegare altre postazioni sono in
-[Info Server](guide:manuale/02-primi-passi#rete).
+[Info server](guide:manuale/02-primi-passi#rete).
 
 ## D.4 Backup e aggiornamento {#backup}
 
 I dati dell'evento si salvano con i [backup](guide:manuale/08-chiudere#backup). Per aggiornare il
 programma si scarica l'ultima versione e si ripete l'installazione: prima di farlo, fai un
 [backup](guide:manuale/08-chiudere#backup) di dati e configurazioni. *La procedura di aggiornamento senza perdere i dati non è
-descritta qui.* [DA VERIFICARE]
+descritta qui.*
 
 ## D.5 Risorse utili {#risorse}
 

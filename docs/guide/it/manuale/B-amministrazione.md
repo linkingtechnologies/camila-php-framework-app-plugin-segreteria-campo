@@ -9,8 +9,7 @@ L'utente amministratore (nell'installazione base `admin1`) ha in più queste fun
 - importare elenchi da file Excel, per esempio banche dati preesistenti;
 - modificare la struttura delle schede dati, per esempio creando campi nuovi;
 - aggiornare dati che gli operatori non possono modificare, come la data e ora di uscita definitiva;
-- eliminare tutti i dati dalle schede, riportando il programma alla versione iniziale al termine
-  dell'evento.
+- svuotare le schede al termine dell'evento ([Azzerare i dati](#azzerare)).
 
 Normalmente è sconsigliato usarlo se non per queste operazioni. *Cambia la password predefinita
 subito* ([Accedere](guide:manuale/02-primi-passi#accesso)).
@@ -28,7 +27,7 @@ file ottenuto e reimportarlo. Si usa per:
 - il *database delle risorse*: Organizzazioni, Volontari, Mezzi, Materiali, anche non
   preaccreditati ([Le anagrafiche](guide:manuale/03-preparare#anagrafiche)).
 
-I dati e i servizi di esempio si caricano con **Importa dati esempio** nel tab **CONFIGURAZIONE**.
+I dati e i servizi di esempio si caricano con **Importa esempi** nel tab **CONFIGURAZIONE**.
 
 ## B.3 Cambiare la struttura delle schede {#struttura}
 
@@ -62,12 +61,21 @@ Sono configurazioni, non programmi: chi li modifica deve conoscere la struttura 
 
 ## B.6 Strumenti di servizio {#strumenti}
 
-- [Info Server](guide:manuale/02-primi-passi#rete): indirizzi e stato del computer che ospita il programma;
+- [Info server](guide:manuale/02-primi-passi#rete): indirizzi e stato del computer che ospita il programma;
 - [Backup](guide:manuale/08-chiudere#backup) delle schede dati e dell'applicazione;
 - [Controllo dati](guide:dashboards/ic1).
 
 ## B.7 Azzerare i dati a fine evento {#azzerare}
 
-Al termine dell'evento, e solo dopo aver fatto un [backup completo](guide:manuale/08-chiudere#backup),
-l'amministratore può eliminare i dati dalle schede e riportare il programma alla versione iniziale.
-*Non si può annullare.* La procedura esatta non è descritta qui. [DA VERIFICARE]
+Alla fine di un evento l'amministratore ne conserva una copia e poi svuota le schede: loghi, parametri e
+utenti restano impostati per l'evento successivo. Non c'è un pulsante che lo faccia in un colpo solo.
+
+1. Fai un [backup completo](guide:manuale/08-chiudere#backup).
+2. Ferma il programma (su Windows con `ferma_server.bat`) e copia tutta la sua cartella, aggiungendo al
+   nome quello dell'evento: è l'archivio, con dati e allegati. Contiene dati personali: conservalo al sicuro.
+3. Riavvia il programma e cancella i record scheda per scheda, con *Elimina* sulla riga
+   ([Inserire, modificare, eliminare](guide:manuale/A-schede-dati#modificare)) o con il **Worktable
+   Explorer**. Le anagrafiche (schede *DB …*) si possono tenere, se servono ancora.
+4. Scrivi i dati del nuovo evento in [Informazioni intervento](guide:dashboards/05).
+
+*La cancellazione non si annulla.*
