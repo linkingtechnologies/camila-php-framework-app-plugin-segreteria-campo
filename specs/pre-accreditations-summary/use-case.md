@@ -82,6 +82,11 @@ Coordinatore operativo / Operatore di segreteria campo
 1. L'operatore clicca il pulsante ricarica (↺).
 2. Il sistema ricarica le tre tabelle e ricalcola filtri e vista mantenendo le selezioni attive.
 
+### Step 6 — Esportazione in Excel
+
+1. L'operatore clicca "Esporta in Excel".
+2. Il sistema salva un file `.xlsx` con una riga per organizzazione (codice, provincia, numero di volontari, mezzi e materiali), rispettando i filtri e la ricerca attivi. Non cambia nessun dato.
+
 ---
 
 ## Extensions

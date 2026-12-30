@@ -69,6 +69,14 @@ vengono dalle registrazioni del check-in (volontari, mezzi e materiali).
 
 Se le registrazioni non si caricano vedi **Errore caricamento dati operativi.**
 
+## Esportare in Excel {#esporta}
+
+**Esporta in Excel**, accanto ai pulsanti delle viste, scarica un file `.xlsx` con una riga per
+organizzazione: **Organizzazione**, **Codice**, **Prov**, **Vol**, **Mezzi** e **Mat**. Contiene le
+organizzazioni che vedi, con i filtri e la ricerca attivi. È sempre il **Riepilogo**, anche dalle
+viste **Dettaglio** e **Confronto**: nomi e arrivi non ci sono. La riga dei totali manca, così nel
+foglio puoi ordinare e filtrare.
+
 ## Stampare il modulo di un turno {#stampa}
 
 Accanto a ogni turno, fra i filtri, c'è un'icona di stampante (**Stampa modulo**

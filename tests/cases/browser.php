@@ -61,6 +61,42 @@ test('browser: every single page application starts without errors', function (T
     same(array(), $broken, 'pages with errors');
 });
 
+/* The texts and the numbers of the cells of an .xlsx, in order; an empty cell is not written. */
+function sc_xlsx_cells(string $file): array
+{
+    $zip = new ZipArchive();
+    check($zip->open($file) === true, 'the export is not a zip');
+    preg_match_all('~(?:<t xml:space="preserve">|<v>)([^<]*)<~', $zip->getFromName('xl/worksheets/sheet1.xml'), $cells);
+    $zip->close();
+    return $cells[1];
+}
+
+test('browser: the summary of the pre-accreditations is exported to Excel', function (TestApp $app) {
+    $admin = $app->login('admin1');
+    $trial = array('organizzazione' => 'GRUPPO DI PROVA', 'codice-organizzazione' => '00304940190', 'provincia' => 'CR');
+    foreach (array(
+        array('volontari-preaccreditati', $trial + array('cognome' => 'ROSSI', 'nome' => 'ANNA')),
+        array('volontari-preaccreditati', $trial + array('cognome' => 'VERDI', 'nome' => 'LUCA')),
+        array('mezzi-preaccreditati', $trial + array('targa' => 'PR001VA')),
+        array('materiali-preaccreditati', array('organizzazione' => 'ALTRA ASSOCIAZIONE', 'id-materiale' => 'MAT-1')),
+    ) as list($sheet, $record)) {
+        $response = $admin->api('POST', "records/$sheet", $record);
+        same(200, $response->status, $response->body);
+    }
+
+    $all = "{$app->dir}/summary.xlsx";
+    $searched = "{$app->dir}/summary-searched.xlsx";
+    $r = sc_browser($app, 'summary-export.js', array('all' => $all, 'searched' => $searched, 'search' => 'prova'));
+    same(array(), $r['problems'], 'errors in the browser');
+    check(preg_match('/^riepilogo-preaccreditamenti_\d{4}-\d{2}-\d{2}\.xlsx$/', $r['files'][0]) === 1, "file name: {$r['files'][0]}");
+
+    $headers = array('Organizzazione', 'Codice', 'Prov', 'Vol', 'Mezzi', 'Mat');
+    $row = array('GRUPPO DI PROVA', '00304940190', 'CR', '2', '1', '0');
+    // the other organization has no code and no province
+    same(array_merge($headers, array('ALTRA ASSOCIAZIONE', '0', '0', '1'), $row), sc_xlsx_cells($all), 'all the summary');
+    same(array_merge($headers, $row), sc_xlsx_cells($searched), 'the summary after a search');
+});
+
 test('browser: the pages of the framework raise no script error', function (TestApp $app) {
     foreach (glob(SC_PLUGIN . '/examples/it/*.xlsx') as $file) {
         sc_import($app, $file);
